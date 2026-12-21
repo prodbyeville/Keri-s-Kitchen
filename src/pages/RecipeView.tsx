@@ -2,18 +2,40 @@ import { useState } from "react";
 import { useStore, actions } from "../store";
 import { fmtMin } from "../util";
 import { go } from "../router";
+import { iso, MEALS } from "../dates";
 
 export function RecipeView({ id }: { id?: string }) {
   const { recipes, lists } = useStore();
   const r = recipes.find((x) => x.id === id);
   const [checked, setChecked] = useState<Set<string>>(new Set());
-  const [pick, setPick] = useState(false);
+  const [mode, setMode] = useState<"" | "list" | "plan">("");
+  const [sel, setSel] = useState<Set<number>>(new Set());
+  const [target, setTarget] = useState("");
+  const [date, setDate] = useState(iso(new Date()));
+  const [meal, setMeal] = useState("Dinner");
   const [msg, setMsg] = useState("");
   if (!r) return <p className="muted">Recipe not found. <a href="#/">Back to recipes</a></p>;
 
   const flash = (m: string) => { setMsg(m); setTimeout(() => setMsg(""), 2200); };
   const groups = [...new Set(r.ingredients.map((i) => i.group || ""))];
   const text = r.title + "\n\n" + r.ingredients.map((i) => "• " + [i.amount, i.item].filter(Boolean).join(" ")).join("\n");
+  const openList = () => {
+    setMode(mode === "list" ? "" : "list");
+    setSel(new Set(r.ingredients.map((_, i) => i)));
+    setTarget(lists[0]?.id || "new");
+  };
+  const addTo = (idx: number[]) => {
+    if (!idx.length) return;
+    let id = target;
+    if (id === "new" || !lists.some((l) => l.id === id)) {
+      const n = prompt("Name your list", "Groceries");
+      if (!n) return;
+      id = actions.createList(n);
+    }
+    actions.addItemsToList(id, r.id, idx.map((i) => r.ingredients[i]));
+    const name = (lists.find((l) => l.id === id)?.name) || "your new list";
+    setMode(""); flash(`Added ${idx.length} item${idx.length === 1 ? "" : "s"} to ${name}`);
+  };
   const wake = () => (navigator as any).wakeLock?.request?.("screen").then(() => flash("Screen will stay on")).catch(() => {});
 
   return (
@@ -29,17 +51,47 @@ export function RecipeView({ id }: { id?: string }) {
 
       <div className="bar">
         <button className={r.favorite ? "pill on" : "pill"} onClick={() => actions.updateRecipe(r.id, { favorite: !r.favorite })}>♥ {r.favorite ? "Favorited" : "Favorite"}</button>
-        <button className="pill" onClick={() => setPick(!pick)}>＋ Add to list</button>
+        <button className="pill" onClick={openList}>＋ Add to list</button>
+        <button className="pill" onClick={() => setMode(mode === "plan" ? "" : "plan")}>📅 Add to plan</button>
         <button className="pill" onClick={() => navigator.clipboard.writeText(text).then(() => flash("Ingredients copied"))}>Copy ingredients</button>
         <button className="pill" onClick={wake}>Keep screen on</button>
         <a className="pill" href={`#/edit/${r.id}`}>Edit</a>
       </div>
       {msg && <p className="toast">{msg}</p>}
 
-      {pick && (
+      {mode === "list" && (
         <div className="panel">
-          {lists.map((l) => <button key={l.id} className="row" onClick={() => { actions.addRecipeToList(l.id, r.id); setPick(false); flash(`Added to ${l.name}`); }}>{l.name}</button>)}
-          <button className="row strong" onClick={() => { const n = prompt("Name your list", "Groceries"); if (n) { const lid = actions.createList(n, [r.id]); go("lists/" + lid); } }}>＋ New list</button>
+          <label>Add to
+            <select value={target} onChange={(e) => setTarget(e.target.value)}>
+              {lists.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
+              <option value="new">＋ New list…</option>
+            </select>
+          </label>
+          <p className="muted small">Uncheck anything you already have at home.</p>
+          <ul className="ingpick">
+            {r.ingredients.map((i, n) => (
+              <li key={n}><label>
+                <input type="checkbox" checked={sel.has(n)} onChange={() => setSel((s) => { const x = new Set(s); x.has(n) ? x.delete(n) : x.add(n); return x; })} />
+                <span><b>{i.amount}</b> {i.item}</span>
+              </label></li>
+            ))}
+          </ul>
+          <div className="actions">
+            <button className="btn small" onClick={() => addTo(r.ingredients.map((_, i) => i))}>Add all ({r.ingredients.length})</button>
+            <button className="btn small ghost" disabled={!sel.size} onClick={() => addTo([...sel].sort((x, y) => x - y))}>Add selected ({sel.size})</button>
+            <button className="link" onClick={() => setMode("")}>Cancel</button>
+          </div>
+        </div>
+      )}
+
+      {mode === "plan" && (
+        <div className="panel">
+          <div className="addrow">
+            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+            <select value={meal} onChange={(e) => setMeal(e.target.value)}>{MEALS.map((m) => <option key={m}>{m}</option>)}</select>
+            <button className="btn small" disabled={!date} onClick={() => { actions.addToPlan(r.id, date, meal); setMode(""); flash("Added to your meal plan"); }}>Add</button>
+          </div>
+          <a className="small" href="#/plan">Open meal plan</a>
         </div>
       )}
 

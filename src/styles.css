@@ -58,3 +58,13 @@ label{display:block;font-size:.85rem;color:var(--muted);margin:.7rem 0}label inp
 .dot.synced{background:#3a9d5d}.dot.syncing{background:#e0a030}.dot.passcode,.dot.error{background:#d6335a}.dot.offline{background:#999}
 .prog{list-style:none;padding:0;margin:1rem 0}.prog li{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px solid var(--line);font-size:.88rem}
 .bar2{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.chips.types{align-items:center}.lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:.2rem}
+.weeknav{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:1.2rem 0 .6rem}
+.week{display:grid;gap:.6rem}@media(min-width:900px){.week{grid-template-columns:repeat(7,1fr);align-items:start}}
+.day{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.6rem .7rem}.day h3{margin:0 0 .4rem;font-size:.95rem}.day.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.day h3 em{color:var(--accent);font-size:.75rem;font-style:normal;margin-left:.3rem}
+.meal{display:flex;gap:.4rem;align-items:center;padding:.3rem 0;border-top:1px solid var(--line);font-size:.9rem}.meal a{flex:1;color:var(--ink);text-decoration:none}
+.badge{font-size:.65rem;text-transform:uppercase;letter-spacing:.05em;background:var(--soft);border-radius:99px;padding:.1rem .45rem;color:var(--muted)}
+.small{font-size:.85rem;margin:.2rem 0}.suggest textarea{margin-top:.25rem}.sug{border-top:1px solid var(--line);padding:.6rem 0}.sug .addrow{margin:.4rem 0 0}.addrow select{width:auto}
+.ingpick{list-style:none;padding:0;margin:.5rem 0}.ingpick li{padding:.3rem 0;border-bottom:1px solid var(--line)}.ingpick label{display:flex;gap:.5rem;align-items:center;margin:0;color:var(--ink);font-size:.95rem}
+.top nav a{padding:.3rem .4rem;font-size:.82rem}
+@media(max-width:430px){.top{gap:.4rem;padding-left:.7rem;padding-right:.7rem}.top nav{gap:0}.brand{font-size:1.05rem}.top nav a{padding:.3rem .35rem;font-size:.8rem}}

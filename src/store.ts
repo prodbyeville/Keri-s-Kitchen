@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import type { Recipe, RecipeDraft, ShoppingList } from "./types";
+import type { Ingredient, PlanEntry, Recipe, RecipeDraft, ShoppingList } from "./types";
 import { merge, type Data } from "./merge";
 
 const KEY = "kk.v1";
@@ -9,9 +9,9 @@ let onChange: (() => void) | null = null;
 function load(): Data {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) { const s = JSON.parse(raw); return { recipes: s.recipes || [], lists: s.lists || [], deleted: s.deleted || {} }; }
+    if (raw) { const s = JSON.parse(raw); return { recipes: s.recipes || [], lists: s.lists || [], plan: s.plan || [], deleted: s.deleted || {} }; }
   } catch { /* ignore corrupt data */ }
-  return { recipes: [], lists: [], deleted: {} };
+  return { recipes: [], lists: [], plan: [], deleted: {} };
 }
 
 let state: Data = load();
@@ -45,11 +45,28 @@ export const actions = {
     set({ ...state, recipes: state.recipes.map((r) => (r.id === id ? { ...r, ...patch, updatedAt: now() } : r)) });
   },
   deleteRecipe(id: string) {
+    const gone = state.plan.filter((p) => p.recipeId === id);
     set({
+      plan: state.plan.filter((p) => p.recipeId !== id),
       recipes: state.recipes.filter((r) => r.id !== id),
       lists: state.lists.map((l) => (l.meals.includes(id) ? { ...l, meals: l.meals.filter((m) => m !== id), updatedAt: now() } : l)),
-      deleted: { ...state.deleted, [id]: now() },
+      deleted: { ...state.deleted, [id]: now(), ...Object.fromEntries(gone.map((g) => [g.id, now()])) },
     });
+  },
+  addToPlan(recipeId: string, date: string, meal: string) {
+    const e: PlanEntry = { id: uid(), recipeId, date, meal, createdAt: now(), updatedAt: now() };
+    set({ ...state, plan: [...state.plan, e] });
+  },
+  removeFromPlan(id: string) {
+    set({ ...state, plan: state.plan.filter((p) => p.id !== id), deleted: { ...state.deleted, [id]: now() } });
+  },
+  addItemsToList(listId: string, recipeId: string, ings: Ingredient[]) {
+    const r = state.recipes.find((x) => x.id === recipeId);
+    actions.updateList(listId, (l) => ({
+      ...l,
+      meals: l.meals.includes(recipeId) ? l.meals : [...l.meals, recipeId],
+      items: [...l.items, ...ings.map((i) => ({ id: uid(), done: false, from: r?.title, text: [i.amount, i.item].filter(Boolean).join(" ") }))],
+    }));
   },
   createList(name: string, meals: string[] = []): string {
     const l: ShoppingList = { id: uid(), name, meals: [], items: [], createdAt: now(), updatedAt: now() };
@@ -76,6 +93,6 @@ export const actions = {
   importJSON(text: string) {
     const s = JSON.parse(text);
     if (!Array.isArray(s.recipes) || !Array.isArray(s.lists)) throw new Error("Not a Keri's Kitchen backup");
-    set(merge(state, { recipes: s.recipes, lists: s.lists, deleted: s.deleted || {} }));
+    set(merge(state, { recipes: s.recipes, lists: s.lists, plan: s.plan || [], deleted: s.deleted || {} }));
   },
 };

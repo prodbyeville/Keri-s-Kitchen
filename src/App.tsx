@@ -5,6 +5,7 @@ import { RecipeForm } from "./pages/RecipeForm";
 import { Import } from "./pages/Import";
 import { Lists, ListView } from "./pages/Lists";
 import { Settings } from "./pages/Settings";
+import { Plan } from "./pages/Plan";
 import { useSyncStatus } from "./sync";
 
 export function App() {
@@ -17,6 +18,7 @@ export function App() {
     case "edit": view = <RecipeForm id={id} />; break;
     case "import": view = <Import />; break;
     case "lists": view = id ? <ListView id={id} /> : <Lists />; break;
+    case "plan": view = <Plan />; break;
     case "settings": view = <Settings />; break;
     default: view = <Library />;
   }
@@ -28,7 +30,7 @@ export function App() {
       <header className="top">
         <a href="#/" className="brand">Keri's <em>Kitchen</em></a>
         <a href="#/settings" className={`dot ${status}`} title={`Sync: ${status}`} aria-label={`Sync ${status}`} />
-        <nav>{tab("", "Recipes")}{tab("lists", "Lists")}{tab("import", "Add")}{tab("settings", "More")}</nav>
+        <nav>{tab("", "Recipes")}{tab("plan", "Plan")}{tab("lists", "Lists")}{tab("import", "Add")}{tab("settings", "More")}</nav>
       </header>
       <main>{view}</main>
     </>

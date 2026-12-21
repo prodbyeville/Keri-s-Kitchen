@@ -6,7 +6,7 @@ import { merge, type Data } from "../src/merge.js";
 export const config = { maxDuration: 30 };
 
 const FILE = "data/kitchen.json";
-const empty = (): Data => ({ recipes: [], lists: [], deleted: {} });
+const empty = (): Data => ({ recipes: [], lists: [], plan: [], deleted: {} });
 
 async function gh(path: string, init: RequestInit = {}) {
   return fetch(`https://api.github.com/repos/${process.env.GITHUB_DATA_REPO}${path}`, {

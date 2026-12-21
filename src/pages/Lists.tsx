@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { actions, uid, useStore } from "../store";
 import { go } from "../router";
+import { fmt } from "../dates";
 
 export function Lists() {
   const { lists } = useStore();
@@ -12,7 +13,7 @@ export function Lists() {
       <div className="stack">
         {lists.map((l) => (
           <a key={l.id} className="row card" href={`#/lists/${l.id}`}>
-            <b>{l.name}</b><span className="muted">{l.meals.length} meals · {l.items.filter((i) => !i.done).length} to get</span>
+            <b>{l.name}</b><span className="muted">Added {fmt(l.createdAt)} · {l.meals.length} meals · {l.items.filter((i) => !i.done).length} to get</span>
           </a>
         ))}
       </div>
@@ -29,7 +30,7 @@ export function ListView({ id }: { id: string }) {
   const edit = (fn: Parameters<typeof actions.updateList>[1]) => actions.updateList(l.id, fn);
   const meals = l.meals.map((m) => recipes.find((r) => r.id === m)).filter(Boolean);
   const todo = l.items.filter((i) => !i.done), done = l.items.filter((i) => i.done);
-  const copy = () => navigator.clipboard.writeText(`${l.name}\n\n` + todo.map((i) => "☐ " + i.text).join("\n")).then(() => { setMsg("Copied"); setTimeout(() => setMsg(""), 1800); });
+  const copy = () => navigator.clipboard.writeText(`${l.name} (added ${fmt(l.createdAt)})\n\n` + todo.map((i) => "☐ " + i.text).join("\n")).then(() => { setMsg("Copied"); setTimeout(() => setMsg(""), 1800); });
 
   const row = (i: typeof l.items[number]) => (
     <li key={i.id} className={i.done ? "done" : ""}>
@@ -42,6 +43,7 @@ export function ListView({ id }: { id: string }) {
     <>
       <a href="#/lists" className="back">← Lists</a>
       <h1>{l.name}</h1>
+      <p className="muted">Added {fmt(l.createdAt)}</p>
       {meals.length > 0 && (
         <div className="chips">{meals.map((r) => <a key={r!.id} className="tag" href={`#/recipe/${r!.id}`}>{r!.title}</a>)}</div>
       )}

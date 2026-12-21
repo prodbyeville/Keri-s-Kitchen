@@ -1,6 +1,6 @@
-import type { Recipe, ShoppingList } from "./types";
+import type { PlanEntry, Recipe, ShoppingList } from "./types";
 
-export interface Data { recipes: Recipe[]; lists: ShoppingList[]; deleted: Record<string, number> }
+export interface Data { recipes: Recipe[]; lists: ShoppingList[]; plan: PlanEntry[]; deleted: Record<string, number> }
 type Item = { id: string; createdAt: number; updatedAt?: number };
 const ts = (x: Item) => x.updatedAt ?? x.createdAt ?? 0;
 
@@ -22,6 +22,7 @@ export function merge(a: Data, b: Data): Data {
   return {
     recipes: mergeItems(a.recipes || [], b.recipes || [], deleted),
     lists: mergeItems(a.lists || [], b.lists || [], deleted),
+    plan: mergeItems(a.plan || [], b.plan || [], deleted),
     deleted,
   };
 }

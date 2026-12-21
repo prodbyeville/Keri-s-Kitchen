@@ -3,6 +3,7 @@ import { useStore, actions } from "../store";
 import { COURSES, COURSE_NAMES, TAG_GROUPS } from "../taxonomy";
 import { fmtMin, totalMin } from "../util";
 import { go } from "../router";
+import { FOOD_TYPES, foodTypes } from "../foodtypes";
 
 export function Library() {
   const { recipes } = useStore();
@@ -14,6 +15,7 @@ export function Library() {
     sessionStorage.removeItem("kk.tag");
     return t ? [t] : [];
   });
+  const [types, setTypes] = useState<string[]>([]);
   const [fav, setFav] = useState(false);
   const [quick, setQuick] = useState(false);
   const [sort, setSort] = useState<"new" | "az">("new");
@@ -28,13 +30,14 @@ export function Library() {
       if (fav && !r.favorite) return false;
       if (quick && !(totalMin(r) > 0 && totalMin(r) <= 30)) return false;
       if (tags.some((t) => !r.tags.includes(t))) return false;
+      if (types.some((t) => !foodTypes(r).includes(t))) return false;
       if (n) {
         const hay = [r.title, r.description, r.course, r.category, ...r.tags, ...r.ingredients.map((i) => i.item)].join(" ").toLowerCase();
         if (!n.split(/\s+/).every((w) => hay.includes(w))) return false;
       }
       return true;
     });
-  }, [recipes, q, tags, fav, quick]);
+  }, [recipes, q, tags, types, fav, quick]);
 
   const shown = base
     .filter((r) => (!course || r.course === course) && (!cat || r.category === cat))
@@ -49,8 +52,10 @@ export function Library() {
   const grouped = Object.entries(TAG_GROUPS).map(([g, list]) => [g, list.filter((t) => counts.has(t) || tags.includes(t))] as const);
   const known = new Set(Object.values(TAG_GROUPS).flat());
   const other = [...counts.keys()].filter((t) => !known.has(t)).sort();
-  const filtering = !!(q || course || cat || tags.length || fav || quick);
-  const clear = () => { setQ(""); setCourse(""); setCat(""); setTags([]); setFav(false); setQuick(false); };
+  const filtering = !!(q || course || cat || tags.length || types.length || fav || quick);
+  const clear = () => { setQ(""); setCourse(""); setCat(""); setTags([]); setTypes([]); setFav(false); setQuick(false); };
+  const inScope = base.filter((r) => (!course || r.course === course) && (!cat || r.category === cat));
+  const typeCount = (t: string) => inScope.filter((r) => foodTypes(r).includes(t)).length;
 
   if (!recipes.length) {
     return (
@@ -80,6 +85,13 @@ export function Library() {
           ))}
         </div>
       )}
+
+      <div className="chips types">
+        <span className="lbl">Food</span>
+        {FOOD_TYPES.filter((t) => typeCount(t) || types.includes(t)).map((t) => (
+          <button key={t} className={types.includes(t) ? "tag on" : "tag"} onClick={() => setTypes((s) => (s.includes(t) ? s.filter((x) => x !== t) : [...s, t]))}>{t} <span>{typeCount(t)}</span></button>
+        ))}
+      </div>
 
       <div className="bar">
         <button className={fav ? "pill on" : "pill"} onClick={() => setFav(!fav)}>♥ Favorites</button>
