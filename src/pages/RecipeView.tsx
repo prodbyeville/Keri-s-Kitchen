@@ -5,6 +5,7 @@ import { go } from "../router";
 import { iso, MEALS } from "../dates";
 import { scaleAmount, inPantry } from "../ingredients";
 import { Icon, Tile, useNumbers } from "../look";
+import { byline } from "../byline";
 
 export function RecipeView({ id }: { id?: string }) {
   const { recipes, lists: allLists } = useStore();
@@ -22,6 +23,16 @@ export function RecipeView({ id }: { id?: string }) {
   const [scale, setScale] = useState(1);
   if (!r) return <p className="muted">Recipe not found. <a href="#/">Back to recipes</a></p>;
 
+  const b = byline(r);
+  const fromCard = /^handwritten|recipe binder|card/i.test(r.source || "");
+  const card: [string, string][] = [
+    ["No.", (nums.get(r.id) || "").replace("N°", "")],
+    ["Serves", r.servings || ""],
+    ["Prep", r.prepMin ? fmtMin(r.prepMin) : ""],
+    ["Cook", r.cookMin ? fmtMin(r.cookMin) : ""],
+    ["Total", r.prepMin && r.cookMin ? fmtMin(r.prepMin + r.cookMin) : ""],
+    ["From", (fromCard ? "Family card" : /^https?:/.test(r.source || "") ? "The web" : "")],
+  ].filter(([, v]) => v) as [string, string][];
   const flash = (m: string) => { setMsg(m); setTimeout(() => setMsg(""), 2200); };
   const groups = [...new Set(r.ingredients.map((i) => i.group || ""))];
   const sc = (a: string) => scaleAmount(a, scale);
@@ -50,18 +61,14 @@ export function RecipeView({ id }: { id?: string }) {
   return (
     <article className="recipe">
       <a href="#/" className="back">‹ Recipes</a>
-      <p className="kicker">{[nums.get(r.id), r.course, r.category].filter(Boolean).join(" · ")}</p>
-      <h1>{r.title}</h1>
+      <p className="kicker">{[r.course, r.category].filter(Boolean).join(" · ")}</p>
+      <h1>{b.title}</h1>
+      {b.label && <p className="byline">{b.label}</p>}
       {r.description && <p className="lede">{r.description}</p>}
       <Tile r={r} big />
-      {(r.prepMin || r.cookMin || r.servings) ? (
-        <div className="stats">
-          {r.prepMin ? <div><Icon name="knife" /><small>Prep</small><b>{fmtMin(r.prepMin)}</b></div> : null}
-          {r.cookMin ? <div><Icon name="pot" /><small>Cook</small><b>{fmtMin(r.cookMin)}</b></div> : null}
-          {r.prepMin && r.cookMin ? <div><Icon name="clock" /><small>Total</small><b>{fmtMin(r.prepMin + r.cookMin)}</b></div> : null}
-          {r.servings ? <div><Icon name="serves" /><small>Serves</small><b>{r.servings}</b></div> : null}
-        </div>
-      ) : null}
+      <dl className="recipecard">
+        {card.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
       {r.tags.length > 0 && <div className="chips">{r.tags.map((t) => <a key={t} className="tag" href="#/" onClick={() => sessionStorage.setItem("kk.tag", t)}>{t}</a>)}</div>}
 
       {needsReview && (

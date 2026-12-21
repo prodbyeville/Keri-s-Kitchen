@@ -62,7 +62,7 @@ export function Import() {
 
   return (
     <div className="form">
-      <h1>Add a recipe</h1>
+      <h1>Add a <em>recipe</em></h1>
       <div className="seg">
         {(["link", "photo", "bulk", "text"] as const).map((m) => <button key={m} className={mode === m ? "on" : ""} onClick={() => setMode(m)}>{{ link: "Link", photo: "Photo", bulk: "Many", text: "Text" }[m]}</button>)}
       </div>

@@ -9,6 +9,7 @@ import { Settings } from "./pages/Settings";
 import { Plan } from "./pages/Plan";
 import { Cook } from "./pages/Cook";
 import { Pantry } from "./pages/Pantry";
+import { Contents } from "./pages/Contents";
 import { useSyncStatus } from "./sync";
 
 const ICONS: Record<string, ReactNode> = {
@@ -32,11 +33,12 @@ export function App() {
     case "pantry": view = <Pantry />; break;
     case "cook": return <Cook id={id} scale={extra} />;
     case "plan": view = <Plan />; break;
+    case "contents": view = <Contents />; break;
     case "settings": view = <Settings />; break;
     default: view = <Library />;
   }
   // Which tab a page belongs to, so the right tab stays lit on detail pages.
-  const section = ({ recipe: "", edit: "", new: "import", pantry: "lists" } as Record<string, string>)[page ?? ""] ?? (page || "");
+  const section = ({ recipe: "", edit: "", contents: "", new: "import", pantry: "lists" } as Record<string, string>)[page ?? ""] ?? (page || "");
   const tab = (p: string, label: string, icon: string) => (
     <a href={`#/${p}`} className={section === p ? "on" : ""} aria-current={section === p ? "page" : undefined}>
       <span className="ti">

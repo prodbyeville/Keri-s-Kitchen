@@ -28,7 +28,7 @@ export function Pantry() {
   return (
     <>
       <a href="#/lists" className="back">‹ Lists</a>
-      <h1>Pantry</h1>
+      <h1>The <em>pantry</em></h1>
       <p className="muted">Things you always have at home. They're left off your grocery lists, and unchecked when you add a recipe's ingredients.</p>
       <form className="addrow" onSubmit={(e) => { e.preventDefault(); add(text.split(",")); setText(""); }}>
         <input placeholder="Add an item, like olive oil" value={text} onChange={(e) => setText(e.target.value)} />

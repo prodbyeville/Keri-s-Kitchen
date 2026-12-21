@@ -11,7 +11,7 @@ export function Lists() {
   const pantryN = all.find((l) => l.id === PANTRY_ID)?.items.length || 0;
   return (
     <>
-      <h1>Lists</h1>
+      <h1>Shopping <em>lists</em></h1>
       <button className="btn" onClick={() => { const n = prompt("Name your list", "Groceries"); if (n) go("lists/" + actions.createList(n)); }}>＋ New list</button>
       <a className="row card pantrycard" href="#/pantry"><b>🧂 Pantry</b><span className="muted">{pantryN ? `${pantryN} items you always have` : "Set up what you always have at home"}</span></a>
       {!lists.length && <p className="muted">Make a list from any recipe's "Add to list" button, or tick several recipes on the Recipes page to build a meal plan.</p>}

@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { useStore } from "../store";
 import { go } from "../router";
+import { cleanTitle } from "../byline";
 import { scaleAmount, ingredientsInStep } from "../ingredients";
 
 interface Timer { id: number; label: string; end: number; fired: boolean }
@@ -153,7 +154,7 @@ export function Cook({ id, scale }: { id?: string; scale?: string }) {
       <div className="cook-top">
         <button className="cook-x" onClick={() => go("recipe/" + r.id)} aria-label="Exit cooking mode">✕</button>
         <div className="cook-title">
-          <b>{r.title}</b>
+          <b>{cleanTitle(r)}</b>
           <span>{page === 0 ? "Get ready" : `Step ${page} of ${last}`}{f !== 1 ? ` · ${f}× recipe` : ""}</span>
         </div>
         <span className={"cook-wake " + wake} title={wake === "on" ? "Screen will stay on" : wake === "none" ? "This browser can't keep the screen on" : "Screen may dim"}>
@@ -183,7 +184,7 @@ export function Cook({ id, scale }: { id?: string; scale?: string }) {
       <div className="cook-body">
         {page === 0 && (
           <>
-            <h2>Gather your ingredients</h2>
+            <h2>Gather your <em>ingredients</em></h2>
             <p className="muted">Tap each one as you set it out.</p>
             {ingredientList}
             {!steps.length && <p className="note">This recipe doesn't have steps yet. Tap ✕ and then Edit to add them.</p>}

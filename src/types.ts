@@ -4,6 +4,7 @@ export interface Recipe {
   id: string;
   title: string;
   description?: string;
+  by?: string; // who the recipe came from, e.g. "Mary Neidig"
   course: string;
   category?: string;
   tags: string[];

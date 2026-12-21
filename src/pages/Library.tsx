@@ -6,13 +6,18 @@ import { go } from "../router";
 import { iso } from "../dates";
 import { Tile, useNumbers } from "../look";
 import { FOOD_TYPES, foodTypes } from "../foodtypes";
+import { cleanTitle } from "../byline";
 
 export function Library() {
   const { recipes, plan } = useStore();
   const todayIso = iso(new Date());
   const today = plan.filter((p) => p.date === todayIso).map((p) => ({ p, r: recipes.find((x) => x.id === p.recipeId) })).filter((x) => x.r);
   const [q, setQ] = useState("");
-  const [course, setCourse] = useState("");
+  const [course, setCourse] = useState(() => {
+    const c = sessionStorage.getItem("kk.course") || "";
+    sessionStorage.removeItem("kk.course");
+    return c;
+  });
   const [cat, setCat] = useState("");
   const [tags, setTags] = useState<string[]>(() => {
     const t = sessionStorage.getItem("kk.tag");
@@ -40,7 +45,7 @@ export function Library() {
       if (tags.some((t) => !r.tags.includes(t))) return false;
       if (types.some((t) => !foodTypes(r).includes(t))) return false;
       if (n) {
-        const hay = [r.title, r.description, r.course, r.category, ...r.tags, ...r.ingredients.map((i) => i.item)].join(" ").toLowerCase();
+        const hay = [r.title, r.by, r.description, r.course, r.category, ...r.tags, ...r.ingredients.map((i) => i.item)].join(" ").toLowerCase();
         if (!n.split(/\s+/).every((w) => hay.includes(w))) return false;
       }
       return true;
@@ -68,7 +73,7 @@ export function Library() {
   if (!recipes.length) {
     return (
       <div className="empty">
-        <h1>Welcome to Keri's Kitchen</h1>
+        <h1>Welcome to Keri's <em>Kitchen</em></h1>
         <p>No recipes yet. Add the first one from a link, a photo, a screenshot, or by typing it in.</p>
         <a className="btn" href="#/import">Add a recipe</a>
       </div>
@@ -78,14 +83,17 @@ export function Library() {
   return (
     <>
       <header className="masthead">
-        <p className="kicker">The family recipe book · {recipes.length} recipes</p>
-        <h1>Keri's Kitchen</h1>
+        <div className="mastrow">
+          <p className="kicker">The family recipe book</p>
+          <a className="toclink" href="#/contents">Contents</a>
+        </div>
+        <h1>Keri's <em>Kitchen</em></h1>
       </header>
       {today.length > 0 && (
         <div className="today">
           <h4>Planned for today</h4>
           {today.map(({ p, r }) => (
-            <div key={p.id} className="todayrow"><span className="badge">{p.meal}</span><a href={`#/recipe/${r!.id}`}>{r!.title}</a><a className="btn small" href={`#/cook/${r!.id}`}>Cook</a></div>
+            <div key={p.id} className="todayrow"><span className="badge">{p.meal}</span><a href={`#/recipe/${r!.id}`}>{cleanTitle(r!)}</a><a className="btn small" href={`#/cook/${r!.id}`}>Cook</a></div>
           ))}
         </div>
       )}
@@ -149,7 +157,7 @@ export function Library() {
           <article key={r.id} className={"card" + (selecting ? " selecting" : "") + (picked.includes(r.id) ? " picked" : "")}>
             <a href={`#/recipe/${r.id}`} onClick={(e) => { if (selecting) { e.preventDefault(); pick(r.id); } }}>
               <Tile r={r} num={nums.get(r.id)} />
-              <h3>{r.title}</h3>
+              <h3>{cleanTitle(r)}</h3>
               <p className="meta">{[r.category || r.course, totalMin(r) ? fmtMin(totalMin(r)) : ""].filter(Boolean).join(" · ")}</p>
             </a>
             {selecting

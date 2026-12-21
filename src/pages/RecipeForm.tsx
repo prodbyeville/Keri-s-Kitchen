@@ -5,6 +5,7 @@ import { takePending } from "../draft";
 import { resizeImage } from "../util";
 import { go } from "../router";
 import type { RecipeDraft } from "../types";
+import { byline } from "../byline";
 
 const blank: RecipeDraft = { title: "", description: "", course: "Dinner", category: "", tags: [], servings: "", ingredients: [{ amount: "", item: "" }], steps: [""], notes: "" };
 
@@ -34,6 +35,7 @@ export function RecipeForm({ id }: { id?: string }) {
       <h1>{existing ? "Edit recipe" : "New recipe"}</h1>
       {!existing && d.source && <p className="note">Imported from {d.source}. Check it over, then save.</p>}
       <label>Title<input value={d.title} onChange={(e) => set("title", e.target.value)} /></label>
+      <label>From the kitchen of<input placeholder={byline({ title: d.title }).name || "Who this recipe came from"} value={d.by || ""} onChange={(e) => set("by", e.target.value || undefined)} /></label>
       <label>Short description<input value={d.description || ""} onChange={(e) => set("description", e.target.value)} /></label>
 
       <div className="two">

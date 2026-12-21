@@ -4,6 +4,7 @@ import { addDays, fmt, fmtShort, fromIso, iso, MEALS, weekStart } from "../dates
 import { go } from "../router";
 import { localSuggest, type Suggestion } from "../foodtypes";
 import { getPasscode } from "../importApi";
+import { cleanTitle } from "../byline";
 import type { Recipe } from "../types";
 
 export function Plan() {
@@ -30,7 +31,7 @@ export function Plan() {
 
   return (
     <>
-      <h1>Meal plan</h1>
+      <h1>Meal <em>plan</em></h1>
       <Suggest days={days} />
 
       <div className="weeknav">
@@ -72,7 +73,7 @@ export function Plan() {
             <div className="sheet-list">
               {recipes.filter(matches).slice(0, 30).map((r) => (
                 <button key={r.id} className="row" onClick={() => { actions.addToPlan(r.id, open, meal); setOpen(null); setQ(""); }}>
-                  <span>{r.title}</span><span className="muted">{r.category || r.course}</span>
+                  <span>{cleanTitle(r)}</span><span className="muted">{r.category || r.course}</span>
                 </button>
               ))}
               {!recipes.filter(matches).length && <p className="muted">No recipes match.</p>}
@@ -133,7 +134,7 @@ function Suggest({ days }: { days: Date[] }) {
         const r = byId.get(s.id)!;
         return (
           <div className="sug" key={s.id}>
-            <a href={`#/recipe/${r.id}`}><b>{r.title}</b></a>
+            <a href={`#/recipe/${r.id}`}><b>{cleanTitle(r)}</b></a>
             <p className="small">{s.reason}</p>
             {s.missing.length > 0 && <p className="muted small">You'd also need: {s.missing.join(", ")}</p>}
             <div className="addrow">

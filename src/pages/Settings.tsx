@@ -13,7 +13,7 @@ export function Settings() {
   const label = { off: "Not set up", idle: "Waiting", syncing: "Syncing…", synced: "All synced", offline: "Offline, will retry", passcode: "Passcode needed", error: "Problem" }[status];
   return (
     <div className="form">
-      <h1>More</h1>
+      <h1>Settings &amp; <em>more</em></h1>
       <p className="muted">{recipes.length} recipes · {lists.length} lists. Saved on this device and synced to the cloud when it's set up.</p>
       <div className="actions">
         <button className="btn" onClick={() => download(`kerris-kitchen-${new Date().toISOString().slice(0, 10)}.json`, actions.exportJSON())}>Download backup</button>
