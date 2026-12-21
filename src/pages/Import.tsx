@@ -15,7 +15,7 @@ export function Import() {
   const [needPass, setNeedPass] = useState(false);
   const [pass, setPass] = useState(getPasscode());
 
-  const [prog, setProg] = useState<{ name: string; state: "wait" | "work" | "ok" | "fail"; msg?: string }[]>([]);
+  const [prog, setProg] = useState<{ name: string; state: "wait" | "work" | "ok" | "fail"; msg?: string; id?: string }[]>([]);
 
   const runBulk = async () => {
     setErr(""); setBusy(true);
@@ -30,8 +30,8 @@ export function Import() {
         try {
           const r = await resizeImage(files[i], 1500, 0.8);
           const d = await importRecipe({ images: [{ mediaType: r.mediaType, data: r.base64 }] });
-          actions.addRecipe({ ...d, tags: [...new Set([...d.tags, "To Review"])] });
-          upd(i, { name: files[i].name, state: "ok", msg: d.title });
+          const id = actions.addRecipe({ ...d, tags: [...new Set([...d.tags, "To Review"])] });
+          upd(i, { name: files[i].name, state: "ok", msg: d.title, id });
         } catch (e) {
           const m = e instanceof Error ? e.message : "Failed";
           upd(i, { name: files[i].name, state: "fail", msg: m === "PASSCODE" ? "Passcode needed" : m });
@@ -40,6 +40,7 @@ export function Import() {
       }
     };
     await Promise.all([worker(), worker(), worker()]);
+    setFiles([]); // so the same photos can't be imported twice by accident
     setBusy(false);
   };
 
@@ -58,6 +59,8 @@ export function Import() {
     } finally { setBusy(false); }
   };
 
+  const bulkDone = mode === "bulk" && !busy && prog.length > 0 && prog.every((p) => p.state === "ok" || p.state === "fail");
+  const added = prog.filter((p) => p.state === "ok" && p.id);
   const ready = mode === "link" ? /^https?:\/\//.test(url.trim()) : mode === "text" ? text.trim().length > 20 : files.length > 0;
 
   return (
@@ -78,6 +81,7 @@ export function Import() {
         <>
           <label>Pick lots of screenshots. Each image becomes its own recipe.
             <input type="file" accept="image/*" multiple onChange={(e) => { setFiles([...(e.target.files || [])]); setProg([]); }} />
+            {bulkDone && <small>Pick more photos to import another batch.</small>}
             {files.length > 0 && <small>{files.length} selected</small>}
           </label>
           <p className="muted">They're saved right away and tagged "To Review" so you can check each one later. If a recipe is split across several screenshots, use the Photo tab for that one instead.</p>
@@ -85,6 +89,12 @@ export function Import() {
             <>
               <div className="bar2"><i style={{ width: `${(prog.filter((p) => p.state === "ok" || p.state === "fail").length / prog.length) * 100}%` }} /></div>
               <p className="muted">{prog.filter((p) => p.state === "ok").length} added · {prog.filter((p) => p.state === "fail").length} failed · {prog.length} total</p>
+              {bulkDone && added.length > 0 && (
+                <div className="done-list">
+                  <h4>Added to your recipes</h4>
+                  <ul>{added.map((p) => <li key={p.id}><a href={`#/recipe/${p.id}`}>{p.msg}</a><span>To review</span></li>)}</ul>
+                </div>
+              )}
               <ul className="prog">{prog.filter((p) => p.state === "fail" || p.state === "work").map((p, i) => <li key={i}><span>{p.name}</span><span>{p.state === "work" ? "reading…" : p.msg}</span></li>)}</ul>
             </>
           )}
@@ -99,11 +109,17 @@ export function Import() {
         </div>
       )}
       {err && <p className="error">{err}</p>}
+      {bulkDone ? (
+        <div className="actions">
+          <a className="btn" href="#/">See them in your recipes</a>
+        </div>
+      ) : (
       <div className="actions">
         <button className="btn" disabled={!ready || busy} onClick={mode === "bulk" ? runBulk : run}>{busy ? "Reading…" : mode === "bulk" ? `Import ${files.length || ""} recipes` : "Import"}</button>
         <a className="link" href="#/new">Or type it in by hand</a>
       </div>
-      <p className="muted">You'll get to review and fix anything before it's saved.</p>
+      )}
+      {mode !== "bulk" && <p className="muted">You'll get to review and fix anything before it's saved.</p>}
     </div>
   );
 }

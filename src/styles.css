@@ -306,3 +306,11 @@ label input,label select,label textarea{margin-top:.3rem}
 .tocgroup li a small{font:500 10.5px var(--mono);letter-spacing:.06em;color:var(--muted)}
 .tocgroup li a:hover span{text-decoration:underline;text-underline-offset:3px}
 @media (min-width:900px){.tocgroups{columns:2;column-gap:3rem}}
+
+/* finished batch import */
+.done-list{margin:1rem 0}
+.done-list h4{margin:0 0 .3rem}
+.done-list ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--ink)}
+.done-list li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem 0;border-bottom:1px dotted var(--muted)}
+.done-list li a{font:400 1.15rem/1.25 var(--serif);color:var(--ink);text-decoration:none}
+.done-list li span{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
