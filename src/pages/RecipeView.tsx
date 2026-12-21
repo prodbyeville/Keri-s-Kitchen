@@ -4,11 +4,13 @@ import { fmtMin } from "../util";
 import { go } from "../router";
 import { iso, MEALS } from "../dates";
 import { scaleAmount, inPantry } from "../ingredients";
+import { Icon, Tile, useNumbers } from "../look";
 
 export function RecipeView({ id }: { id?: string }) {
   const { recipes, lists: allLists } = useStore();
   const lists = allLists.filter((l) => l.id !== PANTRY_ID);
   const pk = pantryKeys(allLists);
+  const nums = useNumbers(recipes);
   const r = recipes.find((x) => x.id === id);
   const [checked, setChecked] = useState<Set<string>>(new Set());
   const [mode, setMode] = useState<"" | "list" | "plan">("");
@@ -47,14 +49,20 @@ export function RecipeView({ id }: { id?: string }) {
 
   return (
     <article className="recipe">
-      <a href="#/" className="back">← All recipes</a>
-      {r.image && <img className="hero" src={r.image} alt="" />}
+      <a href="#/" className="back">‹ Recipes</a>
+      <p className="kicker">{[nums.get(r.id), r.course, r.category].filter(Boolean).join(" · ")}</p>
       <h1>{r.title}</h1>
       {r.description && <p className="lede">{r.description}</p>}
-      <p className="meta">
-        {[r.category || r.course, r.servings && `Serves ${r.servings}`, r.prepMin && `Prep ${fmtMin(r.prepMin)}`, r.cookMin && `Cook ${fmtMin(r.cookMin)}`].filter(Boolean).join(" · ")}
-      </p>
-      <div className="chips">{r.tags.map((t) => <a key={t} className="tag" href="#/" onClick={() => sessionStorage.setItem("kk.tag", t)}>{t}</a>)}</div>
+      <Tile r={r} big />
+      {(r.prepMin || r.cookMin || r.servings) ? (
+        <div className="stats">
+          {r.prepMin ? <div><Icon name="knife" /><small>Prep</small><b>{fmtMin(r.prepMin)}</b></div> : null}
+          {r.cookMin ? <div><Icon name="pot" /><small>Cook</small><b>{fmtMin(r.cookMin)}</b></div> : null}
+          {r.prepMin && r.cookMin ? <div><Icon name="clock" /><small>Total</small><b>{fmtMin(r.prepMin + r.cookMin)}</b></div> : null}
+          {r.servings ? <div><Icon name="serves" /><small>Serves</small><b>{r.servings}</b></div> : null}
+        </div>
+      ) : null}
+      {r.tags.length > 0 && <div className="chips">{r.tags.map((t) => <a key={t} className="tag" href="#/" onClick={() => sessionStorage.setItem("kk.tag", t)}>{t}</a>)}</div>}
 
       {needsReview && (
         <div className="note review">
@@ -63,14 +71,13 @@ export function RecipeView({ id }: { id?: string }) {
         </div>
       )}
       {!r.steps.length && <p className="note">This recipe has no steps yet. Tap Edit to add them.</p>}
-      <a className="btn cookbtn" href={`#/cook/${r.id}${scale !== 1 ? "/" + scale : ""}`}>👩‍🍳 Start cooking</a>
-      <div className="bar">
-        <button className={r.favorite ? "pill on" : "pill"} onClick={() => actions.updateRecipe(r.id, { favorite: !r.favorite })}>♥ {r.favorite ? "Favorited" : "Favorite"}</button>
-        <button className="pill" onClick={openList}>＋ Add to list</button>
-        <button className="pill" onClick={() => setMode(mode === "plan" ? "" : "plan")}>📅 Add to plan</button>
-        <button className="pill" onClick={() => navigator.clipboard.writeText(text).then(() => flash("Ingredients copied"))}>Copy ingredients</button>
-        <button className="pill" onClick={share}>Share</button>
-        <a className="pill" href={`#/edit/${r.id}`}>Edit</a>
+      <a className="btn cookbtn" href={`#/cook/${r.id}${scale !== 1 ? "/" + scale : ""}`}>Start cooking</a>
+      <div className="actionrow">
+        <button className={r.favorite ? "on" : ""} onClick={() => actions.updateRecipe(r.id, { favorite: !r.favorite })}><Icon name="heart" /><span>{r.favorite ? "Saved" : "Favorite"}</span></button>
+        <button className={mode === "list" ? "on" : ""} onClick={openList}><Icon name="list" /><span>Add to list</span></button>
+        <button className={mode === "plan" ? "on" : ""} onClick={() => setMode(mode === "plan" ? "" : "plan")}><Icon name="calendar" /><span>Plan</span></button>
+        <button onClick={share}><Icon name="share" /><span>Share</span></button>
+        <a href={`#/edit/${r.id}`}><Icon name="edit" /><span>Edit</span></a>
       </div>
       {msg && <p className="toast">{msg}</p>}
 
@@ -112,7 +119,7 @@ export function RecipeView({ id }: { id?: string }) {
 
       <div className="cols">
         <section>
-          <h2>Ingredients</h2>
+          <h2>Ingredients <button className="link copy" onClick={() => navigator.clipboard.writeText(text).then(() => flash("Ingredients copied"))}><Icon name="copy" size={16} /> Copy</button></h2>
           <div className="scale" role="group" aria-label="Recipe size">
             {[0.5, 1, 2, 3].map((x) => <button key={x} className={scale === x ? "pill on" : "pill"} onClick={() => setScale(x)}>{x === 0.5 ? "½×" : x + "×"}</button>)}
           </div>
@@ -122,7 +129,7 @@ export function RecipeView({ id }: { id?: string }) {
               <ul className="ings">
                 {r.ingredients.map((i, n) => ({ i, k: String(n) })).filter(({ i }) => (i.group || "") === g).map(({ i, k }) => (
                   <li key={k} className={checked.has(k) ? "done" : ""} onClick={() => setChecked((s) => { const x = new Set(s); x.has(k) ? x.delete(k) : x.add(k); return x; })}>
-                    <b>{sc(i.amount)}</b> {i.item}
+                    <b>{sc(i.amount)}</b><span>{i.item}</span>
                   </li>
                 ))}
               </ul>
@@ -130,7 +137,7 @@ export function RecipeView({ id }: { id?: string }) {
           ))}
         </section>
         <section>
-          <h2>Steps</h2>
+          <h2>Directions</h2>
           <ol className="steps">{r.steps.map((s, n) => <li key={n}>{s}</li>)}</ol>
           {r.notes && <><h2>Notes</h2><p className="notes">{r.notes}</p></>}
           {r.source && <p className="muted">Source: {/^https?:/.test(r.source) ? <a href={r.source} target="_blank" rel="noreferrer">{new URL(r.source).hostname}</a> : r.source}</p>}

@@ -4,6 +4,7 @@ import { COURSES, COURSE_NAMES, TAG_GROUPS } from "../taxonomy";
 import { fmtMin, totalMin } from "../util";
 import { go } from "../router";
 import { iso } from "../dates";
+import { Tile, useNumbers } from "../look";
 import { FOOD_TYPES, foodTypes } from "../foodtypes";
 
 export function Library() {
@@ -24,6 +25,10 @@ export function Library() {
   const [sort, setSort] = useState<"new" | "az">("new");
   const [showTags, setShowTags] = useState(tags.length > 0);
   const [picked, setPicked] = useState<string[]>([]);
+  const [selecting, setSelecting] = useState(false);
+  const nums = useNumbers(recipes);
+  const pick = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  const stopSelecting = () => { setSelecting(false); setPicked([]); };
 
   const toggle = (t: string) => setTags((s) => (s.includes(t) ? s.filter((x) => x !== t) : [...s, t]));
 
@@ -72,6 +77,10 @@ export function Library() {
 
   return (
     <>
+      <header className="masthead">
+        <p className="kicker">The family recipe book · {recipes.length} recipes</p>
+        <h1>Keri's Kitchen</h1>
+      </header>
       {today.length > 0 && (
         <div className="today">
           <h4>Planned for today</h4>
@@ -82,7 +91,7 @@ export function Library() {
       )}
       <input className="search" type="search" placeholder="Search recipes, ingredients, tags…" value={q} onChange={(e) => setQ(e.target.value)} />
 
-      <div className="chips">
+      <div className="chips scroll">
         <button className={!course ? "chip on" : "chip"} onClick={() => { setCourse(""); setCat(""); }}>All <span>{base.length}</span></button>
         {COURSE_NAMES.filter((c) => courseCount(c) || c === course).map((c) => (
           <button key={c} className={course === c ? "chip on" : "chip"} onClick={() => { setCourse(c); setCat(""); }}>{c} <span>{courseCount(c)}</span></button>
@@ -90,14 +99,14 @@ export function Library() {
       </div>
 
       {course && COURSES[course].length > 0 && (
-        <div className="chips sub">
+        <div className="chips sub scroll">
           {COURSES[course].filter((c) => catCount(c) || c === cat).map((c) => (
             <button key={c} className={cat === c ? "chip on" : "chip"} onClick={() => setCat(cat === c ? "" : c)}>{c} <span>{catCount(c)}</span></button>
           ))}
         </div>
       )}
 
-      <div className="chips types">
+      <div className="chips types scroll">
         <span className="lbl">Food</span>
         {FOOD_TYPES.filter((t) => typeCount(t) || types.includes(t)).map((t) => (
           <button key={t} className={types.includes(t) ? "tag on" : "tag"} onClick={() => setTypes((s) => (s.includes(t) ? s.filter((x) => x !== t) : [...s, t]))}>{t} <span>{typeCount(t)}</span></button>
@@ -108,6 +117,7 @@ export function Library() {
         <button className={fav ? "pill on" : "pill"} onClick={() => setFav(!fav)}>♥ Favorites</button>
         <button className={quick ? "pill on" : "pill"} onClick={() => setQuick(!quick)}>⏱ Under 30 min</button>
         <button className={showTags || tags.length ? "pill on" : "pill"} onClick={() => setShowTags(!showTags)}>Tags{tags.length ? ` (${tags.length})` : ""}</button>
+        <button className={selecting ? "pill on" : "pill"} onClick={() => (selecting ? stopSelecting() : setSelecting(true))}>{selecting ? "Done selecting" : "Select"}</button>
         <select value={sort} onChange={(e) => setSort(e.target.value as "new" | "az")}>
           <option value="new">Newest</option><option value="az">A to Z</option>
         </select>
@@ -125,25 +135,26 @@ export function Library() {
         </div>
       )}
 
-      {picked.length > 0 && (
+      {selecting && (
         <div className="sticky">
-          <span>{picked.length} selected</span>
-          <button className="btn small" onClick={() => { const id = actions.createList("Meal plan " + new Date().toLocaleDateString(undefined, { month: "short", day: "numeric" }), picked); go("lists/" + id); }}>Make a list</button>
-          <button className="link" onClick={() => setPicked([])}>Cancel</button>
+          <span>{picked.length ? `${picked.length} selected` : "Tap recipes to add to a list"}</span>
+          <button className="btn small" disabled={!picked.length} onClick={() => { const id = actions.createList("Meal plan " + new Date().toLocaleDateString(undefined, { month: "short", day: "numeric" }), picked); go("lists/" + id); }}>Make a list</button>
+          <button className="link" onClick={stopSelecting}>Cancel</button>
         </div>
       )}
 
       <p className="count">{shown.length} recipe{shown.length === 1 ? "" : "s"}</p>
       <div className="grid">
         {shown.map((r) => (
-          <article key={r.id} className="card">
-            <a href={`#/recipe/${r.id}`}>
-              <div className="thumb" style={r.image ? { backgroundImage: `url(${r.image})` } : undefined}>{!r.image && <span>{r.title[0]}</span>}</div>
+          <article key={r.id} className={"card" + (selecting ? " selecting" : "") + (picked.includes(r.id) ? " picked" : "")}>
+            <a href={`#/recipe/${r.id}`} onClick={(e) => { if (selecting) { e.preventDefault(); pick(r.id); } }}>
+              <Tile r={r} num={nums.get(r.id)} />
               <h3>{r.title}</h3>
               <p className="meta">{[r.category || r.course, totalMin(r) ? fmtMin(totalMin(r)) : ""].filter(Boolean).join(" · ")}</p>
             </a>
-            <label className="pick"><input type="checkbox" checked={picked.includes(r.id)} onChange={() => setPicked((p) => (p.includes(r.id) ? p.filter((x) => x !== r.id) : [...p, r.id]))} /> Add to list</label>
-            <button className={r.favorite ? "heart on" : "heart"} aria-label="Favorite" onClick={() => actions.updateRecipe(r.id, { favorite: !r.favorite })}>♥</button>
+            {selecting
+              ? <span className="selmark" aria-hidden="true">{picked.includes(r.id) ? "✓" : ""}</span>
+              : <button className={r.favorite ? "heart on" : "heart"} aria-label={r.favorite ? "Remove from favorites" : "Add to favorites"} onClick={() => actions.updateRecipe(r.id, { favorite: !r.favorite })}>♥</button>}
           </article>
         ))}
       </div>

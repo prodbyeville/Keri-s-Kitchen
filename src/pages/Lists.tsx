@@ -57,7 +57,7 @@ export function ListView({ id }: { id: string }) {
 
   return (
     <>
-      <a href="#/lists" className="back">← Lists</a>
+      <a href="#/lists" className="back">‹ Lists</a>
       <h1>{l.name}</h1>
       <p className="muted">Added {fmt(l.createdAt)}</p>
       {meals.length > 0 && (
