@@ -1,0 +1,33 @@
+import { useRoute } from "./router";
+import { Library } from "./pages/Library";
+import { RecipeView } from "./pages/RecipeView";
+import { RecipeForm } from "./pages/RecipeForm";
+import { Import } from "./pages/Import";
+import { Lists, ListView } from "./pages/Lists";
+import { Settings } from "./pages/Settings";
+
+export function App() {
+  const [page, id] = useRoute();
+  let view;
+  switch (page) {
+    case "recipe": view = <RecipeView id={id} />; break;
+    case "new": view = <RecipeForm />; break;
+    case "edit": view = <RecipeForm id={id} />; break;
+    case "import": view = <Import />; break;
+    case "lists": view = id ? <ListView id={id} /> : <Lists />; break;
+    case "settings": view = <Settings />; break;
+    default: view = <Library />;
+  }
+  const tab = (p: string, label: string) => (
+    <a href={`#/${p}`} className={(page || "") === p ? "on" : ""}>{label}</a>
+  );
+  return (
+    <>
+      <header className="top">
+        <a href="#/" className="brand">Keri's <em>Kitchen</em></a>
+        <nav>{tab("", "Recipes")}{tab("lists", "Lists")}{tab("import", "Add")}{tab("settings", "More")}</nav>
+      </header>
+      <main>{view}</main>
+    </>
+  );
+}

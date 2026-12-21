@@ -1,0 +1,25 @@
+export interface Ingredient { amount: string; item: string; group?: string }
+
+export interface Recipe {
+  id: string;
+  title: string;
+  description?: string;
+  course: string;
+  category?: string;
+  tags: string[];
+  servings?: string;
+  prepMin?: number;
+  cookMin?: number;
+  ingredients: Ingredient[];
+  steps: string[];
+  notes?: string;
+  source?: string;
+  image?: string; // small JPEG data URL
+  favorite: boolean;
+  createdAt: number;
+}
+
+export type RecipeDraft = Omit<Recipe, "id" | "favorite" | "createdAt">;
+
+export interface ListItem { id: string; text: string; done: boolean; from?: string }
+export interface ShoppingList { id: string; name: string; meals: string[]; items: ListItem[]; createdAt: number }

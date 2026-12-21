@@ -1,0 +1,130 @@
+import { useMemo, useState } from "react";
+import { useStore, actions } from "../store";
+import { COURSES, COURSE_NAMES, TAG_GROUPS } from "../taxonomy";
+import { fmtMin, totalMin } from "../util";
+import { go } from "../router";
+
+export function Library() {
+  const { recipes } = useStore();
+  const [q, setQ] = useState("");
+  const [course, setCourse] = useState("");
+  const [cat, setCat] = useState("");
+  const [tags, setTags] = useState<string[]>(() => {
+    const t = sessionStorage.getItem("kk.tag");
+    sessionStorage.removeItem("kk.tag");
+    return t ? [t] : [];
+  });
+  const [fav, setFav] = useState(false);
+  const [quick, setQuick] = useState(false);
+  const [sort, setSort] = useState<"new" | "az">("new");
+  const [showTags, setShowTags] = useState(tags.length > 0);
+  const [picked, setPicked] = useState<string[]>([]);
+
+  const toggle = (t: string) => setTags((s) => (s.includes(t) ? s.filter((x) => x !== t) : [...s, t]));
+
+  const base = useMemo(() => {
+    const n = q.trim().toLowerCase();
+    return recipes.filter((r) => {
+      if (fav && !r.favorite) return false;
+      if (quick && !(totalMin(r) > 0 && totalMin(r) <= 30)) return false;
+      if (tags.some((t) => !r.tags.includes(t))) return false;
+      if (n) {
+        const hay = [r.title, r.description, r.course, r.category, ...r.tags, ...r.ingredients.map((i) => i.item)].join(" ").toLowerCase();
+        if (!n.split(/\s+/).every((w) => hay.includes(w))) return false;
+      }
+      return true;
+    });
+  }, [recipes, q, tags, fav, quick]);
+
+  const shown = base
+    .filter((r) => (!course || r.course === course) && (!cat || r.category === cat))
+    .sort((a, b) => (sort === "az" ? a.title.localeCompare(b.title) : b.createdAt - a.createdAt));
+
+  const courseCount = (c: string) => base.filter((r) => r.course === c).length;
+  const catCount = (c: string) => base.filter((r) => r.course === course && r.category === c).length;
+
+  // Tag facets: suggested groups first, then any custom tags in use.
+  const counts = new Map<string, number>();
+  base.filter((r) => (!course || r.course === course) && (!cat || r.category === cat)).forEach((r) => r.tags.forEach((t) => counts.set(t, (counts.get(t) || 0) + 1)));
+  const grouped = Object.entries(TAG_GROUPS).map(([g, list]) => [g, list.filter((t) => counts.has(t) || tags.includes(t))] as const);
+  const known = new Set(Object.values(TAG_GROUPS).flat());
+  const other = [...counts.keys()].filter((t) => !known.has(t)).sort();
+  const filtering = !!(q || course || cat || tags.length || fav || quick);
+  const clear = () => { setQ(""); setCourse(""); setCat(""); setTags([]); setFav(false); setQuick(false); };
+
+  if (!recipes.length) {
+    return (
+      <div className="empty">
+        <h1>Welcome to Keri's Kitchen</h1>
+        <p>No recipes yet. Add the first one from a link, a photo, a screenshot, or by typing it in.</p>
+        <a className="btn" href="#/import">Add a recipe</a>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <input className="search" type="search" placeholder="Search recipes, ingredients, tags…" value={q} onChange={(e) => setQ(e.target.value)} />
+
+      <div className="chips">
+        <button className={!course ? "chip on" : "chip"} onClick={() => { setCourse(""); setCat(""); }}>All <span>{base.length}</span></button>
+        {COURSE_NAMES.filter((c) => courseCount(c) || c === course).map((c) => (
+          <button key={c} className={course === c ? "chip on" : "chip"} onClick={() => { setCourse(c); setCat(""); }}>{c} <span>{courseCount(c)}</span></button>
+        ))}
+      </div>
+
+      {course && COURSES[course].length > 0 && (
+        <div className="chips sub">
+          {COURSES[course].filter((c) => catCount(c) || c === cat).map((c) => (
+            <button key={c} className={cat === c ? "chip on" : "chip"} onClick={() => setCat(cat === c ? "" : c)}>{c} <span>{catCount(c)}</span></button>
+          ))}
+        </div>
+      )}
+
+      <div className="bar">
+        <button className={fav ? "pill on" : "pill"} onClick={() => setFav(!fav)}>♥ Favorites</button>
+        <button className={quick ? "pill on" : "pill"} onClick={() => setQuick(!quick)}>⏱ Under 30 min</button>
+        <button className={showTags || tags.length ? "pill on" : "pill"} onClick={() => setShowTags(!showTags)}>Tags{tags.length ? ` (${tags.length})` : ""}</button>
+        <select value={sort} onChange={(e) => setSort(e.target.value as "new" | "az")}>
+          <option value="new">Newest</option><option value="az">A to Z</option>
+        </select>
+        {filtering && <button className="link" onClick={clear}>Clear</button>}
+      </div>
+
+      {showTags && (
+        <div className="facets">
+          {grouped.filter(([, l]) => l.length).map(([g, list]) => (
+            <div key={g}><h4>{g}</h4>
+              <div className="chips">{list.map((t) => <button key={t} className={tags.includes(t) ? "tag on" : "tag"} onClick={() => toggle(t)}>{t} <span>{counts.get(t) || 0}</span></button>)}</div>
+            </div>
+          ))}
+          {other.length > 0 && <div><h4>More</h4><div className="chips">{other.map((t) => <button key={t} className={tags.includes(t) ? "tag on" : "tag"} onClick={() => toggle(t)}>{t} <span>{counts.get(t)}</span></button>)}</div></div>}
+        </div>
+      )}
+
+      {picked.length > 0 && (
+        <div className="sticky">
+          <span>{picked.length} selected</span>
+          <button className="btn small" onClick={() => { const id = actions.createList("Meal plan " + new Date().toLocaleDateString(undefined, { month: "short", day: "numeric" }), picked); go("lists/" + id); }}>Make a list</button>
+          <button className="link" onClick={() => setPicked([])}>Cancel</button>
+        </div>
+      )}
+
+      <p className="count">{shown.length} recipe{shown.length === 1 ? "" : "s"}</p>
+      <div className="grid">
+        {shown.map((r) => (
+          <article key={r.id} className="card">
+            <a href={`#/recipe/${r.id}`}>
+              <div className="thumb" style={r.image ? { backgroundImage: `url(${r.image})` } : undefined}>{!r.image && <span>{r.title[0]}</span>}</div>
+              <h3>{r.title}</h3>
+              <p className="meta">{[r.category || r.course, totalMin(r) ? fmtMin(totalMin(r)) : ""].filter(Boolean).join(" · ")}</p>
+            </a>
+            <label className="pick"><input type="checkbox" checked={picked.includes(r.id)} onChange={() => setPicked((p) => (p.includes(r.id) ? p.filter((x) => x !== r.id) : [...p, r.id]))} /> Add to list</label>
+            <button className={r.favorite ? "heart on" : "heart"} aria-label="Favorite" onClick={() => actions.updateRecipe(r.id, { favorite: !r.favorite })}>♥</button>
+          </article>
+        ))}
+      </div>
+      {!shown.length && <p className="muted">Nothing matches. Try clearing a filter.</p>}
+    </>
+  );
+}

@@ -1,0 +1,62 @@
+import { useState } from "react";
+import { actions, uid, useStore } from "../store";
+import { go } from "../router";
+
+export function Lists() {
+  const { lists } = useStore();
+  return (
+    <>
+      <h1>Lists</h1>
+      <button className="btn" onClick={() => { const n = prompt("Name your list", "Groceries"); if (n) go("lists/" + actions.createList(n)); }}>＋ New list</button>
+      {!lists.length && <p className="muted">Make a list from any recipe's "Add to list" button, or tick several recipes on the Recipes page to build a meal plan.</p>}
+      <div className="stack">
+        {lists.map((l) => (
+          <a key={l.id} className="row card" href={`#/lists/${l.id}`}>
+            <b>{l.name}</b><span className="muted">{l.meals.length} meals · {l.items.filter((i) => !i.done).length} to get</span>
+          </a>
+        ))}
+      </div>
+    </>
+  );
+}
+
+export function ListView({ id }: { id: string }) {
+  const { lists, recipes } = useStore();
+  const l = lists.find((x) => x.id === id);
+  const [text, setText] = useState("");
+  const [msg, setMsg] = useState("");
+  if (!l) return <p className="muted">List not found. <a href="#/lists">Back</a></p>;
+  const edit = (fn: Parameters<typeof actions.updateList>[1]) => actions.updateList(l.id, fn);
+  const meals = l.meals.map((m) => recipes.find((r) => r.id === m)).filter(Boolean);
+  const todo = l.items.filter((i) => !i.done), done = l.items.filter((i) => i.done);
+  const copy = () => navigator.clipboard.writeText(`${l.name}\n\n` + todo.map((i) => "☐ " + i.text).join("\n")).then(() => { setMsg("Copied"); setTimeout(() => setMsg(""), 1800); });
+
+  const row = (i: typeof l.items[number]) => (
+    <li key={i.id} className={i.done ? "done" : ""}>
+      <label><input type="checkbox" checked={i.done} onChange={() => edit((x) => ({ ...x, items: x.items.map((y) => (y.id === i.id ? { ...y, done: !y.done } : y)) }))} /> {i.text}{i.from && <small> · {i.from}</small>}</label>
+      <button className="x" aria-label="Remove" onClick={() => edit((x) => ({ ...x, items: x.items.filter((y) => y.id !== i.id) }))}>✕</button>
+    </li>
+  );
+
+  return (
+    <>
+      <a href="#/lists" className="back">← Lists</a>
+      <h1>{l.name}</h1>
+      {meals.length > 0 && (
+        <div className="chips">{meals.map((r) => <a key={r!.id} className="tag" href={`#/recipe/${r!.id}`}>{r!.title}</a>)}</div>
+      )}
+      <form className="addrow" onSubmit={(e) => { e.preventDefault(); if (text.trim()) { edit((x) => ({ ...x, items: [...x.items, { id: uid(), text: text.trim(), done: false }] })); setText(""); } }}>
+        <input placeholder="Add an item" value={text} onChange={(e) => setText(e.target.value)} /><button className="btn small">Add</button>
+      </form>
+      <div className="bar">
+        <button className="pill" onClick={copy}>Copy list</button>
+        {done.length > 0 && <button className="pill" onClick={() => edit((x) => ({ ...x, items: x.items.filter((i) => !i.done) }))}>Clear checked</button>}
+        <button className="pill" onClick={() => { const n = prompt("Rename list", l.name); if (n) edit((x) => ({ ...x, name: n })); }}>Rename</button>
+      </div>
+      {msg && <p className="toast">{msg}</p>}
+      <ul className="items">{todo.map(row)}</ul>
+      {done.length > 0 && <><h4>Checked off</h4><ul className="items">{done.map(row)}</ul></>}
+      <button className="link danger" onClick={() => { if (confirm("Delete this list?")) { actions.deleteList(l.id); go("lists"); } }}>Delete list</button>
+    </>
+  );
+}
