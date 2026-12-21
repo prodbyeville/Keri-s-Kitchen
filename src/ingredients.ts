@@ -116,8 +116,15 @@ export function scaleAmount(amount: string, f: number): string {
 
 const PREP = /\b(optional|chopped|diced|minced|sliced|shredded|grated|fresh|freshly|finely|roughly|softened|melted|cooked|uncooked|crushed|peeled|drained|rinsed|packed|divided|room temperature|boneless|skinless|extra)\b/g;
 export function nameKey(item: string): string {
-  let s = item.toLowerCase().replace(/\([^)]*\)/g, " ").split(",")[0].split(" or ")[0];
-  s = s.replace(PREP, " ").replace(/\b(a|an|the|of)\b/g, " ").replace(/[^a-z0-9' -]/g, " ").replace(/\s+/g, " ").trim();
+  const base = item.toLowerCase().replace(/\([^)]*\)/g, " ");
+  const tidy = (t: string) => t.replace(PREP, " ").replace(/\b(a|an|the|of)\b/g, " ").replace(/[^a-z0-9' -]/g, " ").replace(/\s+/g, " ").trim();
+  // "shredded, cooked chicken": the first comma part is only prep words, so use the next one
+  let s = "";
+  for (const part of base.split(",")) { s = tidy(part); if (s) break; }
+  // "ground beef or chicken" -> "ground beef", but keep "small or medium pasta shells"
+  const alt = s.split(" or ");
+  if (alt.length > 1 && alt[0].split(" ").length >= 2) s = alt[0];
+  else s = s.replace(/\b(\w+) or (\w+)\b/, "$2");
   s = s.split(" ").map((w) => w.length > 3 && /ies$/.test(w) ? w.slice(0, -3) + "y" : /(oes|ches|shes)$/.test(w) ? w.slice(0, -2) : w.length > 3 && /s$/.test(w) && !/(ss|us)$/.test(w) ? w.slice(0, -1) : w).join(" ");
   return s;
 }
@@ -215,4 +222,54 @@ export function aisleOf(item: string): typeof AISLES[number] {
   const s = nameKey(item) + " " + item.toLowerCase();
   for (const [a, re] of RULES) if (re.test(s)) return a;
   return "Other";
+}
+
+/* ---------- pantry ---------- */
+
+const PANTRY_NOISE = /\b(all-purpose|granulated|white|kosher|table|sea|black|extra-virgin|extra virgin|plain|unsalted)\b/g;
+/** Looser key for "do I already have this at home". "kosher salt" and "salt" match. */
+export const pantryKey = (item: string) => nameKey(item).replace(PANTRY_NOISE, " ").replace(/\s+/g, " ").trim();
+
+/** True when every part of the ingredient ("salt and pepper") is in the pantry. */
+export function inPantry(item: string, keys: Set<string>): boolean {
+  if (!keys.size) return false;
+  const parts = pantryKey(item).split(/ and /).map((p) => p.trim()).filter(Boolean);
+  return parts.length > 0 && parts.every((p) => keys.has(p));
+}
+
+/* ---------- ingredients mentioned in a step ---------- */
+
+const stem = (w: string) => (w.length > 3 && /ies$/.test(w) ? w.slice(0, -3) + "y" : /(oes|ches|shes)$/.test(w) ? w.slice(0, -2) : w.length > 3 && /s$/.test(w) && !/(ss|us)$/.test(w) ? w.slice(0, -1) : w);
+const words = (t: string) => t.toLowerCase().replace(/[^a-z0-9' -]/g, " ").split(/\s+/).filter(Boolean).map(stem);
+
+const GENERIC = new Set(["sauce", "cheese", "mix", "mixture", "powder", "paste", "seasoning", "soup", "juice", "bread", "cream", "baking", "sheet", "brown", "sweet", "black", "green", "red", "hot", "light", "dark", "heavy", "dry", "sour", "ground", "whole", "dried", "large", "small", "medium", "white", "yellow", "mini", "lean", "frozen", "canned", "plain"]);
+
+/**
+ * Which ingredients does this step talk about? Matches the full name ("chicken broth"),
+ * or a distinctive word of it ("chicken" for "chicken breasts") when no other ingredient
+ * shares that word. Generic words like "sauce" or "cheese" never match on their own,
+ * because a wrong amount is worse than a missing one.
+ */
+export function ingredientsInStep(step: string, ings: { amount: string; item: string }[]): number[] {
+  const text = " " + words(step).join(" ") + " ";
+  const keys = ings.map((i) => nameKey(i.item).split(/ and /).map((x) => x.trim()).filter(Boolean));
+  const cands = keys.map((ps) => {
+    const set = new Set<string>();
+    ps.forEach((p) => {
+      const w = p.split(" ");
+      w.forEach((x) => x.length >= 4 && !GENERIC.has(x) && set.add(x));
+      const last = w[w.length - 1];
+      if (last && last.length >= 3 && !GENERIC.has(last)) set.add(last);
+    });
+    return set;
+  });
+  const owners = new Map<string, number>();
+  cands.forEach((c) => c.forEach((w) => owners.set(w, (owners.get(w) || 0) + 1)));
+  const out: number[] = [];
+  keys.forEach((ps, n) => {
+    const full = ps.some((p) => p && text.includes(" " + p + " "));
+    const loose = [...cands[n]].some((w) => owners.get(w) === 1 && text.includes(" " + w + " "));
+    if (full || loose) out.push(n);
+  });
+  return out;
 }

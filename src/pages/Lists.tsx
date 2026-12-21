@@ -2,14 +2,18 @@ import { useState } from "react";
 import { actions, uid, useStore } from "../store";
 import { go } from "../router";
 import { fmt } from "../dates";
+import { PANTRY_ID } from "../store";
 import { AISLES, aisleOf, splitLine, combineList } from "../ingredients";
 
 export function Lists() {
-  const { lists } = useStore();
+  const all = useStore().lists;
+  const lists = all.filter((l) => l.id !== PANTRY_ID);
+  const pantryN = all.find((l) => l.id === PANTRY_ID)?.items.length || 0;
   return (
     <>
       <h1>Lists</h1>
       <button className="btn" onClick={() => { const n = prompt("Name your list", "Groceries"); if (n) go("lists/" + actions.createList(n)); }}>＋ New list</button>
+      <a className="row card pantrycard" href="#/pantry"><b>🧂 Pantry</b><span className="muted">{pantryN ? `${pantryN} items you always have` : "Set up what you always have at home"}</span></a>
       {!lists.length && <p className="muted">Make a list from any recipe's "Add to list" button, or tick several recipes on the Recipes page to build a meal plan.</p>}
       <div className="stack">
         {lists.map((l) => (

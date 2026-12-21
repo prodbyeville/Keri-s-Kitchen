@@ -7,6 +7,7 @@ import { Lists, ListView } from "./pages/Lists";
 import { Settings } from "./pages/Settings";
 import { Plan } from "./pages/Plan";
 import { Cook } from "./pages/Cook";
+import { Pantry } from "./pages/Pantry";
 import { useSyncStatus } from "./sync";
 
 export function App() {
@@ -20,6 +21,7 @@ export function App() {
     case "import": view = <Import />; break;
     case "lists": view = id ? <ListView id={id} /> : <Lists />; break;
     case "cook": return <Cook id={id} scale={extra} />;
+    case "pantry": view = <Pantry />; break;
     case "plan": view = <Plan />; break;
     case "settings": view = <Settings />; break;
     default: view = <Library />;

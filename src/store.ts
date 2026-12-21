@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import type { Ingredient, PlanEntry, Recipe, RecipeDraft, ShoppingList } from "./types";
 import { merge, type Data } from "./merge";
-import { mergeIngredients, combineList, scaleAmount } from "./ingredients";
+import { mergeIngredients, combineList, scaleAmount, inPantry, pantryKey } from "./ingredients";
 
 const KEY = "kk.v1";
 const listeners = new Set<() => void>();
@@ -35,6 +35,8 @@ export function useStore(): Data {
 }
 
 const now = () => Date.now();
+export const PANTRY_ID = "pantry";
+export const pantryKeys = (lists: ShoppingList[]) => new Set((lists.find((l) => l.id === PANTRY_ID)?.items || []).map((i) => pantryKey(i.text)));
 
 export const actions = {
   addRecipe(d: RecipeDraft): string {
@@ -87,9 +89,20 @@ export const actions = {
     if (!r) return;
     actions.updateList(listId, (l) => {
       if (l.meals.includes(recipeId)) return l;
-      return { ...l, meals: [...l.meals, recipeId], items: mergeIngredients(l.items, r.ingredients.map((i) => ({ ...i, from: r.title })), uid) };
+      const keys = pantryKeys(state.lists);
+      const add = r.ingredients.filter((i) => !inPantry(i.item, keys)).map((i) => ({ ...i, from: r.title }));
+      return { ...l, meals: [...l.meals, recipeId], items: mergeIngredients(l.items, add, uid) };
     });
   },
+  addPantry(texts: string[]) {
+    const have = pantryKeys(state.lists);
+    const fresh = texts.map((t) => t.trim()).filter((t) => t && !have.has(pantryKey(t)));
+    if (!fresh.length) return;
+    const items = fresh.map((text) => ({ id: uid(), text, done: false }));
+    if (state.lists.some((l) => l.id === PANTRY_ID)) actions.updateList(PANTRY_ID, (l) => ({ ...l, items: [...l.items, ...items] }));
+    else set({ ...state, lists: [...state.lists, { id: PANTRY_ID, kind: "pantry", name: "Pantry", meals: [], items, createdAt: now(), updatedAt: now() }] });
+  },
+  removePantry(itemId: string) { actions.updateList(PANTRY_ID, (l) => ({ ...l, items: l.items.filter((i) => i.id !== itemId) })); },
   exportJSON(): string { return JSON.stringify(state, null, 2); },
   importJSON(text: string) {
     const s = JSON.parse(text);

@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { useStore } from "../store";
 import { go } from "../router";
-import { scaleAmount } from "../ingredients";
+import { scaleAmount, ingredientsInStep } from "../ingredients";
 
 interface Timer { id: number; label: string; end: number; fired: boolean }
 
@@ -37,6 +37,7 @@ export function Cook({ id, scale }: { id?: string; scale?: string }) {
   const key = "kk.cook." + id;
   const [page, setPage] = useState(() => Math.max(0, parseInt(sessionStorage.getItem(key) || "0", 10) || 0));
   const [sheet, setSheet] = useState(false);
+  const [multi, setMulti] = useState(() => localStorage.getItem("kk.cook.multi") === "1");
   const [have, setHave] = useState<Set<number>>(new Set());
   const [timers, setTimers] = useState<Timer[]>([]);
   const [, tick] = useState(0);
@@ -102,7 +103,6 @@ export function Cook({ id, scale }: { id?: string; scale?: string }) {
 
   if (!r) return <p className="muted">Recipe not found. <a href="#/">Back to recipes</a></p>;
   const done = page === last && last > 0;
-  const times = page > 0 ? findTimes(steps[page - 1] || "") : [];
   const dueNow = timers.filter((t) => t.fired);
 
   const onTouchStart = (e: React.TouchEvent) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; };
@@ -111,6 +111,31 @@ export function Cook({ id, scale }: { id?: string; scale?: string }) {
     if (!t) return;
     const dx = e.changedTouches[0].clientX - t.x, dy = e.changedTouches[0].clientY - t.y;
     if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) goto(page + (dx < 0 ? 1 : -1));
+  };
+
+  const toggleMulti = () => { localStorage.setItem("kk.cook.multi", multi ? "0" : "1"); setMulti(!multi); };
+
+  // One step, with the amounts of whatever it mentions and any timers it needs.
+  const stepBlock = (n: number, current: boolean) => {
+    const text = steps[n - 1];
+    const used = ingredientsInStep(text, r.ingredients);
+    const times = findTimes(text);
+    return (
+      <div key={n} className={current ? "cook-s cur" : "cook-s next"}>
+        {multi && <span className="cook-n">Step {n}</span>}
+        <p className="cook-step">{emphasize(text)}</p>
+        {used.length > 0 && (
+          <ul className="cook-use">
+            {used.map((i) => <li key={i}><b>{scaleAmount(r.ingredients[i].amount, f) || "•"}</b> {r.ingredients[i].item}</li>)}
+          </ul>
+        )}
+        {times.length > 0 && (
+          <div className="cook-times">
+            {times.map((t, k) => <button key={k} className="btn ghost" onClick={() => startTimer(t.label, t.secs)}>⏱ Start {t.label} timer</button>)}
+          </div>
+        )}
+      </div>
+    );
   };
 
   const ingredientList = (
@@ -137,6 +162,11 @@ export function Cook({ id, scale }: { id?: string; scale?: string }) {
       </div>
       <div className="cook-bar"><i style={{ width: (last ? (page / last) * 100 : 0) + "%" }} /></div>
 
+      {page > 0 && (
+        <div className="cook-tools">
+          <button className={multi ? "pill on" : "pill"} onClick={toggleMulti}>☰ Show multiple steps</button>
+        </div>
+      )}
       {dueNow.map((t) => (
         <div key={t.id} className="cook-alarm" onClick={() => setTimers((ts) => ts.filter((x) => x.id !== t.id))}>⏰ Timer done: {t.label}. Tap to dismiss</div>
       ))}
@@ -159,12 +189,7 @@ export function Cook({ id, scale }: { id?: string; scale?: string }) {
             {!steps.length && <p className="note">This recipe doesn't have steps yet. Tap ✕ and then Edit to add them.</p>}
           </>
         )}
-        {page > 0 && <p className="cook-step">{emphasize(steps[page - 1])}</p>}
-        {page > 0 && times.length > 0 && (
-          <div className="cook-times">
-            {times.map((t, n) => <button key={n} className="btn ghost" onClick={() => startTimer(t.label, t.secs)}>⏱ Start {t.label} timer</button>)}
-          </div>
-        )}
+        {page > 0 && (multi ? [page, page + 1, page + 2].filter((n) => n <= last) : [page]).map((n) => stepBlock(n, n === page))}
         {done && <div className="cook-done"><p>🎉 That's the last step. Enjoy!</p><button className="btn" onClick={() => go("recipe/" + r.id)}>Back to recipe</button></div>}
       </div>
 

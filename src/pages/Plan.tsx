@@ -54,27 +54,33 @@ export function Plan() {
                   <button className="x" aria-label="Remove" onClick={() => actions.removeFromPlan(e.id)}>✕</button>
                 </div>
               ))}
-              {!entries.length && open !== key && <p className="muted small">Nothing planned</p>}
-              {open === key ? (
-                <div className="panel">
-                  <div className="addrow">
-                    <select value={meal} onChange={(e) => setMeal(e.target.value)}>{MEALS.map((m) => <option key={m}>{m}</option>)}</select>
-                    <input autoFocus placeholder="Search your recipes" value={q} onChange={(e) => setQ(e.target.value)} />
-                  </div>
-                  {recipes.filter(matches).slice(0, 8).map((r) => (
-                    <button key={r.id} className="row" onClick={() => { actions.addToPlan(r.id, key, meal); setOpen(null); setQ(""); }}>
-                      <span>{r.title}</span><span className="muted">{r.category || r.course}</span>
-                    </button>
-                  ))}
-                  <button className="link" onClick={() => { setOpen(null); setQ(""); }}>Cancel</button>
-                </div>
-              ) : (
-                <button className="link" onClick={() => { setOpen(key); setQ(""); }}>＋ Add a meal</button>
-              )}
+              {!entries.length && <p className="muted small">Nothing planned</p>}
+              <button className="link" onClick={() => { setOpen(key); setQ(""); }}>＋ Add a meal</button>
             </section>
           );
         })}
       </div>
+
+      {open && (
+        <div className="sheet" onClick={() => { setOpen(null); setQ(""); }}>
+          <div className="sheet-in" onClick={(e) => e.stopPropagation()}>
+            <h3>Add to {fmt(fromIso(open))}</h3>
+            <div className="addrow">
+              <select value={meal} onChange={(e) => setMeal(e.target.value)}>{MEALS.map((m) => <option key={m}>{m}</option>)}</select>
+              <input autoFocus placeholder="Search your recipes" value={q} onChange={(e) => setQ(e.target.value)} />
+            </div>
+            <div className="sheet-list">
+              {recipes.filter(matches).slice(0, 30).map((r) => (
+                <button key={r.id} className="row" onClick={() => { actions.addToPlan(r.id, open, meal); setOpen(null); setQ(""); }}>
+                  <span>{r.title}</span><span className="muted">{r.category || r.course}</span>
+                </button>
+              ))}
+              {!recipes.filter(matches).length && <p className="muted">No recipes match.</p>}
+            </div>
+            <button className="link" onClick={() => { setOpen(null); setQ(""); }}>Cancel</button>
+          </div>
+        </div>
+      )}
 
       <div className="actions">
         <button className="btn" disabled={!weekEntries.length} onClick={makeList}>Make a grocery list for this week</button>

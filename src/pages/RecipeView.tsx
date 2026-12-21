@@ -1,12 +1,14 @@
 import { useState } from "react";
-import { useStore, actions } from "../store";
+import { useStore, actions, pantryKeys, PANTRY_ID } from "../store";
 import { fmtMin } from "../util";
 import { go } from "../router";
 import { iso, MEALS } from "../dates";
-import { scaleAmount } from "../ingredients";
+import { scaleAmount, inPantry } from "../ingredients";
 
 export function RecipeView({ id }: { id?: string }) {
-  const { recipes, lists } = useStore();
+  const { recipes, lists: allLists } = useStore();
+  const lists = allLists.filter((l) => l.id !== PANTRY_ID);
+  const pk = pantryKeys(allLists);
   const r = recipes.find((x) => x.id === id);
   const [checked, setChecked] = useState<Set<string>>(new Set());
   const [mode, setMode] = useState<"" | "list" | "plan">("");
@@ -27,7 +29,7 @@ export function RecipeView({ id }: { id?: string }) {
   const needsReview = r.tags.includes("To Review");
   const openList = () => {
     setMode(mode === "list" ? "" : "list");
-    setSel(new Set(r.ingredients.map((_, i) => i)));
+    setSel(new Set(r.ingredients.map((x, i) => i).filter((i) => !inPantry(r.ingredients[i].item, pk))));
     setTarget(lists[0]?.id || "new");
   };
   const addTo = (idx: number[]) => {
@@ -80,17 +82,17 @@ export function RecipeView({ id }: { id?: string }) {
               <option value="new">＋ New list…</option>
             </select>
           </label>
-          <p className="muted small">Uncheck anything you already have at home.</p>
+          <p className="muted small">Uncheck anything you already have at home.{pk.size > 0 && " Pantry items are left out. You can still tick them."} <a href="#/pantry">Edit pantry</a></p>
           <ul className="ingpick">
             {r.ingredients.map((i, n) => (
               <li key={n}><label>
                 <input type="checkbox" checked={sel.has(n)} onChange={() => setSel((s) => { const x = new Set(s); x.has(n) ? x.delete(n) : x.add(n); return x; })} />
-                <span><b>{sc(i.amount)}</b> {i.item}</span>
+                <span><b>{sc(i.amount)}</b> {i.item}{inPantry(i.item, pk) && <em className="inpantry"> in your pantry</em>}</span>
               </label></li>
             ))}
           </ul>
           <div className="actions">
-            <button className="btn small" onClick={() => addTo(r.ingredients.map((_, i) => i))}>Add all ({r.ingredients.length})</button>
+            <button className="btn small" onClick={() => addTo(r.ingredients.map((_, i) => i).filter((i) => !inPantry(r.ingredients[i].item, pk)))}>Add all ({r.ingredients.filter((i) => !inPantry(i.item, pk)).length})</button>
             <button className="btn small ghost" disabled={!sel.size} onClick={() => addTo([...sel].sort((x, y) => x - y))}>Add selected ({sel.size})</button>
             <button className="link" onClick={() => setMode("")}>Cancel</button>
           </div>

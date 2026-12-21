@@ -90,3 +90,15 @@ label{display:block;font-size:.85rem;color:var(--muted);margin:.7rem 0}label inp
 .cook-done{text-align:center;padding:1rem 0;font-size:1.3rem}
 .cook-sheet{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}.cook-sheet>div{background:var(--bg);width:100%;max-height:75%;overflow-y:auto;border-radius:18px 18px 0 0;padding:1rem 1.2rem calc(1rem + env(safe-area-inset-bottom))}
 .today{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.2rem 1rem .7rem;margin-bottom:.9rem}.todayrow{display:flex;gap:.6rem;align-items:center;padding:.3rem 0}.todayrow>a:nth-child(2){flex:1;font-weight:600;color:var(--ink);text-decoration:none}
+.pantrycard{margin:.8rem 0;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pantryitem{display:inline-flex;align-items:center;gap:.35rem}.pantryitem button{background:none;border:0;color:var(--muted);cursor:pointer;padding:0 .1rem}
+.inpantry{font-size:.75rem;color:var(--muted)}
+.sheet{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet-in{background:var(--bg);width:100%;max-width:560px;max-height:85vh;display:flex;flex-direction:column;border-radius:18px 18px 0 0;padding:1rem 1.2rem calc(1rem + env(safe-area-inset-bottom))}
+.sheet-list{overflow-y:auto;flex:1;margin:.5rem 0}
+@media(min-width:700px){.sheet{align-items:center}.sheet-in{border-radius:18px}}
+.cook-tools{display:flex;justify-content:flex-end;padding:.5rem 1rem 0}
+.cook-s{margin-bottom:1.2rem}.cook-s.next{opacity:.62;border-top:1px solid var(--line);padding-top:1rem}.cook-s.next .cook-step{font-size:clamp(1.1rem,4.6vw,1.5rem)}
+.cook-n{display:inline-block;font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.cook-use{list-style:none;margin:0 0 1rem;padding:.7rem 1rem;background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;font-size:1.1rem}.cook-use li{padding:.2rem 0}
+.cook-s.next .cook-use{font-size:1rem}
