@@ -22,9 +22,24 @@ async function gh(path: string, init: RequestInit = {}) {
 }
 const ref = () => (process.env.GITHUB_DATA_BRANCH ? `?ref=${encodeURIComponent(process.env.GITHUB_DATA_BRANCH)}` : "");
 
+// Make sure the data branch exists (created from the default branch the first time).
+async function ensureBranch() {
+  const b = process.env.GITHUB_DATA_BRANCH;
+  if (!b) return;
+  if ((await gh(`/branches/${encodeURIComponent(b)}`)).status !== 404) return;
+  const repo = await (await gh("")).json();
+  const head = await (await gh(`/git/ref/heads/${repo.default_branch}`)).json();
+  const r = await gh("/git/refs", { method: "POST", body: JSON.stringify({ ref: `refs/heads/${b}`, sha: head.object.sha }) });
+  if (!r.ok && r.status !== 422) throw new Error(`Couldn't create the ${b} branch (${r.status}). The token needs Contents: Read and write.`);
+}
+
 async function read(): Promise<{ data: Data; sha?: string }> {
-  const r = await gh(`/contents/${FILE}${ref()}`);
-  if (r.status === 404) return { data: empty() };
+  let r = await gh(`/contents/${FILE}${ref()}`);
+  if (r.status === 404) {
+    await ensureBranch();
+    r = await gh(`/contents/${FILE}${ref()}`);
+    if (r.status === 404) return { data: empty() };
+  }
   if (!r.ok) throw new Error(`GitHub read failed (${r.status}). Check GITHUB_TOKEN and GITHUB_DATA_REPO.`);
   const j = await r.json();
   let b64: string = j.content || "";

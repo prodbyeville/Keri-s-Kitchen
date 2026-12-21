@@ -2,14 +2,14 @@
 
 You need three free accounts: GitHub (you have it), Vercel, and Anthropic (for reading recipes).
 
-## 1. Make a private repo to hold the recipes
+## 1. Where the recipes are saved
 
-1. On GitHub, create a new repo called `keris-kitchen-data`. Set it to **Private**. Tick "Add a README" so it isn't empty.
+Nothing to create. Recipes are saved on a branch called `data` in this same repo (`prodbyeville/Keri-s-Kitchen`). The app creates the branch the first time it syncs. Note this repo is public, so the recipe file is publicly readable on GitHub. Keep private things out of recipe notes, or move to a private repo later by changing `GITHUB_DATA_REPO`.
 
 ## 2. Make a GitHub token for it
 
 1. GitHub, Settings, Developer settings, Personal access tokens, **Fine-grained tokens**, Generate new token.
-2. Repository access: **Only select repositories**, pick `keris-kitchen-data`.
+2. Repository access: **Only select repositories**, pick `Keri-s-Kitchen`.
 3. Permissions, Repository permissions, **Contents: Read and write**.
 4. Copy the token (starts with `github_pat_`). Keep it somewhere safe. You only see it once.
 
@@ -21,14 +21,15 @@ You need three free accounts: GitHub (you have it), Vercel, and Anthropic (for r
 ## 4. Put the website online with Vercel
 
 1. Go to vercel.com and sign up with GitHub.
-2. Add New, Project, pick `Keri-s-Kitchen`. If the work is still on the branch `claude/epic-knuth-kpbg7h`, merge it into your main branch first (or set that as the production branch in Vercel).
+2. Add New, Project, pick `Keri-s-Kitchen`. It deploys the repo's default branch, which is currently `claude/epic-knuth-kpbg7h`, so no merge is needed.
 3. Before clicking Deploy, open **Environment Variables** and add:
 
 | Name | Value |
 |---|---|
 | `ANTHROPIC_API_KEY` | the Claude key from step 3 |
 | `GITHUB_TOKEN` | the token from step 2 |
-| `GITHUB_DATA_REPO` | `your-github-username/keris-kitchen-data` |
+| `GITHUB_DATA_REPO` | `prodbyeville/Keri-s-Kitchen` |
+| `GITHUB_DATA_BRANCH` | `data` |
 | `APP_PASSCODE` | any password you make up, e.g. `ginger-snap-42` |
 
 4. Deploy. You get an address like `keris-kitchen.vercel.app`.
@@ -46,5 +47,5 @@ Do the same on your own phone, then use the **Many** tab on Add to import your s
 ## Notes
 
 - The app works offline. Changes sync when there's a connection. The small dot by the logo is green when synced.
-- The data repo's history is a free safety net: every save is a commit you can roll back.
+- The `data` branch's history is a free safety net: every save is a commit you can roll back. `vercel.json` stops those saves from triggering new website deploys.
 - Never share the unlock link publicly. Anyone with it can use your Claude credits.

@@ -24,4 +24,4 @@ Copy `.env.example` to `.env` and fill it in. For going live, see [SETUP.md](SET
 
 ## How sync works
 
-The recipe book is one JSON file (`data/kitchen.json`) in a private GitHub repo. `api/sync.ts` merges each device's copy with GitHub's copy (newest edit wins per recipe, deletes are remembered) and saves it. Each device also keeps a local copy, so the app works offline.
+The recipe book is one JSON file (`data/kitchen.json`) on a `data` branch of this repo. `api/sync.ts` merges each device's copy with GitHub's copy (newest edit wins per recipe, deletes are remembered) and saves it. Each device also keeps a local copy, so the app works offline.
