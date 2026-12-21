@@ -2163,6 +2163,2320 @@
    "favorite": false,
    "createdAt": 1797876643863,
    "updatedAt": 1797876644863
+  },
+  {
+   "title": "Crab Cakes",
+   "course": "Dinner",
+   "category": "Seafood",
+   "tags": [
+    "Crab",
+    "Family Recipe",
+    "Seafood",
+    "Southern",
+    "Stovetop",
+    "To Review"
+   ],
+   "servings": "4",
+   "ingredients": [
+    {
+     "amount": "3 Tbsp",
+     "item": "butter"
+    },
+    {
+     "amount": "1/2 medium",
+     "item": "onion, finely chopped"
+    },
+    {
+     "amount": "1 c",
+     "item": "saltine cracker crumbs, finely crushed"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "mayo"
+    },
+    {
+     "amount": "1 large",
+     "item": "egg, lightly beaten"
+    },
+    {
+     "amount": "2 tsp",
+     "item": "Old Bay seasoning"
+    },
+    {
+     "amount": "2 tsp",
+     "item": "Worcestershire sauce"
+    },
+    {
+     "amount": "3/4 tsp",
+     "item": "dry mustard"
+    },
+    {
+     "amount": "1/4 tsp",
+     "item": "hot sauce"
+    },
+    {
+     "amount": "1 lb",
+     "item": "lump crabmeat"
+    },
+    {
+     "amount": "1 Tbsp",
+     "item": "vegetable oil"
+    }
+   ],
+   "steps": [
+    "Melt the butter, add the onion and saute 10 minutes.",
+    "Remove from heat. Stir in the cracker crumbs and the next 6 ingredients.",
+    "Gently stir in the crabmeat and shape into cakes."
+   ],
+   "notes": "Only part of this card was photographed, so check the original for the rest. The cooking directions are cut off.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9192), from the kitchen of Southern Living Magazine)",
+   "id": "kbzir4p2yg",
+   "favorite": false,
+   "createdAt": 1797877265916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Rice Pudding",
+   "course": "Dessert",
+   "category": "Puddings",
+   "tags": [
+    "Comfort Food",
+    "Family Recipe",
+    "Make Ahead",
+    "Slow Cooker",
+    "To Review",
+    "Vanilla"
+   ],
+   "ingredients": [
+    {
+     "amount": "1/2 gallon",
+     "item": "milk (1 qt whole, 1 qt 1%)"
+    },
+    {
+     "amount": "1 c",
+     "item": "rice"
+    },
+    {
+     "amount": "1 c",
+     "item": "evaporated milk"
+    },
+    {
+     "amount": "1 c",
+     "item": "sugar"
+    },
+    {
+     "amount": "2",
+     "item": "eggs"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "vanilla"
+    }
+   ],
+   "steps": [
+    "Use at least a 4 qt crock pot. Cook the milk and rice in the crock pot on high for 4 to 5 hours, until the rice is soft.",
+    "Beat together the remaining ingredients and add to the cooked rice.",
+    "Cook on high for 1 hour and chill.",
+    "If the rice isn't soft enough, cook a little longer."
+   ],
+   "source": "Handwritten recipe book (Recipe binder (IMG_9193), from the kitchen of Sharon Neidig)",
+   "id": "kbro7vwrv6",
+   "favorite": false,
+   "createdAt": 1797877266916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Bean and Cheese Quesadillas",
+   "course": "Dinner",
+   "category": "Vegetarian",
+   "tags": [
+    "Cheesy",
+    "Family Recipe",
+    "Mexican",
+    "Quick",
+    "To Review",
+    "Vegetarian",
+    "Weeknight"
+   ],
+   "ingredients": [
+    {
+     "amount": "2 cans",
+     "item": "pinto beans, drained and rinsed"
+    },
+    {
+     "amount": "1 clove",
+     "item": "garlic"
+    },
+    {
+     "amount": "1 c",
+     "item": "shredded Mexican cheese"
+    },
+    {
+     "amount": "14 oz can",
+     "item": "chopped green chiles"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "oregano"
+    },
+    {
+     "amount": "",
+     "item": "10 inch flour tortillas"
+    },
+    {
+     "amount": "",
+     "item": "olive oil"
+    }
+   ],
+   "steps": [
+    "Combine all of the ingredients except the tortillas and oil."
+   ],
+   "notes": "Only part of this card was photographed, so check the original for the rest. The directions after mixing are cut off.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9193, IMG_9194), from the kitchen of Nicole Woolley)",
+   "id": "kbacbpi57y",
+   "favorite": false,
+   "createdAt": 1797877267916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Summer Sauce",
+   "course": "Dinner",
+   "category": "Pasta",
+   "tags": [
+    "Basil",
+    "Family Recipe",
+    "Fresh",
+    "Italian",
+    "Make Ahead",
+    "No Cook",
+    "Pasta",
+    "To Review",
+    "Tomato"
+   ],
+   "ingredients": [
+    {
+     "amount": "",
+     "item": "tomatoes, peeled and chopped (amount unclear, check card)"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "olive oil"
+    },
+    {
+     "amount": "1/4 c",
+     "item": "chopped basil"
+    },
+    {
+     "amount": "",
+     "item": "salt and pepper"
+    },
+    {
+     "amount": "3 Tbsp",
+     "item": "wine vinegar"
+    },
+    {
+     "amount": "1 lb",
+     "item": "mozzarella cheese"
+    },
+    {
+     "amount": "4 cloves",
+     "item": "garlic"
+    },
+    {
+     "amount": "1 lb",
+     "item": "pasta"
+    }
+   ],
+   "steps": [
+    "Boil the tomatoes 30 seconds to get the skins off, then peel and chop.",
+    "Combine the sauce ingredients and let stand 3 hours.",
+    "Boil 1 pound of pasta and add it to the marinated sauce."
+   ],
+   "notes": "This is an uncooked sauce.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9195, IMG_9196), from the kitchen of Lori Infurna)",
+   "id": "kb99evkfr2",
+   "favorite": false,
+   "createdAt": 1797877268916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Hamburger Bar-B-Q",
+   "course": "Dinner",
+   "category": "Beef",
+   "tags": [
+    "Beef",
+    "Comfort Food",
+    "Family Recipe",
+    "Quick",
+    "Sandwiches",
+    "Stovetop",
+    "To Review"
+   ],
+   "ingredients": [
+    {
+     "amount": "1 lb",
+     "item": "lean hamburger"
+    },
+    {
+     "amount": "1",
+     "item": "onion (amount unclear)"
+    },
+    {
+     "amount": "1 can",
+     "item": "tomato soup"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "chili powder"
+    },
+    {
+     "amount": "1/2 tsp",
+     "item": "poultry seasoning"
+    },
+    {
+     "amount": "1/4 tsp",
+     "item": "pepper"
+    },
+    {
+     "amount": "1",
+     "item": "green pepper, diced"
+    },
+    {
+     "amount": "",
+     "item": "salt, if desired"
+    }
+   ],
+   "steps": [
+    "In a heavy skillet, brown the hamburger and onion.",
+    "Add the tomato soup, chili powder, poultry seasoning, pepper, salt if desired, and the green pepper.",
+    "Simmer covered 30 minutes. Enjoy!"
+   ],
+   "source": "Handwritten recipe book (Recipe binder (IMG_9196), from the kitchen of Granny Snell)",
+   "id": "kbvht3ndqc",
+   "favorite": false,
+   "createdAt": 1797877269916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Black Bottom Cupcakes",
+   "course": "Dessert",
+   "category": "Cupcakes",
+   "tags": [
+    "Chocolate",
+    "Cream Cheese",
+    "Cupcakes",
+    "Family Recipe",
+    "Oven",
+    "Party",
+    "To Review"
+   ],
+   "ingredients": [
+    {
+     "amount": "8 oz",
+     "item": "cream cheese",
+     "group": "Cream cheese filling"
+    },
+    {
+     "amount": "1",
+     "item": "egg",
+     "group": "Cream cheese filling"
+    },
+    {
+     "amount": "1/3 c",
+     "item": "sugar",
+     "group": "Cream cheese filling"
+    },
+    {
+     "amount": "1/8 tsp",
+     "item": "salt",
+     "group": "Cream cheese filling"
+    },
+    {
+     "amount": "6 oz package",
+     "item": "semi-sweet chocolate chips",
+     "group": "Cream cheese filling"
+    },
+    {
+     "amount": "1 1/2 c",
+     "item": "flour",
+     "group": "Chocolate batter"
+    },
+    {
+     "amount": "1 c",
+     "item": "sugar",
+     "group": "Chocolate batter"
+    },
+    {
+     "amount": "1/4 c",
+     "item": "cocoa",
+     "group": "Chocolate batter"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "baking soda",
+     "group": "Chocolate batter"
+    },
+    {
+     "amount": "1/2 tsp",
+     "item": "salt (card may say 2 tsp, check)",
+     "group": "Chocolate batter"
+    },
+    {
+     "amount": "1 c",
+     "item": "water",
+     "group": "Chocolate batter"
+    },
+    {
+     "amount": "1/3 c",
+     "item": "oil",
+     "group": "Chocolate batter"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "vinegar",
+     "group": "Chocolate batter"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "vanilla",
+     "group": "Chocolate batter"
+    }
+   ],
+   "steps": [
+    "Preheat oven to 350°.",
+    "Combine the cream cheese, egg, sugar and salt. Then add the chocolate chips.",
+    "In another bowl, combine the flour, sugar, cocoa, baking soda, salt, water, oil, vinegar and vanilla.",
+    "Pour the batter into cupcake pans lined with paper and top with the cream cheese mixture.",
+    "Bake about 20 minutes."
+   ],
+   "source": "Handwritten recipe book (Recipe binder (IMG_9197, IMG_9198), from the kitchen of Aunt Patti)",
+   "id": "kbf2e6npr6",
+   "favorite": false,
+   "createdAt": 1797877270916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Pumpkin Cake",
+   "course": "Dessert",
+   "category": "Cakes",
+   "tags": [
+    "Cinnamon",
+    "Fall",
+    "Family Recipe",
+    "Holiday",
+    "Oven",
+    "Pumpkin",
+    "Thanksgiving",
+    "To Review"
+   ],
+   "ingredients": [
+    {
+     "amount": "3 c",
+     "item": "sifted flour (take out 6 Tbsp)"
+    },
+    {
+     "amount": "2 tsp",
+     "item": "baking powder"
+    },
+    {
+     "amount": "2 tsp",
+     "item": "baking soda"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "salt"
+    },
+    {
+     "amount": "2 c",
+     "item": "sugar"
+    },
+    {
+     "amount": "",
+     "item": "cinnamon (amount unclear, check card)"
+    },
+    {
+     "amount": "",
+     "item": "oil (amount unclear, check card)"
+    },
+    {
+     "amount": "",
+     "item": "eggs (number unclear, check card)"
+    },
+    {
+     "amount": "2 c",
+     "item": "pumpkin (1 lb can)"
+    }
+   ],
+   "steps": [
+    "Bake at 350° (the card says about 1 1/2 hours, check)."
+   ],
+   "notes": "Only part of this card was photographed, so check the original for the rest. Several amounts and the mixing directions were hard to read.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9198), from the kitchen of AP)",
+   "id": "kb7mycp5vw",
+   "favorite": false,
+   "createdAt": 1797877271916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Sweet & Sour Pork Chops",
+   "course": "Dinner",
+   "category": "Pork",
+   "tags": [
+    "Family Recipe",
+    "Oven",
+    "Pork",
+    "Sweet and Sour",
+    "To Review",
+    "Weeknight"
+   ],
+   "ingredients": [
+    {
+     "amount": "6",
+     "item": "pork loin chops"
+    },
+    {
+     "amount": "",
+     "item": "salt and pepper"
+    },
+    {
+     "amount": "",
+     "item": "Dijon mustard (amount unclear, check card)"
+    },
+    {
+     "amount": "1 c",
+     "item": "water"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "ketchup"
+    },
+    {
+     "amount": "2 Tbsp",
+     "item": "white vinegar"
+    },
+    {
+     "amount": "2 Tbsp",
+     "item": "Worcestershire sauce"
+    }
+   ],
+   "steps": [
+    "Season the chops with salt and pepper. Mix the remaining ingredients together and pour over the chops. Cover.",
+    "Bake in a 350° oven (the card says about 1 1/4 hours, check)."
+   ],
+   "source": "Handwritten recipe book (Recipe binder (IMG_9199, IMG_9200), from the kitchen of AP)",
+   "id": "kb5kzupofm",
+   "favorite": false,
+   "createdAt": 1797877272916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Pistachio Marble Cake",
+   "course": "Dessert",
+   "category": "Cakes",
+   "tags": [
+    "Almond",
+    "Cake",
+    "Family Recipe",
+    "Oven",
+    "Pistachio",
+    "To Review"
+   ],
+   "ingredients": [
+    {
+     "amount": "1 pkg",
+     "item": "yellow cake mix"
+    },
+    {
+     "amount": "1 pkg",
+     "item": "pistachio pudding"
+    },
+    {
+     "amount": "",
+     "item": "eggs (number unclear, check card)"
+    },
+    {
+     "amount": "1 c",
+     "item": "water"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "oil"
+    },
+    {
+     "amount": "1/2 tsp",
+     "item": "almond extract"
+    }
+   ],
+   "steps": [
+    "Bake at 350°."
+   ],
+   "notes": "Only part of this card was photographed, so check the original for the rest. The title was hard to read, so double check it. The directions are brief on the card.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9200), from the kitchen of AP)",
+   "id": "kb17jmdvap",
+   "favorite": false,
+   "createdAt": 1797877273916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Apple or Peach Cake",
+   "course": "Dessert",
+   "category": "Cakes",
+   "tags": [
+    "Apple",
+    "Cake",
+    "Family Recipe",
+    "Fruit",
+    "Oven",
+    "Peach",
+    "To Review"
+   ],
+   "ingredients": [
+    {
+     "amount": "6 Tbsp",
+     "item": "shortening"
+    },
+    {
+     "amount": "1 1/3 c",
+     "item": "sugar"
+    },
+    {
+     "amount": "2",
+     "item": "eggs"
+    },
+    {
+     "amount": "3 c",
+     "item": "flour"
+    },
+    {
+     "amount": "",
+     "item": "baking powder (amount unclear, check card)"
+    },
+    {
+     "amount": "1/2 tsp",
+     "item": "salt"
+    }
+   ],
+   "steps": [
+    "Beat the shortening, sugar and eggs in a mixer. Sift in the dry ingredients.",
+    "Bake at 375° for 30 to 35 minutes in a 13x9 pan (or a 9 inch pan for half a recipe)."
+   ],
+   "notes": "Only part of this card was photographed, so check the original for the rest. The fruit amount and the rest of the directions are missing from the photos.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9201, IMG_9202), from the kitchen of AP)",
+   "id": "kbo3j14zt5",
+   "favorite": false,
+   "createdAt": 1797877274916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Honey Mustard Dressing",
+   "course": "Other",
+   "tags": [
+    "Dressing",
+    "Family Recipe",
+    "Honey",
+    "No Cook",
+    "Quick",
+    "To Review"
+   ],
+   "ingredients": [
+    {
+     "amount": "3 Tbsp",
+     "item": "cider vinegar"
+    },
+    {
+     "amount": "3 Tbsp",
+     "item": "honey"
+    },
+    {
+     "amount": "6 Tbsp",
+     "item": "mayo"
+    },
+    {
+     "amount": "",
+     "item": "Dijon mustard (amount unclear)"
+    },
+    {
+     "amount": "1 1/2 Tbsp",
+     "item": "fresh parsley"
+    },
+    {
+     "amount": "",
+     "item": "finely minced onion (amount unclear)"
+    },
+    {
+     "amount": "1 pinch",
+     "item": "salt"
+    },
+    {
+     "amount": "",
+     "item": "oil (amount unclear)"
+    }
+   ],
+   "steps": [],
+   "notes": "Only part of this card was photographed, so check the original for the rest. Check the card for the unclear amounts.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9202), from the kitchen of Joanne)",
+   "id": "kb3h7lps8h",
+   "favorite": false,
+   "createdAt": 1797877275916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Meat Stick Appetizer",
+   "course": "Appetizer",
+   "category": "Finger Foods",
+   "tags": [
+    "Appetizer",
+    "Family Recipe",
+    "Party",
+    "Quick",
+    "Sweet and Sour",
+    "To Review"
+   ],
+   "ingredients": [
+    {
+     "amount": "",
+     "item": "meat stick"
+    },
+    {
+     "amount": "",
+     "item": "Herlocher's dipping mustard"
+    },
+    {
+     "amount": "1 jar",
+     "item": "sweet and sour sauce"
+    }
+   ],
+   "steps": [
+    "Cut the meat in slices and then into quarters. Pour in half of the sweet and sour sauce and add some of the mustard. Heat."
+   ],
+   "notes": "The title was hard to read, so rename it if it's wrong. Only part of this card was photographed, so check the original for the rest.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9204), from the kitchen of AP)",
+   "id": "kbbv511edk",
+   "favorite": false,
+   "createdAt": 1797877276916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Taco Dip",
+   "course": "Appetizer",
+   "category": "Dips",
+   "tags": [
+    "Beef",
+    "Cheesy",
+    "Dip",
+    "Family Recipe",
+    "Game Day",
+    "Mexican",
+    "Party",
+    "Potluck",
+    "To Review"
+   ],
+   "ingredients": [
+    {
+     "amount": "1 1/2 lb",
+     "item": "hamburger"
+    },
+    {
+     "amount": "2 pkgs",
+     "item": "taco dip mix"
+    },
+    {
+     "amount": "1 c",
+     "item": "shredded cheddar cheese"
+    },
+    {
+     "amount": "1 1/2 c",
+     "item": "chopped tomatoes"
+    },
+    {
+     "amount": "1 c",
+     "item": "chopped onion"
+    },
+    {
+     "amount": "15 oz can",
+     "item": "chili beans, rinsed"
+    },
+    {
+     "amount": "8 oz",
+     "item": "Catalina salad dressing"
+    },
+    {
+     "amount": "12 oz",
+     "item": "salsa (medium)"
+    }
+   ],
+   "steps": [],
+   "notes": "The card only lists ingredients, no directions.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9205, IMG_9206), from the kitchen of Eleanor and Charles)",
+   "id": "kbcri6y8d3",
+   "favorite": false,
+   "createdAt": 1797877277916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Chicken Parmesan (Mary Neidig)",
+   "course": "Dinner",
+   "category": "Chicken",
+   "tags": [
+    "Cheesy",
+    "Chicken",
+    "Family Recipe",
+    "Italian",
+    "Oven",
+    "To Review"
+   ],
+   "servings": "4",
+   "ingredients": [
+    {
+     "amount": "",
+     "item": "chicken (amount unclear, check card)"
+    },
+    {
+     "amount": "1 can (15 oz)",
+     "item": "tomato sauce"
+    },
+    {
+     "amount": "1 clove",
+     "item": "garlic, crushed"
+    },
+    {
+     "amount": "1/4 c",
+     "item": "minced onion"
+    },
+    {
+     "amount": "1/4 tsp",
+     "item": "oregano"
+    },
+    {
+     "amount": "",
+     "item": "mozzarella cheese, cut into strips (amount unclear)"
+    },
+    {
+     "amount": "1/4 c",
+     "item": "Parmesan"
+    }
+   ],
+   "steps": [],
+   "notes": "Only part of this card was photographed, so check the original for the rest. No directions were visible.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9206, IMG_9207), from the kitchen of Mary Neidig)",
+   "id": "kbtfso69gq",
+   "favorite": false,
+   "createdAt": 1797877278916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Chicken Burgers",
+   "course": "Dinner",
+   "category": "Chicken",
+   "tags": [
+    "Burgers",
+    "Chicken",
+    "Family Recipe",
+    "Grill",
+    "To Review",
+    "Weeknight"
+   ],
+   "ingredients": [
+    {
+     "amount": "1 lb",
+     "item": "ground chicken"
+    },
+    {
+     "amount": "2 c",
+     "item": "fresh whole wheat breadcrumbs, divided"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "milk"
+    },
+    {
+     "amount": "",
+     "item": "onion (amount unclear)"
+    },
+    {
+     "amount": "1/4 tsp",
+     "item": "cayenne pepper"
+    },
+    {
+     "amount": "3/4 tsp",
+     "item": "salt"
+    },
+    {
+     "amount": "",
+     "item": "pepper"
+    }
+   ],
+   "steps": [
+    "Mix together the chicken, milk, some of the breadcrumbs, onion, cayenne, salt and pepper.",
+    "Divide the mixture into patties and coat with the remaining crumbs."
+   ],
+   "notes": "Only part of this card was photographed, so check the original for the rest.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9211), from the kitchen of Keri's mother-in-law, emailed 12/14/08)",
+   "id": "kbfo434bcu",
+   "favorite": false,
+   "createdAt": 1797877279916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Fried Rice",
+   "course": "Side",
+   "category": "Rice & Grains",
+   "tags": [
+    "Easy",
+    "Family Recipe",
+    "Rice",
+    "Side Dish",
+    "Stovetop",
+    "To Review"
+   ],
+   "ingredients": [
+    {
+     "amount": "1 Tbsp",
+     "item": "margarine"
+    },
+    {
+     "amount": "1 c",
+     "item": "rice"
+    },
+    {
+     "amount": "1 small",
+     "item": "onion, chopped"
+    },
+    {
+     "amount": "1/4 c",
+     "item": "finely chopped frying pepper"
+    },
+    {
+     "amount": "",
+     "item": "parsley"
+    },
+    {
+     "amount": "2 c",
+     "item": "water"
+    },
+    {
+     "amount": "2",
+     "item": "bouillon cubes"
+    }
+   ],
+   "steps": [
+    "Fry the margarine, rice, onion and pepper about 5 minutes, until the rice starts to brown.",
+    "Add the parsley, water and bouillon cubes.",
+    "Cover and cook 20 minutes, until the water evaporates."
+   ],
+   "source": "Handwritten recipe book (Recipe binder (IMG_9212))",
+   "id": "kbw6dqpm6g",
+   "favorite": false,
+   "createdAt": 1797877280916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Campbell's Chicken & Biscuits",
+   "course": "Dinner",
+   "category": "Casseroles",
+   "tags": [
+    "Biscuits",
+    "Casserole",
+    "Chicken",
+    "Comfort Food",
+    "Family Recipe",
+    "Oven",
+    "To Review"
+   ],
+   "servings": "5",
+   "prepMin": 10,
+   "cookMin": 30,
+   "ingredients": [
+    {
+     "amount": "1 can",
+     "item": "cream of celery soup"
+    },
+    {
+     "amount": "1 can",
+     "item": "cream of potato soup"
+    },
+    {
+     "amount": "4 c",
+     "item": "cooked veggies"
+    },
+    {
+     "amount": "1 c",
+     "item": "milk"
+    },
+    {
+     "amount": "1/4 tsp",
+     "item": "thyme leaves"
+    },
+    {
+     "amount": "1/4 tsp",
+     "item": "pepper"
+    },
+    {
+     "amount": "2 c",
+     "item": "cooked chicken"
+    },
+    {
+     "amount": "1 pkg (10)",
+     "item": "buttermilk biscuits"
+    }
+   ],
+   "steps": [
+    "Mix the soups, milk, thyme, pepper, veggies and chicken in a shallow baking dish.",
+    "Bake at 400° for 15 minutes.",
+    "Cut each biscuit into quarters, stir the chicken mixture, and top with the cut biscuits.",
+    "Bake 15 minutes more, or until the biscuits are golden."
+   ],
+   "source": "Handwritten recipe book (Recipe binder (IMG_9212, IMG_9213))",
+   "id": "kbi8prg6oz",
+   "favorite": false,
+   "createdAt": 1797877281916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Classic Party Meatballs",
+   "course": "Appetizer",
+   "category": "Finger Foods",
+   "tags": [
+    "Easy",
+    "Family Recipe",
+    "Game Day",
+    "Holiday",
+    "Meatballs",
+    "Party",
+    "Slow Cooker",
+    "To Review"
+   ],
+   "ingredients": [
+    {
+     "amount": "1 pkg",
+     "item": "original or Italian style meatballs"
+    },
+    {
+     "amount": "1 c",
+     "item": "Heinz chili sauce"
+    },
+    {
+     "amount": "1 c",
+     "item": "grape jelly"
+    }
+   ],
+   "steps": [
+    "Heat the meatballs according to the package.",
+    "Meanwhile, in a small saucepan, combine the chili sauce and jelly."
+   ],
+   "notes": "Only part of this card was photographed, so check the original for the rest.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9214, IMG_9215))",
+   "id": "kb49f3e4uy",
+   "favorite": false,
+   "createdAt": 1797877282916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Whole Wheat Buttermilk Pancakes",
+   "course": "Breakfast",
+   "category": "Pancakes & Waffles",
+   "tags": [
+    "Brunch",
+    "Family Recipe",
+    "Pancakes",
+    "To Review",
+    "Weekend",
+    "Whole Wheat"
+   ],
+   "ingredients": [
+    {
+     "amount": "3/4 c",
+     "item": "all-purpose flour (check card)"
+    },
+    {
+     "amount": "3/4 c",
+     "item": "whole wheat flour (check card)"
+    },
+    {
+     "amount": "3 Tbsp",
+     "item": "sugar"
+    },
+    {
+     "amount": "1/2 tsp",
+     "item": "baking powder"
+    },
+    {
+     "amount": "1/2 tsp",
+     "item": "baking soda"
+    },
+    {
+     "amount": "1/2 tsp",
+     "item": "salt"
+    },
+    {
+     "amount": "1 1/2 c",
+     "item": "buttermilk"
+    },
+    {
+     "amount": "",
+     "item": "canola oil (amount unclear)"
+    },
+    {
+     "amount": "1 large",
+     "item": "egg"
+    },
+    {
+     "amount": "1 large",
+     "item": "egg white"
+    }
+   ],
+   "steps": [],
+   "notes": "The card only lists ingredients, no directions.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9216))",
+   "id": "kbkqamxh5s",
+   "favorite": false,
+   "createdAt": 1797877283916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Cream Cheese Potatoes",
+   "course": "Side",
+   "category": "Potatoes",
+   "tags": [
+    "Cheesy",
+    "Comfort Food",
+    "Family Recipe",
+    "Holiday",
+    "Make Ahead",
+    "Potato",
+    "To Review"
+   ],
+   "ingredients": [
+    {
+     "amount": "10 medium",
+     "item": "red potatoes (skins on or off)"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "butter"
+    },
+    {
+     "amount": "1 c",
+     "item": "scalded milk"
+    },
+    {
+     "amount": "8 oz pkg",
+     "item": "cream cheese"
+    }
+   ],
+   "steps": [],
+   "notes": "Only part of this card was photographed, so check the original for the rest. There is also a 1/4 tsp ingredient I couldn't read, and no directions.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9216))",
+   "id": "kbgzkp0ac2",
+   "favorite": false,
+   "createdAt": 1797877284916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Spicy Orange Pork",
+   "course": "Dinner",
+   "category": "Pork",
+   "tags": [
+    "Asian",
+    "Family Recipe",
+    "Orange",
+    "Pork",
+    "Spicy",
+    "Stir Fry",
+    "To Review",
+    "Weeknight"
+   ],
+   "servings": "4",
+   "prepMin": 20,
+   "cookMin": 10,
+   "ingredients": [
+    {
+     "amount": "1 lb",
+     "item": "pork tenderloin, sliced"
+    },
+    {
+     "amount": "3 Tbsp",
+     "item": "water"
+    },
+    {
+     "amount": "1/2 Tbsp",
+     "item": "cornstarch"
+    },
+    {
+     "amount": "1 lb",
+     "item": "broccoli florets"
+    },
+    {
+     "amount": "3 Tbsp",
+     "item": "vegetable oil"
+    },
+    {
+     "amount": "1 bunch",
+     "item": "scallions"
+    },
+    {
+     "amount": "6 Tbsp",
+     "item": "Wegmans Spicy Orange Sauce"
+    },
+    {
+     "amount": "2",
+     "item": "oranges, zested (save the zest), peeled, wedges cut in 1 inch cubes"
+    }
+   ],
+   "steps": [
+    "Place the pork in a small bowl. Add the water and let it absorb into the pork. Sprinkle with cornstarch and work it in with your hands to coat all the pieces."
+   ],
+   "notes": "Only part of this card was photographed, so check the original for the rest. The rest of the directions are cut off.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9217))",
+   "id": "kb3jj6oms1",
+   "favorite": false,
+   "createdAt": 1797877285916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Pizza Dip",
+   "course": "Appetizer",
+   "category": "Dips",
+   "tags": [
+    "Cheesy",
+    "Dip",
+    "Family Recipe",
+    "Game Day",
+    "Oven",
+    "Party",
+    "Pizza",
+    "To Review"
+   ],
+   "ingredients": [
+    {
+     "amount": "8 oz",
+     "item": "cream cheese"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "Italian seasoning"
+    },
+    {
+     "amount": "8 oz",
+     "item": "shredded mozzarella"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "pizza sauce"
+    },
+    {
+     "amount": "",
+     "item": "Wheat Thins crackers"
+    }
+   ],
+   "steps": [
+    "Beat the cream cheese and Italian seasoning. Spread onto the bottom of a 9 inch pie plate. Top with layers (the rest is cut off).",
+    "Bake 20 minutes. Serve with Wheat Thins."
+   ],
+   "notes": "Only part of this card was photographed, so check the original for the rest.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9219))",
+   "id": "kbrlliryen",
+   "favorite": false,
+   "createdAt": 1797877286916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Bolognese-Style Lasagna",
+   "course": "Dinner",
+   "category": "Pasta",
+   "tags": [
+    "Beef",
+    "Comfort Food",
+    "Family Recipe",
+    "Holiday",
+    "Italian",
+    "Oven",
+    "Pasta",
+    "To Review"
+   ],
+   "ingredients": [
+    {
+     "amount": "1 lb",
+     "item": "wavy lasagna noodles, broken into irregular pieces"
+    },
+    {
+     "amount": "2 Tbsp",
+     "item": "extra virgin olive oil"
+    },
+    {
+     "amount": "1/2 lb",
+     "item": "lean ground beef"
+    },
+    {
+     "amount": "",
+     "item": "onion, finely chopped (to taste)"
+    },
+    {
+     "amount": "2-3 cloves",
+     "item": "garlic, chopped"
+    },
+    {
+     "amount": "1 small",
+     "item": "carrot, grated"
+    },
+    {
+     "amount": "1 sprig",
+     "item": "rosemary, chopped"
+    },
+    {
+     "amount": "",
+     "item": "ground cloves (a sprinkle)"
+    },
+    {
+     "amount": "1/4 c",
+     "item": "tomato paste"
+    },
+    {
+     "amount": "1 c",
+     "item": "white wine"
+    },
+    {
+     "amount": "2 c",
+     "item": "beef stock"
+    },
+    {
+     "amount": "",
+     "item": "mozzarella, shredded"
+    },
+    {
+     "amount": "3 Tbsp",
+     "item": "butter"
+    },
+    {
+     "amount": "2 Tbsp",
+     "item": "flour"
+    },
+    {
+     "amount": "2 c",
+     "item": "milk"
+    },
+    {
+     "amount": "",
+     "item": "nutmeg"
+    },
+    {
+     "amount": "",
+     "item": "Parmigiano-Reggiano"
+    }
+   ],
+   "steps": [],
+   "notes": "The card only lists ingredients, no directions.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9220, IMG_9221))",
+   "id": "kb7fm88f5p",
+   "favorite": false,
+   "createdAt": 1797877287916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Pumpkin Swirl Cheesecake",
+   "course": "Dessert",
+   "category": "Cakes",
+   "tags": [
+    "Cheesecake",
+    "Fall",
+    "Family Recipe",
+    "Holiday",
+    "Oven",
+    "Pumpkin",
+    "Thanksgiving",
+    "To Review"
+   ],
+   "ingredients": [
+    {
+     "amount": "2 c",
+     "item": "finely crushed ginger snaps"
+    },
+    {
+     "amount": "1/4 tsp",
+     "item": "ground nutmeg"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "ground cinnamon"
+    },
+    {
+     "amount": "1 c",
+     "item": "canned pumpkin"
+    },
+    {
+     "amount": "3",
+     "item": "eggs"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "vanilla"
+    },
+    {
+     "amount": "1 c",
+     "item": "sugar"
+    },
+    {
+     "amount": "4 Tbsp",
+     "item": "melted butter"
+    },
+    {
+     "amount": "3 (8 oz) pkgs",
+     "item": "softened cream cheese"
+    }
+   ],
+   "steps": [
+    "Bake at 325° for 55 minutes."
+   ],
+   "notes": "Only part of this card was photographed, so check the original for the rest. The mixing directions weren't visible.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9220, IMG_9221))",
+   "id": "kb95ycdxes",
+   "favorite": false,
+   "createdAt": 1797877288916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Chicken Paprikash",
+   "course": "Dinner",
+   "category": "Chicken",
+   "tags": [
+    "Chicken",
+    "Comfort Food",
+    "Family Recipe",
+    "Paprika",
+    "Stovetop",
+    "To Review"
+   ],
+   "ingredients": [
+    {
+     "amount": "1 1/2-2 lb",
+     "item": "chicken"
+    },
+    {
+     "amount": "1/4 c",
+     "item": "margarine"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "chopped celery"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "chopped onion"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "chopped frying pepper"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "water"
+    },
+    {
+     "amount": "1 Tbsp",
+     "item": "paprika"
+    },
+    {
+     "amount": "1/2 tsp",
+     "item": "black pepper"
+    },
+    {
+     "amount": "",
+     "item": "salt to taste"
+    }
+   ],
+   "steps": [],
+   "notes": "The card only lists ingredients, no directions.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9222))",
+   "id": "kbxaaar20x",
+   "favorite": false,
+   "createdAt": 1797877289916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Cinnamon Coffee Cake",
+   "course": "Dessert",
+   "category": "Cakes",
+   "tags": [
+    "Brunch",
+    "Cake",
+    "Christmas",
+    "Cinnamon",
+    "Family Recipe",
+    "Holiday",
+    "Oven",
+    "To Review",
+    "Walnuts"
+   ],
+   "ingredients": [
+    {
+     "amount": "1 c",
+     "item": "butter or margarine, softened"
+    },
+    {
+     "amount": "2 3/4 c",
+     "item": "sugar, divided"
+    },
+    {
+     "amount": "2 tsp",
+     "item": "vanilla"
+    },
+    {
+     "amount": "4",
+     "item": "eggs"
+    },
+    {
+     "amount": "3 c",
+     "item": "all-purpose flour"
+    },
+    {
+     "amount": "1 1/2 tsp",
+     "item": "baking powder (check card)"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "baking soda"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "salt"
+    },
+    {
+     "amount": "16 oz",
+     "item": "sour cream"
+    },
+    {
+     "amount": "2 Tbsp",
+     "item": "cinnamon"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "chopped walnuts"
+    }
+   ],
+   "steps": [
+    "Bake at 350°F in a tube pan for 70 minutes."
+   ],
+   "notes": "Only part of this card was photographed, so check the original for the rest. Contains walnuts. The mixing directions weren't visible.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9223, IMG_9224))",
+   "id": "kbwhipp54x",
+   "favorite": false,
+   "createdAt": 1797877290916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Crab-less Crab Cakes",
+   "course": "Dinner",
+   "category": "Vegetarian",
+   "tags": [
+    "Cheesy",
+    "Family Recipe",
+    "Fresh",
+    "Stovetop",
+    "To Review",
+    "Vegetarian",
+    "Zucchini"
+   ],
+   "ingredients": [
+    {
+     "amount": "2 c",
+     "item": "grated zucchini"
+    },
+    {
+     "amount": "1 c",
+     "item": "seasoned bread crumbs"
+    },
+    {
+     "amount": "3/4 c",
+     "item": "grated cheddar cheese"
+    },
+    {
+     "amount": "1 c",
+     "item": "finely diced red onion"
+    },
+    {
+     "amount": "1",
+     "item": "egg, lightly beaten"
+    },
+    {
+     "amount": "2 Tbsp",
+     "item": "mayonnaise"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "Worcestershire sauce"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "Dijon mustard"
+    },
+    {
+     "amount": "1/2 tsp",
+     "item": "salt"
+    },
+    {
+     "amount": "1/2 tsp",
+     "item": "ground black pepper"
+    },
+    {
+     "amount": "1 c",
+     "item": "olive oil (for frying)"
+    }
+   ],
+   "steps": [
+    "Combine the first 10 ingredients in a medium bowl.",
+    "Shape the mix into 6 cakes, then roll in seasoned bread crumbs."
+   ],
+   "notes": "Only part of this card was photographed, so check the original for the rest. The cooking directions are cut off.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9224), from the kitchen of Sharon Neidig)",
+   "id": "kbhbhs7t2b",
+   "favorite": false,
+   "createdAt": 1797877291916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Tangy BBQ Chicken Sandwiches",
+   "course": "Lunch",
+   "category": "Sandwiches",
+   "tags": [
+    "BBQ",
+    "Chicken",
+    "Family Recipe",
+    "Party",
+    "Potluck",
+    "Sandwiches",
+    "Stovetop",
+    "To Review"
+   ],
+   "servings": "6-8",
+   "ingredients": [
+    {
+     "amount": "2 lb (8 medium)",
+     "item": "skinless, boneless chicken breast halves"
+    },
+    {
+     "amount": "2 c",
+     "item": "water"
+    },
+    {
+     "amount": "1 c",
+     "item": "ReaLemon juice"
+    },
+    {
+     "amount": "3/4 c",
+     "item": "BBQ sauce"
+    },
+    {
+     "amount": "1/4 c",
+     "item": "ReaLemon juice"
+    },
+    {
+     "amount": "1/3 c",
+     "item": "Grandma's molasses"
+    },
+    {
+     "amount": "6-8",
+     "item": "rolls"
+    }
+   ],
+   "steps": [
+    "Rinse the chicken and pat dry.",
+    "Combine the water and 1 c ReaLemon in a large skillet. Add the chicken and bring to a boil.",
+    "Reduce the heat, cover and simmer 12 to 14 minutes, or until tender and no longer pink. Drain well.",
+    "Shred with 2 forks.",
+    "Combine the BBQ sauce, remaining lemon juice and molasses (the rest of the card is cut off)."
+   ],
+   "notes": "Only part of this card was photographed, so check the original for the rest.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9225))",
+   "id": "kb19epjb8j",
+   "favorite": false,
+   "createdAt": 1797877292916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "David's Barbecue",
+   "course": "Dinner",
+   "tags": [
+    "BBQ",
+    "Comfort Food",
+    "Family Recipe",
+    "Stovetop",
+    "To Review"
+   ],
+   "ingredients": [
+    {
+     "amount": "1/2 c",
+     "item": "chopped bell pepper"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "chopped frying pepper"
+    },
+    {
+     "amount": "1 c",
+     "item": "chopped onion"
+    },
+    {
+     "amount": "1/4 c",
+     "item": "chopped celery"
+    },
+    {
+     "amount": "1/8 c",
+     "item": "lemon juice"
+    },
+    {
+     "amount": "1 Tbsp",
+     "item": "brown sugar"
+    },
+    {
+     "amount": "1/2 Tbsp",
+     "item": "salt"
+    },
+    {
+     "amount": "1/4 Tbsp",
+     "item": "Worcestershire sauce"
+    },
+    {
+     "amount": "1/4 tsp",
+     "item": "dry mustard"
+    }
+   ],
+   "steps": [],
+   "notes": "Only part of this card was photographed, so check the original for the rest. The meat and directions weren't visible.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9226, IMG_9227))",
+   "id": "kbrhukvzug",
+   "favorite": false,
+   "createdAt": 1797877293916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Mashed Potato Casserole",
+   "course": "Side",
+   "category": "Potatoes",
+   "tags": [
+    "Bacon",
+    "Cheesy",
+    "Family Recipe",
+    "Holiday",
+    "Make Ahead",
+    "Oven",
+    "Potato",
+    "Thanksgiving",
+    "To Review"
+   ],
+   "servings": "8-10",
+   "ingredients": [
+    {
+     "amount": "",
+     "item": "potatoes (amount unclear)"
+    },
+    {
+     "amount": "3/4 stick",
+     "item": "butter"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "garlic salt"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "onion salt"
+    },
+    {
+     "amount": "8 oz pkg",
+     "item": "cream cheese (or 8 oz container sour cream)"
+    },
+    {
+     "amount": "6 oz",
+     "item": "evaporated milk"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "grated Parmesan"
+    },
+    {
+     "amount": "",
+     "item": "paprika"
+    },
+    {
+     "amount": "",
+     "item": "Laughing Cow Swiss (reduced fat)"
+    },
+    {
+     "amount": "",
+     "item": "cooked bacon and parsley, for topping"
+    }
+   ],
+   "steps": [],
+   "notes": "The card only lists ingredients, no directions.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9227, IMG_9228))",
+   "id": "kbyll4fkln",
+   "favorite": false,
+   "createdAt": 1797877294916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Macaroni & Cheese (Ann Zackey)",
+   "course": "Side",
+   "tags": [
+    "Cheesy",
+    "Comfort Food",
+    "Family Recipe",
+    "Kid Friendly",
+    "Pasta",
+    "Quick",
+    "Stovetop",
+    "To Review"
+   ],
+   "servings": "4-6",
+   "ingredients": [
+    {
+     "amount": "1 c",
+     "item": "uncooked macaroni"
+    },
+    {
+     "amount": "1 c",
+     "item": "cheese"
+    },
+    {
+     "amount": "1 c",
+     "item": "milk"
+    },
+    {
+     "amount": "1/2 tsp",
+     "item": "salt"
+    },
+    {
+     "amount": "1 dash",
+     "item": "pepper"
+    },
+    {
+     "amount": "",
+     "item": "paprika"
+    }
+   ],
+   "steps": [
+    "Heat the milk and melt the cheese in it.",
+    "Cook the macaroni, then combine with the melted cheese and milk mixture."
+   ],
+   "source": "Handwritten recipe book (Recipe binder (IMG_9230), from the kitchen of Ann Zackey)",
+   "id": "kbfqhfn4wt",
+   "favorite": false,
+   "createdAt": 1797877295916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Sausage, Pepper and Sweet Onion Ricotta Chicken Pizza",
+   "course": "Dinner",
+   "category": "Pizza",
+   "tags": [
+    "Chicken",
+    "Family Recipe",
+    "Italian",
+    "Oven",
+    "Pizza",
+    "Quick",
+    "Ricotta",
+    "To Review"
+   ],
+   "ingredients": [
+    {
+     "amount": "1",
+     "item": "prepared pizza crust (Boboli)"
+    },
+    {
+     "amount": "",
+     "item": "sliced onions"
+    },
+    {
+     "amount": "",
+     "item": "olive oil and sugar, for the onions"
+    },
+    {
+     "amount": "",
+     "item": "cooked and shredded chicken"
+    },
+    {
+     "amount": "",
+     "item": "whole milk ricotta"
+    },
+    {
+     "amount": "",
+     "item": "extra virgin olive oil"
+    },
+    {
+     "amount": "",
+     "item": "garlic seasoning"
+    },
+    {
+     "amount": "",
+     "item": "oregano"
+    },
+    {
+     "amount": "",
+     "item": "parsley"
+    }
+   ],
+   "steps": [
+    "Saute the sliced onions in olive oil and sugar (low heat, with a lid, until soft).",
+    "Drizzle the crust with olive oil and sprinkle with garlic seasoning, oregano and parsley.",
+    "Top with the chicken and onions and add dollops of ricotta.",
+    "Bake at 425° for 8 minutes."
+   ],
+   "notes": "The title mentions sausage and pepper, but the card doesn't list them. Check the original.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9231))",
+   "id": "kbw2icfm4e",
+   "favorite": false,
+   "createdAt": 1797877296916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Firecracker Chicken",
+   "course": "Dinner",
+   "category": "Chicken",
+   "tags": [
+    "Chicken",
+    "Family Recipe",
+    "Fried",
+    "Oven",
+    "Spicy",
+    "To Review",
+    "Weeknight"
+   ],
+   "ingredients": [
+    {
+     "amount": "4 large",
+     "item": "boneless chicken breasts"
+    },
+    {
+     "amount": "",
+     "item": "salt"
+    },
+    {
+     "amount": "",
+     "item": "pepper"
+    },
+    {
+     "amount": "",
+     "item": "garlic powder"
+    },
+    {
+     "amount": "1 c",
+     "item": "cornstarch"
+    },
+    {
+     "amount": "4",
+     "item": "eggs, beaten, with 1/2 tsp salt"
+    },
+    {
+     "amount": "",
+     "item": "vegetable or canola oil, for frying"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "hot sauce",
+     "group": "Sauce"
+    },
+    {
+     "amount": "1/4 c",
+     "item": "brown sugar (card may say 1 1/4 c, check)",
+     "group": "Sauce"
+    },
+    {
+     "amount": "2 tsp",
+     "item": "soy sauce",
+     "group": "Sauce"
+    },
+    {
+     "amount": "1/4 tsp",
+     "item": "garlic powder",
+     "group": "Sauce"
+    },
+    {
+     "amount": "1/4 tsp",
+     "item": "red pepper flakes",
+     "group": "Sauce"
+    }
+   ],
+   "steps": [
+    "Preheat oven to 325°.",
+    "Cut the chicken into smaller pieces, about 1/2 to 2 inches. Season with salt, pepper and garlic powder.",
+    "Add the chicken to a large ziplock bag, add 1 cup cornstarch, seal and shake to coat.",
+    "Heat 1/2 inch of oil in a large skillet over medium heat. Beat the eggs with 1/2 tsp salt.",
+    "Dip the cornstarched chicken pieces in the egg mixture and shake off the excess.",
+    "Fry each piece in the oil until golden brown, in batches so you don't overcrowd the pan. Place the browned pieces on baking sheets lined with parchment paper.",
+    "Once all the chicken is browned, whisk together the sauce ingredients and pour over the chicken on the baking sheets.",
+    "Bake in the preheated oven for 45 minutes, stirring halfway.",
+    "Serve with steamed broccoli and fried or white rice."
+   ],
+   "notes": "I use a gallon-size ziplock bag and parchment paper. You will need 1 to 2 baking sheets. If the oil gets too hot, the chicken will brown very fast. You may need to add new oil to the pan (wipe out the old oil first) halfway through.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9253))",
+   "id": "kb0hl6afj4",
+   "favorite": false,
+   "createdAt": 1797877297916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Sweet Fried Rice",
+   "course": "Side",
+   "category": "Rice & Grains",
+   "tags": [
+    "Asian",
+    "Easy",
+    "Family Recipe",
+    "Leftovers",
+    "Rice",
+    "Stovetop",
+    "To Review"
+   ],
+   "ingredients": [
+    {
+     "amount": "2 c",
+     "item": "jasmine rice"
+    },
+    {
+     "amount": "4 c",
+     "item": "water (adjust based on rice package directions)"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "low-sodium soy sauce"
+    },
+    {
+     "amount": "1/4 c",
+     "item": "packed light brown sugar (check card)"
+    },
+    {
+     "amount": "",
+     "item": "diced carrot"
+    },
+    {
+     "amount": "",
+     "item": "diced Vidalia onion"
+    },
+    {
+     "amount": "2",
+     "item": "eggs, beaten"
+    },
+    {
+     "amount": "",
+     "item": "vegetable oil"
+    },
+    {
+     "amount": "",
+     "item": "rotisserie chicken",
+     "group": "Optional"
+    },
+    {
+     "amount": "",
+     "item": "sweet or hot peppers (jar), diced",
+     "group": "Optional"
+    }
+   ],
+   "steps": [
+    "Dice the veggies (carrot, onion, peppers). Saute in olive or vegetable oil until soft in a large pot with a wide base. Remove from the pan and set aside.",
+    "In a separate pot, cook the rice according to the package directions. I usually make 2 cups (uncooked) rice.",
+    "Heat vegetable oil in a large pan once the rice is cooked. Add the rice and cooked veggies. You may need to add more oil to the pan as the rice absorbs it.",
+    "Mix the sauce ingredients (soy sauce and brown sugar) and whisk together.",
+    "Add the sauce to the rice, mix to combine and fry for a few more minutes.",
+    "Finally, add the beaten eggs and mix until cooked through the rice."
+   ],
+   "notes": "I always use low-sodium soy sauce in all recipes.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9254))",
+   "id": "kbdia2cuw0",
+   "favorite": false,
+   "createdAt": 1797877298916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Pulled Pork (Slow Cooker)",
+   "course": "Dinner",
+   "category": "Slow Cooker",
+   "tags": [
+    "BBQ",
+    "Family Recipe",
+    "Make Ahead",
+    "Party",
+    "Pork",
+    "Potluck",
+    "Slow Cooker",
+    "To Review"
+   ],
+   "cookMin": 480,
+   "ingredients": [
+    {
+     "amount": "3 lb",
+     "item": "bone-in (or boneless) pork shoulder"
+    },
+    {
+     "amount": "1 c",
+     "item": "brown sugar"
+    },
+    {
+     "amount": "2 Tbsp",
+     "item": "paprika"
+    },
+    {
+     "amount": "2 Tbsp",
+     "item": "chili powder"
+    },
+    {
+     "amount": "1 Tbsp",
+     "item": "garlic powder"
+    },
+    {
+     "amount": "1 Tbsp",
+     "item": "onion powder"
+    },
+    {
+     "amount": "1 Tbsp",
+     "item": "cumin"
+    },
+    {
+     "amount": "",
+     "item": "crushed, dried rosemary (amount unclear)"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "salt"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "black pepper"
+    }
+   ],
+   "steps": [
+    "Combine all the seasoning ingredients in a bowl. Liberally coat the pork shoulder on all sides with the seasoning mixture.",
+    "Spray the bottom of the slow cooker and place the seasoned pork in it (you can season the meat in the slow cooker to reduce the mess before it's turned on).",
+    "Cover and cook on low for 8 hours.",
+    "Shred once cooked and serve."
+   ],
+   "notes": "Cook time: about 8 hours on low (the card also lists a shorter time on high, check). I usually cook pork shoulder on low unless I need it faster. Best to cook low and slow.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9255))",
+   "id": "kbm0cj1se6",
+   "favorite": false,
+   "createdAt": 1797877299916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Gram's Mac n Cheese",
+   "course": "Side",
+   "tags": [
+    "Cheesy",
+    "Comfort Food",
+    "Family Favorite",
+    "Family Recipe",
+    "Holiday",
+    "Make Ahead",
+    "Oven",
+    "Pasta",
+    "Thanksgiving",
+    "To Review"
+   ],
+   "ingredients": [
+    {
+     "amount": "16 oz box",
+     "item": "small shell or elbow noodles"
+    },
+    {
+     "amount": "1 lb",
+     "item": "American cheese"
+    },
+    {
+     "amount": "1 stick",
+     "item": "butter",
+     "group": "Sauce"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "flour",
+     "group": "Sauce"
+    },
+    {
+     "amount": "3 c",
+     "item": "milk",
+     "group": "Sauce"
+    },
+    {
+     "amount": "",
+     "item": "cooking spray, for the casserole dish",
+     "group": "Sauce"
+    }
+   ],
+   "steps": [
+    "Preheat oven to 350°.",
+    "Cook the pasta to al dente per the box instructions. Drain and set aside.",
+    "Melt the butter in a medium pot. Add the flour and whisk until combined.",
+    "Add the milk and whisk constantly until fully combined (no clumps of flour).",
+    "Stir over medium heat until the sauce thickens. Remove from heat.",
+    "Spray a casserole dish with olive oil cooking spray. Layer pasta and cheese, overlapping the cheese. Pour sauce over each layer, ending with sauce on top.",
+    "Cover with foil and bake 45 minutes to 1 hour. Remove the foil for the last 10 minutes of baking time."
+   ],
+   "notes": "We use Clearfield American cheese. When making the sauce, be careful not to burn the flour in the pot. Mix often while it is thickening or the flour will stick.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9256, IMG_9228), from the kitchen of Gram (also on an older card as Mom's Baked Macaroni & Cheese))",
+   "id": "kbg1ska4e5",
+   "favorite": false,
+   "createdAt": 1797877300916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Pork Meatballs",
+   "course": "Dinner",
+   "category": "Pork",
+   "tags": [
+    "Family Recipe",
+    "Make Ahead",
+    "Meatballs",
+    "Oven",
+    "Pork",
+    "To Review",
+    "Weeknight"
+   ],
+   "ingredients": [
+    {
+     "amount": "1 lb",
+     "item": "ground pork"
+    },
+    {
+     "amount": "1",
+     "item": "egg"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "garlic powder"
+    },
+    {
+     "amount": "",
+     "item": "salt"
+    },
+    {
+     "amount": "",
+     "item": "pepper"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "finely crushed saltines"
+    },
+    {
+     "amount": "1/4 c",
+     "item": "ketchup"
+    },
+    {
+     "amount": "3 Tbsp",
+     "item": "brown sugar"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "dry mustard"
+    },
+    {
+     "amount": "",
+     "item": "cooking spray, for a mini muffin tin"
+    }
+   ],
+   "steps": [
+    "Preheat oven to 375°.",
+    "Mix the ground pork, egg, 1 tsp garlic powder, salt, pepper and saltines by hand.",
+    "In a separate bowl, mix the ketchup, brown sugar and dry mustard.",
+    "Add 2 Tbsp of the ketchup mixture to the pork mixture.",
+    "Form small meatballs and place in a mini muffin tin sprayed with cooking spray.",
+    "Spoon the remaining ketchup mixture on top of the meatballs.",
+    "Bake 30 minutes. Depending on the meatball size, they may cook faster, so watch that the edges don't burn."
+   ],
+   "notes": "Saltine crackers should be crushed into a fine powder, using a food processor or Nutribullet. You can substitute Club or Townhouse (butter) crackers for the saltines.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9257))",
+   "id": "kb73k7kn4y",
+   "favorite": false,
+   "createdAt": 1797877301916,
+   "updatedAt": 1797877303916
+  },
+  {
+   "title": "Broccoli Cheese Chicken & Rice Casserole",
+   "course": "Dinner",
+   "category": "Casseroles",
+   "tags": [
+    "Broccoli",
+    "Casserole",
+    "Cheesy",
+    "Chicken",
+    "Comfort Food",
+    "Family Recipe",
+    "Oven",
+    "Rice",
+    "To Review"
+   ],
+   "servings": "6",
+   "prepMin": 10,
+   "cookMin": 50,
+   "ingredients": [
+    {
+     "amount": "2 Tbsp",
+     "item": "butter"
+    },
+    {
+     "amount": "2",
+     "item": "boneless, skinless chicken breasts"
+    },
+    {
+     "amount": "1 1/2 c",
+     "item": "jasmine rice, uncooked (check card)"
+    },
+    {
+     "amount": "2 c",
+     "item": "fresh broccoli"
+    },
+    {
+     "amount": "2 1/2 c",
+     "item": "chicken broth (check card)"
+    },
+    {
+     "amount": "1 Tbsp",
+     "item": "olive oil"
+    },
+    {
+     "amount": "10.5 oz can",
+     "item": "condensed cream of chicken soup"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "milk"
+    },
+    {
+     "amount": "1/2 c",
+     "item": "sour cream"
+    },
+    {
+     "amount": "2 c",
+     "item": "shredded cheddar, divided"
+    },
+    {
+     "amount": "1 tsp",
+     "item": "Italian seasoning"
+    },
+    {
+     "amount": "",
+     "item": "salt"
+    },
+    {
+     "amount": "",
+     "item": "pepper"
+    }
+   ],
+   "steps": [
+    "Preheat oven to 350°.",
+    "Cut the chicken into bite-sized pieces and season with Italian seasoning, salt and pepper.",
+    "Heat the butter in a large pot over medium heat until melted. Add the chicken and cook until golden brown on all sides. Remove and set aside.",
+    "Add the chicken broth, olive oil and rice to the pot and bring to a boil, then reduce the heat to medium-low (the simmer should have occasional small bubbles, not boiling).",
+    "Cover and cook for 6 minutes. Add the broccoli, replace the cover and cook an additional 9 minutes until the rice is done (add broth if there's no liquid in the pot but the rice isn't done, and mix so the rice doesn't stick).",
+    "Add the cooked chicken, cream of chicken soup, milk, sour cream and half of the cheddar.",
+    "Add to a lightly greased 9x13 casserole dish and top with the remaining cheese.",
+    "Cover with foil and bake 15 minutes."
+   ],
+   "notes": "Double check the instructions on the bag of rice you use and adjust as needed. Optional seasonings: garlic powder, crushed red pepper.",
+   "source": "Handwritten recipe book (Recipe binder (IMG_9261))",
+   "id": "kbuurhmlfk",
+   "favorite": false,
+   "createdAt": 1797877302916,
+   "updatedAt": 1797877303916
   }
  ],
  "lists": [],

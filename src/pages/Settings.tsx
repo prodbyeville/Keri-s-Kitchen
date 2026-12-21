@@ -24,7 +24,7 @@ export function Settings() {
         }} />
       </div>
       <h2>Starter recipes</h2>
-      <p className="muted">Adds the 29 recipes from Keri's handwritten recipe book. Safe to tap more than once, nothing gets duplicated.</p>
+      <p className="muted">Adds the recipes scanned from Keri's recipe book and binder. Safe to tap more than once, nothing gets duplicated.</p>
       <button className="btn ghost" onClick={async () => {
         try {
           const r = await fetch("/seed/recipes.json");
