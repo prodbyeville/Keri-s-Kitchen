@@ -93,13 +93,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const client = new Anthropic();
     const msg = await client.messages.create({
       model: "claude-sonnet-5-5",
-      max_tokens: 4096,
+      max_tokens: 8000,
       system:
         "You extract recipes into a structured format for a family cookbook. Be faithful to the source: never invent ingredients, quantities, or steps. " +
         "Keep amounts as written. Tag generously and consistently so the recipe is easy to filter later. " +
-        "Allowed categories per course: " + JSON.stringify(COURSES),
+        "Always respond by calling the save_recipe tool exactly once, with no other text. If no recipe is visible, call it with an empty title. Allowed categories per course: " + JSON.stringify(COURSES),
       tools: [TOOL],
-      tool_choice: { type: "tool", name: "save_recipe" },
+      tool_choice: { type: "auto" },
       messages: [{ role: "user", content }],
     });
     const block = msg.content.find((b): b is Anthropic.ToolUseBlock => b.type === "tool_use");
