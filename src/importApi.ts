@@ -36,3 +36,23 @@ export async function importRecipe(payload: Payload): Promise<RecipeDraft> {
     source: r.source || undefined,
   };
 }
+
+export type ShotGroup = { images: number[]; title: string };
+
+/** Asks the server which screenshots (up to 16 at a time) show the same recipe. */
+export async function groupScreenshots(images: { mediaType: string; data: string }[]): Promise<ShotGroup[]> {
+  let res: Response;
+  try {
+    res = await fetch("/api/group", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-passcode": getPasscode() },
+      body: JSON.stringify({ images }),
+    });
+  } catch {
+    throw new Error("Can't reach the import service. Check your connection.");
+  }
+  const body = await res.json().catch(() => ({}));
+  if (res.status === 401) throw new Error("PASSCODE");
+  if (!res.ok) throw new Error(body.error || "Couldn't sort the screenshots");
+  return body.groups || [];
+}

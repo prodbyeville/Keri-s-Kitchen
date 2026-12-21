@@ -145,7 +145,14 @@ export function Library() {
 
       {selecting && (
         <div className="sticky">
-          <span>{picked.length ? `${picked.length} selected` : "Tap recipes to add to a list"}</span>
+          <span>{picked.length ? `${picked.length} selected` : "Tap recipes to make a list or merge them"}</span>
+          {picked.length >= 2 && <button className="btn small ghost" onClick={() => {
+            const rs = picked.map((id) => recipes.find((r) => r.id === id)!).filter(Boolean);
+            const name = prompt(`Merge these ${rs.length} into one recipe? Their ingredients and steps will be combined.\n\nName for the recipe:`, rs[0].title);
+            if (name === null) return;
+            const id = actions.mergeRecipes(picked, name);
+            stopSelecting(); go("recipe/" + id);
+          }}>Merge</button>}
           <button className="btn small" disabled={!picked.length} onClick={() => { const id = actions.createList("Meal plan " + new Date().toLocaleDateString(undefined, { month: "short", day: "numeric" }), picked); go("lists/" + id); }}>Make a list</button>
           <button className="link" onClick={stopSelecting}>Cancel</button>
         </div>

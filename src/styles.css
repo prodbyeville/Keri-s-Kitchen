@@ -314,3 +314,15 @@ label input,label select,label textarea{margin-top:.3rem}
 .done-list li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem 0;border-bottom:1px dotted var(--muted)}
 .done-list li a{font:400 1.15rem/1.25 var(--serif);color:var(--ink);text-decoration:none}
 .done-list li span{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+
+/* screenshot groups on the Many tab */
+.groups ol{list-style:none;padding:0;margin:.6rem 0 0;border-top:1px solid var(--ink)}
+.groups li{padding:.8rem 0;border-bottom:1px solid var(--rule)}
+.ghead{display:flex;align-items:baseline;gap:.7rem}
+.ghead b{flex:1;font:400 1.15rem/1.25 var(--serif)}
+.ghead small,.gno{font:500 10.5px var(--mono);letter-spacing:.1em;color:var(--muted);white-space:nowrap}
+.gno{color:var(--accent)}
+.gthumbs{display:flex;gap:.5rem;overflow-x:auto;padding:.6rem 0 .2rem;-webkit-overflow-scrolling:touch}
+.gthumbs img{height:110px;width:auto;border-radius:6px;border:1px solid var(--rule);flex:none;background:var(--card)}
+.gacts{display:flex;gap:1.2rem}
+.gacts .link{font-size:.86rem}

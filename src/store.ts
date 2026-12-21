@@ -44,6 +44,38 @@ export const actions = {
     set({ ...state, recipes: [r, ...state.recipes] });
     return r.id;
   },
+  /** Combines recipes that were imported in pieces into the first one, then deletes the rest. */
+  mergeRecipes(ids: string[], title: string): string {
+    const rs = ids.map((id) => state.recipes.find((r) => r.id === id)).filter((r): r is Recipe => !!r);
+    if (rs.length < 2) return ids[0];
+    const [base] = rs;
+    const uniq = <T,>(xs: T[], key: (x: T) => string) => { const seen = new Set<string>(); return xs.filter((x) => { const k = key(x); return k && !seen.has(k) && (seen.add(k), true); }); };
+    const first = <K extends keyof Recipe>(k: K) => rs.map((r) => r[k]).find((v) => v !== undefined && v !== "" && v !== 0);
+    const merged: Partial<Recipe> = {
+      title: title.trim() || base.title,
+      description: first("description") as string | undefined,
+      category: first("category") as string | undefined,
+      servings: first("servings") as string | undefined,
+      prepMin: first("prepMin") as number | undefined,
+      cookMin: first("cookMin") as number | undefined,
+      image: first("image") as string | undefined,
+      by: first("by") as string | undefined,
+      tags: [...new Set(rs.flatMap((r) => r.tags))],
+      ingredients: uniq(rs.flatMap((r) => r.ingredients), (i) => `${i.amount}|${i.item}`.toLowerCase().trim()),
+      steps: uniq(rs.flatMap((r) => r.steps), (s) => s.toLowerCase().trim()),
+      notes: [...new Set(rs.map((r) => r.notes?.trim()).filter(Boolean))].join("\n\n"),
+      favorite: rs.some((r) => r.favorite),
+    };
+    actions.updateRecipe(base.id, merged);
+    // Point plans and lists at the kept recipe before removing the others.
+    const others = new Set(rs.slice(1).map((r) => r.id));
+    set({ ...state,
+      plan: state.plan.map((p) => (others.has(p.recipeId) ? { ...p, recipeId: base.id, updatedAt: now() } : p)),
+      lists: state.lists.map((l) => (l.meals.some((m) => others.has(m)) ? { ...l, meals: [...new Set(l.meals.map((m) => (others.has(m) ? base.id : m)))], updatedAt: now() } : l)),
+    });
+    others.forEach((id) => actions.deleteRecipe(id));
+    return base.id;
+  },
   updateRecipe(id: string, patch: Partial<Recipe>) {
     set({ ...state, recipes: state.recipes.map((r) => (r.id === id ? { ...r, ...patch, updatedAt: now() } : r)) });
   },
