@@ -12,6 +12,10 @@ A personal recipe book that works as a website and installs on a phone like an a
 
 Categories and tag suggestions live in `src/taxonomy.ts` and are easy to edit.
 
+## Starter recipes
+
+`public/seed/recipes.json` holds the recipes scanned from Keri's recipe book and binder. On the **More** page, **Add recipes from the recipe book** merges them into the app (safe to tap repeatedly, nothing duplicates). All are tagged "To Review" until checked against the original card.
+
 ## Run it locally
 
 ```bash
