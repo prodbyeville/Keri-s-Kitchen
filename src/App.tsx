@@ -5,9 +5,11 @@ import { RecipeForm } from "./pages/RecipeForm";
 import { Import } from "./pages/Import";
 import { Lists, ListView } from "./pages/Lists";
 import { Settings } from "./pages/Settings";
+import { useSyncStatus } from "./sync";
 
 export function App() {
   const [page, id] = useRoute();
+  const { status } = useSyncStatus();
   let view;
   switch (page) {
     case "recipe": view = <RecipeView id={id} />; break;
@@ -25,6 +27,7 @@ export function App() {
     <>
       <header className="top">
         <a href="#/" className="brand">Keri's <em>Kitchen</em></a>
+        <a href="#/settings" className={`dot ${status}`} title={`Sync: ${status}`} aria-label={`Sync ${status}`} />
         <nav>{tab("", "Recipes")}{tab("lists", "Lists")}{tab("import", "Add")}{tab("settings", "More")}</nav>
       </header>
       <main>{view}</main>

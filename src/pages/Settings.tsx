@@ -2,16 +2,19 @@ import { useRef, useState } from "react";
 import { actions, useStore } from "../store";
 import { download } from "../util";
 import { getPasscode, setPasscode } from "../importApi";
+import { retrySync, useSyncStatus } from "../sync";
 
 export function Settings() {
   const { recipes, lists } = useStore();
   const file = useRef<HTMLInputElement>(null);
   const [pass, setPass] = useState(getPasscode());
   const [msg, setMsg] = useState("");
+  const { status, detail } = useSyncStatus();
+  const label = { off: "Not set up", idle: "Waiting", syncing: "Syncing…", synced: "All synced", offline: "Offline, will retry", passcode: "Passcode needed", error: "Problem" }[status];
   return (
     <div className="form">
       <h1>More</h1>
-      <p className="muted">{recipes.length} recipes · {lists.length} lists. Everything is saved on this device. Make a backup now and then.</p>
+      <p className="muted">{recipes.length} recipes · {lists.length} lists. Saved on this device and synced to the cloud when it's set up.</p>
       <div className="actions">
         <button className="btn" onClick={() => download(`kerris-kitchen-${new Date().toISOString().slice(0, 10)}.json`, actions.exportJSON())}>Download backup</button>
         <button className="btn ghost" onClick={() => file.current?.click()}>Restore from backup</button>
@@ -20,8 +23,10 @@ export function Settings() {
           try { actions.importJSON(await f.text()); setMsg("Backup restored"); } catch (er) { setMsg(er instanceof Error ? er.message : "Couldn't read that file"); }
         }} />
       </div>
-      <h2>Import passcode</h2>
-      <label>Needed for adding recipes from links or photos<input value={pass} onChange={(e) => { setPass(e.target.value); setPasscode(e.target.value); }} /></label>
+      <h2>Sync</h2>
+      <p>{label}{detail ? ` · ${detail}` : ""}</p>
+      <label>Passcode (needed for sync and importing)<input value={pass} onChange={(e) => { setPass(e.target.value); setPasscode(e.target.value); }} /></label>
+      <button className="btn small" onClick={retrySync}>Sync now</button>
       {msg && <p className="toast">{msg}</p>}
     </div>
   );

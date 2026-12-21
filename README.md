@@ -12,20 +12,16 @@ A personal recipe book that works as a website and installs on a phone like an a
 
 Categories and tag suggestions live in `src/taxonomy.ts` and are easy to edit.
 
-## Run it
+## Run it locally
 
 ```bash
 npm install
-npm run dev          # app only (importing needs the API, see below)
-npx vercel dev       # app + /api/import together
+npm run dev          # app only
+npx vercel dev       # app + the /api functions (import and sync)
 ```
 
-Copy `.env.example` to `.env` and fill in `ANTHROPIC_API_KEY` and `APP_PASSCODE`.
+Copy `.env.example` to `.env` and fill it in. For going live, see [SETUP.md](SETUP.md).
 
-## Deploy
+## How sync works
 
-Import the repo into Vercel, add the two env vars, deploy. Open the URL on a phone and use "Add to Home Screen".
-
-## Where data lives
-
-Recipes and lists are stored in the browser (localStorage) for now. That means they live on one device, so use Backup regularly. Next step is a small cloud database so they sync across devices (see the roadmap discussion).
+The recipe book is one JSON file (`data/kitchen.json`) in a private GitHub repo. `api/sync.ts` merges each device's copy with GitHub's copy (newest edit wins per recipe, deletes are remembered) and saves it. Each device also keeps a local copy, so the app works offline.

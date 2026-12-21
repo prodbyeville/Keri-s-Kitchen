@@ -17,9 +17,10 @@ export interface Recipe {
   image?: string; // small JPEG data URL
   favorite: boolean;
   createdAt: number;
+  updatedAt?: number;
 }
 
 export type RecipeDraft = Omit<Recipe, "id" | "favorite" | "createdAt">;
 
 export interface ListItem { id: string; text: string; done: boolean; from?: string }
-export interface ShoppingList { id: string; name: string; meals: string[]; items: ListItem[]; createdAt: number }
+export interface ShoppingList { id: string; name: string; meals: string[]; items: ListItem[]; createdAt: number; updatedAt?: number }

@@ -65,7 +65,7 @@ function isSafeUrl(u: string): boolean {
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
   const pass = process.env.APP_PASSCODE;
-  if (pass && req.headers["x-passcode"] !== pass) return res.status(401).json({ error: "Wrong passcode" });
+  if (!pass || req.headers["x-passcode"] !== pass) return res.status(401).json({ error: "Wrong passcode" });
   if (!process.env.ANTHROPIC_API_KEY) return res.status(500).json({ error: "ANTHROPIC_API_KEY is not set on the server" });
 
   const { url, text, images } = req.body || {};

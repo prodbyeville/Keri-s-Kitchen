@@ -53,3 +53,8 @@ label{display:block;font-size:.85rem;color:var(--muted);margin:.7rem 0}label inp
 .actions{display:flex;gap:1rem;align-items:center;margin:1.2rem 0;flex-wrap:wrap}
 .seg{display:flex;background:var(--soft);border-radius:99px;padding:.2rem;margin:.8rem 0}.seg button{flex:1;border:0;background:none;padding:.5rem;border-radius:99px;cursor:pointer;font-size:.88rem}.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
 .addrow{display:flex;gap:.5rem;margin:1rem 0}.items li{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:.5rem 0}.items label{margin:0;color:var(--ink);font-size:1rem}.items small{color:var(--muted)}
+
+.dot{width:.55rem;height:.55rem;border-radius:50%;background:#bbb;margin-right:auto;margin-left:-.4rem}
+.dot.synced{background:#3a9d5d}.dot.syncing{background:#e0a030}.dot.passcode,.dot.error{background:#d6335a}.dot.offline{background:#999}
+.prog{list-style:none;padding:0;margin:1rem 0}.prog li{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.bar2{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--accent);transition:width .3s}

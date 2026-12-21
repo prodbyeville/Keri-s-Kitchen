@@ -1,58 +1,66 @@
 import { useSyncExternalStore } from "react";
 import type { Recipe, RecipeDraft, ShoppingList } from "./types";
+import { merge, type Data } from "./merge";
 
-interface State { recipes: Recipe[]; lists: ShoppingList[] }
 const KEY = "kk.v1";
 const listeners = new Set<() => void>();
+let onChange: (() => void) | null = null;
 
-function load(): State {
+function load(): Data {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) { const s = JSON.parse(raw); return { recipes: s.recipes || [], lists: s.lists || [], deleted: s.deleted || {} }; }
   } catch { /* ignore corrupt data */ }
-  return { recipes: [], lists: [] };
+  return { recipes: [], lists: [], deleted: {} };
 }
 
-let state: State = load();
+let state: Data = load();
 
-function set(next: State) {
+function set(next: Data, silent = false) {
   state = next;
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
-  catch { alert("Storage is full. Export a backup and remove some photos."); }
+  catch { alert("Storage is full. Download a backup and remove some photos."); }
   listeners.forEach((l) => l());
+  if (!silent) onChange?.();
 }
 
 export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+export const getState = () => state;
+export const replaceState = (d: Data) => set(d, true);
+export const setChangeHandler = (fn: () => void) => { onChange = fn; };
 
-export function useStore(): State {
+export function useStore(): Data {
   return useSyncExternalStore((cb) => { listeners.add(cb); return () => listeners.delete(cb); }, () => state);
 }
 
+const now = () => Date.now();
+
 export const actions = {
   addRecipe(d: RecipeDraft): string {
-    const r: Recipe = { ...d, id: uid(), favorite: false, createdAt: Date.now() };
+    const r: Recipe = { ...d, id: uid(), favorite: false, createdAt: now(), updatedAt: now() };
     set({ ...state, recipes: [r, ...state.recipes] });
     return r.id;
   },
   updateRecipe(id: string, patch: Partial<Recipe>) {
-    set({ ...state, recipes: state.recipes.map((r) => (r.id === id ? { ...r, ...patch } : r)) });
+    set({ ...state, recipes: state.recipes.map((r) => (r.id === id ? { ...r, ...patch, updatedAt: now() } : r)) });
   },
   deleteRecipe(id: string) {
     set({
       recipes: state.recipes.filter((r) => r.id !== id),
-      lists: state.lists.map((l) => ({ ...l, meals: l.meals.filter((m) => m !== id) })),
+      lists: state.lists.map((l) => (l.meals.includes(id) ? { ...l, meals: l.meals.filter((m) => m !== id), updatedAt: now() } : l)),
+      deleted: { ...state.deleted, [id]: now() },
     });
   },
   createList(name: string, meals: string[] = []): string {
-    const l: ShoppingList = { id: uid(), name, meals: [], items: [], createdAt: Date.now() };
+    const l: ShoppingList = { id: uid(), name, meals: [], items: [], createdAt: now(), updatedAt: now() };
     set({ ...state, lists: [l, ...state.lists] });
     meals.forEach((m) => actions.addRecipeToList(l.id, m));
     return l.id;
   },
   updateList(id: string, fn: (l: ShoppingList) => ShoppingList) {
-    set({ ...state, lists: state.lists.map((l) => (l.id === id ? fn(l) : l)) });
+    set({ ...state, lists: state.lists.map((l) => (l.id === id ? { ...fn(l), updatedAt: now() } : l)) });
   },
-  deleteList(id: string) { set({ ...state, lists: state.lists.filter((l) => l.id !== id) }); },
+  deleteList(id: string) { set({ ...state, lists: state.lists.filter((l) => l.id !== id), deleted: { ...state.deleted, [id]: now() } }); },
   addRecipeToList(listId: string, recipeId: string) {
     const r = state.recipes.find((x) => x.id === recipeId);
     if (!r) return;
@@ -66,9 +74,8 @@ export const actions = {
   },
   exportJSON(): string { return JSON.stringify(state, null, 2); },
   importJSON(text: string) {
-    const s = JSON.parse(text) as State;
+    const s = JSON.parse(text);
     if (!Array.isArray(s.recipes) || !Array.isArray(s.lists)) throw new Error("Not a Keri's Kitchen backup");
-    const have = new Set(state.recipes.map((r) => r.id));
-    set({ recipes: [...state.recipes, ...s.recipes.filter((r) => !have.has(r.id))], lists: [...state.lists, ...s.lists.filter((l) => !state.lists.some((x) => x.id === l.id))] });
+    set(merge(state, { recipes: s.recipes, lists: s.lists, deleted: s.deleted || {} }));
   },
 };
