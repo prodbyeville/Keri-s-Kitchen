@@ -31,7 +31,7 @@ export async function syncNow() {
     if (res.status === 404 || res.status === 501) { setStatus("off", "Cloud sync isn't set up on this server yet."); return; }
     if (res.status === 401) { setStatus("passcode"); return; }
     const body = await res.json().catch(() => ({}));
-    if (!res.ok) { setStatus("error", body.error || "Sync failed"); return; }
+    if (!res.ok) { setStatus("error", body.error || `Server error ${res.status}`); return; }
     replaceState(merge(getState(), body));
     setStatus("synced");
   } catch {

@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { merge, type Data } from "../src/merge";
+import { merge, type Data } from "../src/merge.js";
 
 // Stores the whole recipe book as one JSON file in a private GitHub repo.
 // Each request merges the client's copy with GitHub's copy, writes if changed, and returns the result.
