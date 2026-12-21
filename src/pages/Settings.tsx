@@ -23,6 +23,16 @@ export function Settings() {
           try { actions.importJSON(await f.text()); setMsg("Backup restored"); } catch (er) { setMsg(er instanceof Error ? er.message : "Couldn't read that file"); }
         }} />
       </div>
+      <h2>Starter recipes</h2>
+      <p className="muted">Adds the 29 recipes from Keri's handwritten recipe book. Safe to tap more than once, nothing gets duplicated.</p>
+      <button className="btn ghost" onClick={async () => {
+        try {
+          const r = await fetch("/seed/recipes.json");
+          if (!r.ok) throw new Error("Couldn't find the recipe file");
+          actions.importJSON(await r.text());
+          setMsg("Recipes added. Look for the \"To Review\" tag.");
+        } catch (er) { setMsg(er instanceof Error ? er.message : "Couldn't add recipes"); }
+      }}>Add recipes from the recipe book</button>
       <h2>Sync</h2>
       <p>{label}{detail ? ` · ${detail}` : ""}</p>
       <label>Passcode (needed for sync and importing)<input value={pass} onChange={(e) => { setPass(e.target.value); setPasscode(e.target.value); }} /></label>
