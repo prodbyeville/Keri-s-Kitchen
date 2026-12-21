@@ -20,7 +20,11 @@ export default defineConfig({
           { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
       },
-      workbox: { navigateFallbackDenylist: [/^\/api/], globPatterns: ["**/*.{js,css,html,woff2,png}"] },
+      workbox: { navigateFallbackDenylist: [/^\/api/], globPatterns: ["**/*.{js,css,html,woff2,png}"],
+        // Cover photos load as you scroll, then stay saved for offline use.
+        runtimeCaching: [{ urlPattern: /\/covers\//, handler: "CacheFirst",
+          options: { cacheName: "covers", expiration: { maxEntries: 300 } } }],
+      },
     }),
   ],
 });

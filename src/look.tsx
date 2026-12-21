@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import type { Recipe } from "./types";
+import { coverFor } from "./covers";
 
 /** Each course gets its own color block, like a shelf of cookbook boxes. */
 type Colors = { bg: string; oval: string; text: string };
@@ -35,13 +36,12 @@ export function useNumbers(recipes: Recipe[]): Map<string, string> {
 export function Tile({ r, num, big }: { r: Recipe; num?: string; big?: boolean }) {
   const c = colorsFor(r);
   const label = (r.category || r.course || "Recipe").toUpperCase();
+  const img = coverFor(r);
   return (
-    <div
-      className={"tile" + (big ? " big" : "") + (r.image ? " photo" : "")}
-      style={{ background: r.image ? `center/cover url(${r.image})` : c.bg }}
-    >
+    <div className={"tile" + (big ? " big" : "") + (img ? " photo" : "")} style={{ background: c.bg }}>
+      {img && <img src={img} alt="" loading="lazy" decoding="async" onError={(e) => e.currentTarget.remove()} />}
       {num && <span className="no">{num}</span>}
-      {!r.image && <span className="oval" style={{ background: c.oval, color: c.text }}>{label}</span>}
+      {!img && <span className="oval" style={{ background: c.oval, color: c.text }}>{label}</span>}
     </div>
   );
 }

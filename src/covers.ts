@@ -1,0 +1,81 @@
+// AI cover photos (Higgsfield) for recipes that came without a picture.
+// Keyed by recipe id; the title slug is a backup in case the id changed.
+export const COVER_BY_ID: Record<string, string> = {
+  "kbl4mxydtr": "chicken-blt-tortellini-salad",
+  "kblh12hhyy": "banana-shake",
+  "kbfjgsmiap": "snickerdoodle-cookies",
+  "kbxg70f5ik": "oatmeal-cream-pies",
+  "kbdrxpi9t0": "baked-potato-soup-crock-pot",
+  "kbv6wq9qdr": "cheesy-baked-bbq-chicken",
+  "kbc502a4rx": "mashed-potatoes",
+  "kbysjro7in": "garlic-bread",
+  "kbpe4822na": "lasagna",
+  "kbhkieqzcd": "fried-chicken",
+  "kboo3olube": "chicken-with-bacon-mustard-sauce",
+  "kbxz8565p2": "peruvian-chicken-with-creamy-green-sauce",
+  "kbpa6w19qv": "belgian-waffles",
+  "kb2hxc2okl": "chicken-parmesan-casserole",
+  "kbnhqap6cu": "sweet-spicy-chicken-tacos",
+  "kbrstxc4p0": "vanilla-and-cinnamon-pancakes",
+  "kbfxqa9qw0": "chicken-tinga-tacos",
+  "kbbax7ifl2": "french-bread",
+  "kbucvv8ru8": "taco-pasta",
+  "kba6hxfq17": "creamy-pepperoncini-chicken",
+  "kb9qn2hmaa": "egg-cups",
+  "kbcjsjklaa": "jalape-o-popper-chicken-rice",
+  "kb0i6xylxp": "ricotta-spinach-chicken",
+  "kbbr1kai5h": "chewy-chocolate-chip-cookie-bars",
+  "kbdv5vff18": "drunken-udon-noodles",
+  "kbu82w16fo": "oatmeal-chocolate-chip-cookies",
+  "kbgslxyry3": "bang-bang-chicken",
+  "kbzq62ja0y": "creamy-chicken-enchilada-soup",
+  "kblfc4je4g": "creamy-turkey-sausage-and-spinach-pasta",
+  "kbzir4p2yg": "crab-cakes",
+  "kbro7vwrv6": "rice-pudding",
+  "kbacbpi57y": "bean-and-cheese-quesadillas",
+  "kb99evkfr2": "summer-sauce",
+  "kbvht3ndqc": "hamburger-bar-b-q",
+  "kbf2e6npr6": "black-bottom-cupcakes",
+  "kb7mycp5vw": "pumpkin-cake",
+  "kb5kzupofm": "sweet-sour-pork-chops",
+  "kb17jmdvap": "pistachio-marble-cake",
+  "kbo3j14zt5": "apple-or-peach-cake",
+  "kb3h7lps8h": "honey-mustard-dressing",
+  "kbbv511edk": "meat-stick-appetizer",
+  "kbcri6y8d3": "taco-dip",
+  "kbtfso69gq": "chicken-parmesan-mary-neidig",
+  "kbfo434bcu": "chicken-burgers",
+  "kbw6dqpm6g": "fried-rice",
+  "kbi8prg6oz": "campbell-s-chicken-biscuits",
+  "kb49f3e4uy": "classic-party-meatballs",
+  "kbkqamxh5s": "whole-wheat-buttermilk-pancakes",
+  "kbgzkp0ac2": "cream-cheese-potatoes",
+  "kb3jj6oms1": "spicy-orange-pork",
+  "kbrlliryen": "pizza-dip",
+  "kb7fm88f5p": "bolognese-style-lasagna",
+  "kb95ycdxes": "pumpkin-swirl-cheesecake",
+  "kbxaaar20x": "chicken-paprikash",
+  "kbwhipp54x": "cinnamon-coffee-cake",
+  "kbhbhs7t2b": "crab-less-crab-cakes",
+  "kb19epjb8j": "tangy-bbq-chicken-sandwiches",
+  "kbrhukvzug": "david-s-barbecue",
+  "kbyll4fkln": "mashed-potato-casserole",
+  "kbfqhfn4wt": "macaroni-cheese-ann-zackey",
+  "kbw2icfm4e": "sausage-pepper-and-sweet-onion-ricotta-chicken-pizza",
+  "kb0hl6afj4": "firecracker-chicken",
+  "kbdia2cuw0": "sweet-fried-rice",
+  "kbm0cj1se6": "pulled-pork-slow-cooker",
+  "kbg1ska4e5": "gram-s-mac-n-cheese",
+  "kb73k7kn4y": "pork-meatballs",
+  "kbuurhmlfk": "broccoli-cheese-chicken-rice-casserole"
+};
+
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const SLUGS = new Set(Object.values(COVER_BY_ID));
+
+/** The picture to show for a recipe: its own photo first, then a generated cover, else nothing. */
+export function coverFor(r: { id: string; title: string; image?: string }): string | undefined {
+  if (r.image) return r.image;
+  const s = COVER_BY_ID[r.id] || (SLUGS.has(slug(r.title)) ? slug(r.title) : "");
+  return s ? `/covers/${s}.webp` : undefined;
+}
