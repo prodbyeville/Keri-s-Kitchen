@@ -6,18 +6,20 @@ import { Import } from "./pages/Import";
 import { Lists, ListView } from "./pages/Lists";
 import { Settings } from "./pages/Settings";
 import { Plan } from "./pages/Plan";
+import { Cook } from "./pages/Cook";
 import { useSyncStatus } from "./sync";
 
 export function App() {
-  const [page, id] = useRoute();
+  const [page, id, extra] = useRoute();
   const { status } = useSyncStatus();
   let view;
   switch (page) {
-    case "recipe": view = <RecipeView id={id} />; break;
+    case "recipe": view = <RecipeView key={id} id={id} />; break;
     case "new": view = <RecipeForm />; break;
     case "edit": view = <RecipeForm id={id} />; break;
     case "import": view = <Import />; break;
     case "lists": view = id ? <ListView id={id} /> : <Lists />; break;
+    case "cook": return <Cook id={id} scale={extra} />;
     case "plan": view = <Plan />; break;
     case "settings": view = <Settings />; break;
     default: view = <Library />;

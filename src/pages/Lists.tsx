@@ -2,6 +2,7 @@ import { useState } from "react";
 import { actions, uid, useStore } from "../store";
 import { go } from "../router";
 import { fmt } from "../dates";
+import { AISLES, aisleOf, splitLine, combineList } from "../ingredients";
 
 export function Lists() {
   const { lists } = useStore();
@@ -26,11 +27,22 @@ export function ListView({ id }: { id: string }) {
   const l = lists.find((x) => x.id === id);
   const [text, setText] = useState("");
   const [msg, setMsg] = useState("");
+  const [byAisle, setByAisle] = useState(() => localStorage.getItem("kk.aisle") !== "0");
   if (!l) return <p className="muted">List not found. <a href="#/lists">Back</a></p>;
   const edit = (fn: Parameters<typeof actions.updateList>[1]) => actions.updateList(l.id, fn);
   const meals = l.meals.map((m) => recipes.find((r) => r.id === m)).filter(Boolean);
   const todo = l.items.filter((i) => !i.done), done = l.items.filter((i) => i.done);
-  const copy = () => navigator.clipboard.writeText(`${l.name} (added ${fmt(l.createdAt)})\n\n` + todo.map((i) => "☐ " + i.text).join("\n")).then(() => { setMsg("Copied"); setTimeout(() => setMsg(""), 1800); });
+  const copy = () => navigator.clipboard.writeText(`${l.name} (added ${fmt(l.createdAt)})\n\n` + (byAisle ? groups.map((g) => g.a.toUpperCase() + "\n" + g.items.map((i) => "☐ " + i.text).join("\n")).join("\n\n") : todo.map((i) => "☐ " + i.text).join("\n"))).then(() => { setMsg("Copied"); setTimeout(() => setMsg(""), 1800); });
+
+  const flash = (m: string) => { setMsg(m); setTimeout(() => setMsg(""), 2000); };
+  const combine = () => {
+    const after = combineList(l.items, uid).length;
+    const n = l.items.length - after;
+    if (n <= 0) return flash("Nothing to combine");
+    actions.combineDuplicates(l.id); flash(`Combined ${n} duplicate${n === 1 ? "" : "s"}`);
+  };
+  const toggleAisle = () => { localStorage.setItem("kk.aisle", byAisle ? "0" : "1"); setByAisle(!byAisle); };
+  const groups = AISLES.map((a) => ({ a, items: todo.filter((i) => aisleOf(splitLine(i.text).item) === a) })).filter((g) => g.items.length);
 
   const row = (i: typeof l.items[number]) => (
     <li key={i.id} className={i.done ? "done" : ""}>
@@ -53,10 +65,14 @@ export function ListView({ id }: { id: string }) {
       <div className="bar">
         <button className="pill" onClick={copy}>Copy list</button>
         {done.length > 0 && <button className="pill" onClick={() => edit((x) => ({ ...x, items: x.items.filter((i) => !i.done) }))}>Clear checked</button>}
+        <button className="pill" onClick={combine}>Combine duplicates</button>
+        <button className={byAisle ? "pill on" : "pill"} onClick={toggleAisle}>By aisle</button>
         <button className="pill" onClick={() => { const n = prompt("Rename list", l.name); if (n) edit((x) => ({ ...x, name: n })); }}>Rename</button>
       </div>
       {msg && <p className="toast">{msg}</p>}
-      <ul className="items">{todo.map(row)}</ul>
+      {byAisle
+        ? groups.map((g) => <div key={g.a}><h4>{g.a}</h4><ul className="items">{g.items.map(row)}</ul></div>)
+        : <ul className="items">{todo.map(row)}</ul>}
       {done.length > 0 && <><h4>Checked off</h4><ul className="items">{done.map(row)}</ul></>}
       <button className="link danger" onClick={() => { if (confirm("Delete this list?")) { actions.deleteList(l.id); go("lists"); } }}>Delete list</button>
     </>

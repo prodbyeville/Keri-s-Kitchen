@@ -3,6 +3,7 @@ import { useStore, actions } from "../store";
 import { fmtMin } from "../util";
 import { go } from "../router";
 import { iso, MEALS } from "../dates";
+import { scaleAmount } from "../ingredients";
 
 export function RecipeView({ id }: { id?: string }) {
   const { recipes, lists } = useStore();
@@ -14,11 +15,16 @@ export function RecipeView({ id }: { id?: string }) {
   const [date, setDate] = useState(iso(new Date()));
   const [meal, setMeal] = useState("Dinner");
   const [msg, setMsg] = useState("");
+  const [scale, setScale] = useState(1);
   if (!r) return <p className="muted">Recipe not found. <a href="#/">Back to recipes</a></p>;
 
   const flash = (m: string) => { setMsg(m); setTimeout(() => setMsg(""), 2200); };
   const groups = [...new Set(r.ingredients.map((i) => i.group || ""))];
-  const text = r.title + "\n\n" + r.ingredients.map((i) => "• " + [i.amount, i.item].filter(Boolean).join(" ")).join("\n");
+  const sc = (a: string) => scaleAmount(a, scale);
+  const text = r.title + "\n\n" + r.ingredients.map((i) => "• " + [sc(i.amount), i.item].filter(Boolean).join(" ")).join("\n");
+  const fullText = text + (r.steps.length ? "\n\n" + r.steps.map((s, n) => `${n + 1}. ${s}`).join("\n") : "") + (r.notes ? "\n\nNotes: " + r.notes : "");
+  const share = () => (navigator as any).share ? (navigator as any).share({ title: r.title, text: fullText }).catch(() => {}) : navigator.clipboard.writeText(fullText).then(() => flash("Recipe copied"));
+  const needsReview = r.tags.includes("To Review");
   const openList = () => {
     setMode(mode === "list" ? "" : "list");
     setSel(new Set(r.ingredients.map((_, i) => i)));
@@ -32,11 +38,10 @@ export function RecipeView({ id }: { id?: string }) {
       if (!n) return;
       id = actions.createList(n);
     }
-    actions.addItemsToList(id, r.id, idx.map((i) => r.ingredients[i]));
+    actions.addItemsToList(id, r.id, idx.map((i) => r.ingredients[i]), scale);
     const name = (lists.find((l) => l.id === id)?.name) || "your new list";
     setMode(""); flash(`Added ${idx.length} item${idx.length === 1 ? "" : "s"} to ${name}`);
   };
-  const wake = () => (navigator as any).wakeLock?.request?.("screen").then(() => flash("Screen will stay on")).catch(() => {});
 
   return (
     <article className="recipe">
@@ -49,12 +54,20 @@ export function RecipeView({ id }: { id?: string }) {
       </p>
       <div className="chips">{r.tags.map((t) => <a key={t} className="tag" href="#/" onClick={() => sessionStorage.setItem("kk.tag", t)}>{t}</a>)}</div>
 
+      {needsReview && (
+        <div className="note review">
+          Imported from a photo of the original card. Check it over and fix anything that looks off.
+          <button className="btn small" onClick={() => actions.updateRecipe(r.id, { tags: r.tags.filter((t) => t !== "To Review") })}>✓ Looks right</button>
+        </div>
+      )}
+      {!r.steps.length && <p className="note">This recipe has no steps yet. Tap Edit to add them.</p>}
+      <a className="btn cookbtn" href={`#/cook/${r.id}${scale !== 1 ? "/" + scale : ""}`}>👩‍🍳 Start cooking</a>
       <div className="bar">
         <button className={r.favorite ? "pill on" : "pill"} onClick={() => actions.updateRecipe(r.id, { favorite: !r.favorite })}>♥ {r.favorite ? "Favorited" : "Favorite"}</button>
         <button className="pill" onClick={openList}>＋ Add to list</button>
         <button className="pill" onClick={() => setMode(mode === "plan" ? "" : "plan")}>📅 Add to plan</button>
         <button className="pill" onClick={() => navigator.clipboard.writeText(text).then(() => flash("Ingredients copied"))}>Copy ingredients</button>
-        <button className="pill" onClick={wake}>Keep screen on</button>
+        <button className="pill" onClick={share}>Share</button>
         <a className="pill" href={`#/edit/${r.id}`}>Edit</a>
       </div>
       {msg && <p className="toast">{msg}</p>}
@@ -72,7 +85,7 @@ export function RecipeView({ id }: { id?: string }) {
             {r.ingredients.map((i, n) => (
               <li key={n}><label>
                 <input type="checkbox" checked={sel.has(n)} onChange={() => setSel((s) => { const x = new Set(s); x.has(n) ? x.delete(n) : x.add(n); return x; })} />
-                <span><b>{i.amount}</b> {i.item}</span>
+                <span><b>{sc(i.amount)}</b> {i.item}</span>
               </label></li>
             ))}
           </ul>
@@ -98,13 +111,16 @@ export function RecipeView({ id }: { id?: string }) {
       <div className="cols">
         <section>
           <h2>Ingredients</h2>
+          <div className="scale" role="group" aria-label="Recipe size">
+            {[0.5, 1, 2, 3].map((x) => <button key={x} className={scale === x ? "pill on" : "pill"} onClick={() => setScale(x)}>{x === 0.5 ? "½×" : x + "×"}</button>)}
+          </div>
           {groups.map((g) => (
             <div key={g}>
               {g && <h4>{g}</h4>}
               <ul className="ings">
                 {r.ingredients.map((i, n) => ({ i, k: String(n) })).filter(({ i }) => (i.group || "") === g).map(({ i, k }) => (
                   <li key={k} className={checked.has(k) ? "done" : ""} onClick={() => setChecked((s) => { const x = new Set(s); x.has(k) ? x.delete(k) : x.add(k); return x; })}>
-                    <b>{i.amount}</b> {i.item}
+                    <b>{sc(i.amount)}</b> {i.item}
                   </li>
                 ))}
               </ul>

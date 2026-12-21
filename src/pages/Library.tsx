@@ -3,10 +3,13 @@ import { useStore, actions } from "../store";
 import { COURSES, COURSE_NAMES, TAG_GROUPS } from "../taxonomy";
 import { fmtMin, totalMin } from "../util";
 import { go } from "../router";
+import { iso } from "../dates";
 import { FOOD_TYPES, foodTypes } from "../foodtypes";
 
 export function Library() {
-  const { recipes } = useStore();
+  const { recipes, plan } = useStore();
+  const todayIso = iso(new Date());
+  const today = plan.filter((p) => p.date === todayIso).map((p) => ({ p, r: recipes.find((x) => x.id === p.recipeId) })).filter((x) => x.r);
   const [q, setQ] = useState("");
   const [course, setCourse] = useState("");
   const [cat, setCat] = useState("");
@@ -69,6 +72,14 @@ export function Library() {
 
   return (
     <>
+      {today.length > 0 && (
+        <div className="today">
+          <h4>Planned for today</h4>
+          {today.map(({ p, r }) => (
+            <div key={p.id} className="todayrow"><span className="badge">{p.meal}</span><a href={`#/recipe/${r!.id}`}>{r!.title}</a><a className="btn small" href={`#/cook/${r!.id}`}>Cook</a></div>
+          ))}
+        </div>
+      )}
       <input className="search" type="search" placeholder="Search recipes, ingredients, tags…" value={q} onChange={(e) => setQ(e.target.value)} />
 
       <div className="chips">

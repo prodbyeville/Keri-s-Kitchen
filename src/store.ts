@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import type { Ingredient, PlanEntry, Recipe, RecipeDraft, ShoppingList } from "./types";
 import { merge, type Data } from "./merge";
+import { mergeIngredients, combineList, scaleAmount } from "./ingredients";
 
 const KEY = "kk.v1";
 const listeners = new Set<() => void>();
@@ -60,13 +61,16 @@ export const actions = {
   removeFromPlan(id: string) {
     set({ ...state, plan: state.plan.filter((p) => p.id !== id), deleted: { ...state.deleted, [id]: now() } });
   },
-  addItemsToList(listId: string, recipeId: string, ings: Ingredient[]) {
+  addItemsToList(listId: string, recipeId: string, ings: Ingredient[], scale = 1) {
     const r = state.recipes.find((x) => x.id === recipeId);
     actions.updateList(listId, (l) => ({
       ...l,
       meals: l.meals.includes(recipeId) ? l.meals : [...l.meals, recipeId],
-      items: [...l.items, ...ings.map((i) => ({ id: uid(), done: false, from: r?.title, text: [i.amount, i.item].filter(Boolean).join(" ") }))],
+      items: mergeIngredients(l.items, ings.map((i) => ({ amount: scaleAmount(i.amount, scale), item: i.item, from: r?.title })), uid),
     }));
+  },
+  combineDuplicates(listId: string) {
+    actions.updateList(listId, (l) => ({ ...l, items: combineList(l.items, uid) }));
   },
   createList(name: string, meals: string[] = []): string {
     const l: ShoppingList = { id: uid(), name, meals: [], items: [], createdAt: now(), updatedAt: now() };
@@ -83,10 +87,7 @@ export const actions = {
     if (!r) return;
     actions.updateList(listId, (l) => {
       if (l.meals.includes(recipeId)) return l;
-      const items = r.ingredients.map((i) => ({
-        id: uid(), done: false, from: r.title, text: [i.amount, i.item].filter(Boolean).join(" "),
-      }));
-      return { ...l, meals: [...l.meals, recipeId], items: [...l.items, ...items] };
+      return { ...l, meals: [...l.meals, recipeId], items: mergeIngredients(l.items, r.ingredients.map((i) => ({ ...i, from: r.title })), uid) };
     });
   },
   exportJSON(): string { return JSON.stringify(state, null, 2); },
