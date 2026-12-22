@@ -3,6 +3,7 @@ import { actions, useStore } from "../store";
 import { download } from "../util";
 import { getPasscode, setPasscode } from "../importApi";
 import { retrySync, useSyncStatus } from "../sync";
+import { WhoSwitch } from "../Who";
 
 export function Settings() {
   const { recipes, lists } = useStore();
@@ -14,6 +15,9 @@ export function Settings() {
   return (
     <div className="form">
       <h1>Settings &amp; <em>more</em></h1>
+      <h2>Who's using this phone</h2>
+      <p className="muted">Recipes are shared by everyone. Meal plans, lists, the pantry and favorites belong to each person.</p>
+      <WhoSwitch />
       <p className="muted">{recipes.length} recipes · {lists.length} lists. Saved on this device and synced to the cloud when it's set up.</p>
       <div className="actions">
         <button className="btn" onClick={() => download(`kerris-kitchen-${new Date().toISOString().slice(0, 10)}.json`, actions.exportJSON())}>Download backup</button>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useStore, actions, pantryKeys, PANTRY_ID } from "../store";
+import { useStore, actions, pantryKeys } from "../store";
 import { fmtMin } from "../util";
 import { go } from "../router";
 import { iso, MEALS } from "../dates";

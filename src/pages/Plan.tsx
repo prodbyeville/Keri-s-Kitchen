@@ -7,6 +7,7 @@ import { getPasscode } from "../importApi";
 import { cleanTitle } from "../byline";
 import type { Recipe } from "../types";
 import { ListPicker } from "../ListPicker";
+import { WhoLine } from "../Who";
 
 export function Plan() {
   const { recipes, plan } = useStore();
@@ -33,6 +34,7 @@ export function Plan() {
 
   return (
     <>
+      <WhoLine what="plan" />
       <h1>Meal <em>plan</em></h1>
       <Suggest days={days} />
 

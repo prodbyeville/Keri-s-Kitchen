@@ -327,3 +327,11 @@ label input,label select,label textarea{margin-top:.3rem}
 .gacts{display:flex;gap:1.2rem}
 .gacts .link{font-size:.86rem}
 .newlist{margin:.6rem 0 .2rem}.newlist input{flex:1}
+.who{max-width:520px;margin:0 auto;padding:calc(3rem + env(safe-area-inset-top)) 1.4rem 2rem;min-height:100vh}
+.who h2{font:400 1.6rem var(--serif);margin:2.2rem 0 1rem}
+.whogrid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.4rem}
+.whogrid button{display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:1.3rem .5rem;background:var(--card);border:1px solid var(--rule2);border-radius:var(--r);font:400 1.25rem var(--serif);color:var(--ink);cursor:pointer}
+.whogrid button span{display:grid;place-items:center;width:3.2rem;height:3.2rem;border-radius:50%;background:var(--accent);color:#fff;font:400 1.5rem var(--serif)}
+.whogrid button:active{transform:scale(.97)}
+.wholine a{color:var(--accent)}
+.whoswitch{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 1rem}

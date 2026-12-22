@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { actions, useStore, PANTRY_ID } from "./store";
+import { actions, useStore, isPantry } from "./store";
 
 /** Bottom sheet: pick an existing shopping list or name a new one. */
 export function ListPicker({ title = "Add to which list?", newName = "Groceries", onPick, onClose }: {
   title?: string; newName?: string; onPick: (listId: string, name: string) => void; onClose: () => void;
 }) {
   const { lists: all } = useStore();
-  const lists = all.filter((l) => l.id !== PANTRY_ID);
+  const lists = all.filter((l) => !isPantry(l));
   const [creating, setCreating] = useState(!lists.length);
   const [name, setName] = useState(newName);
   const create = () => {

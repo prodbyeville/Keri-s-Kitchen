@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { actions, PANTRY_ID, useStore } from "../store";
+import { actions, isPantry, useStore } from "../store";
 import { pantryKey } from "../ingredients";
 
 const BASICS = ["salt", "pepper", "water", "olive oil", "vegetable oil", "flour", "sugar", "brown sugar", "baking soda", "baking powder", "vanilla", "garlic powder", "onion powder", "cinnamon", "paprika", "oregano", "Italian seasoning", "ketchup", "mustard", "mayonnaise", "soy sauce", "vinegar", "cornstarch"];
@@ -7,7 +7,7 @@ const BASICS = ["salt", "pepper", "water", "olive oil", "vegetable oil", "flour"
 export function Pantry() {
   const { lists, recipes } = useStore();
   const [text, setText] = useState("");
-  const items = lists.find((l) => l.id === PANTRY_ID)?.items || [];
+  const items = lists.find(isPantry)?.items || [];
   const have = new Set(items.map((i) => pantryKey(i.text)));
 
   // The things Keri's own recipes ask for most often, so the pantry fits her cooking.

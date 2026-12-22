@@ -2,15 +2,18 @@ import { useState } from "react";
 import { actions, uid, useStore } from "../store";
 import { go } from "../router";
 import { fmt } from "../dates";
-import { PANTRY_ID } from "../store";
+import { isPantry, ownerOf, useWho } from "../store";
+import { WhoLine } from "../Who";
 import { AISLES, aisleOf, splitLine, combineList } from "../ingredients";
 
 export function Lists() {
   const all = useStore().lists;
-  const lists = all.filter((l) => l.id !== PANTRY_ID);
-  const pantryN = all.find((l) => l.id === PANTRY_ID)?.items.length || 0;
+  const lists = all.filter((l) => !isPantry(l));
+  const pantryN = all.find(isPantry)?.items.length || 0;
+  const who = useWho();
   return (
     <>
+      <WhoLine what="lists" />
       <h1>Shopping <em>lists</em></h1>
       <button className="btn" onClick={() => { const n = prompt("Name your list", "Groceries"); if (n) go("lists/" + actions.createList(n)); }}>＋ New list</button>
       <a className="row card pantrycard" href="#/pantry"><b>🧂 Pantry</b><span className="muted">{pantryN ? `${pantryN} items you always have` : "Set up what you always have at home"}</span></a>
@@ -18,7 +21,7 @@ export function Lists() {
       <div className="stack">
         {lists.map((l) => (
           <a key={l.id} className="row card" href={`#/lists/${l.id}`}>
-            <b>{l.name}</b><span className="muted">Added {fmt(l.createdAt)} · {l.meals.length} meals · {l.items.filter((i) => !i.done).length} to get</span>
+            <b>{l.name}</b><span className="muted">{l.shared && (ownerOf(l) === who ? "Shared with everyone · " : `Shared by ${ownerOf(l)} · `)}Added {fmt(l.createdAt)} · {l.meals.length} meals · {l.items.filter((i) => !i.done).length} to get</span>
           </a>
         ))}
       </div>
@@ -28,6 +31,7 @@ export function Lists() {
 
 export function ListView({ id }: { id: string }) {
   const { lists, recipes } = useStore();
+  const who = useWho();
   const l = lists.find((x) => x.id === id);
   const [text, setText] = useState("");
   const [msg, setMsg] = useState("");
@@ -59,7 +63,7 @@ export function ListView({ id }: { id: string }) {
     <>
       <a href="#/lists" className="back">‹ Lists</a>
       <h1>{l.name}</h1>
-      <p className="muted">Added {fmt(l.createdAt)}</p>
+      <p className="muted">Added {fmt(l.createdAt)}{l.shared && (ownerOf(l) === who ? " · Shared with everyone" : ` · Shared by ${ownerOf(l)}`)}</p>
       {meals.length > 0 && (
         <div className="chips">{meals.map((r) => <a key={r!.id} className="tag" href={`#/recipe/${r!.id}`}>{r!.title}</a>)}</div>
       )}
@@ -72,13 +76,14 @@ export function ListView({ id }: { id: string }) {
         <button className="pill" onClick={combine}>Combine duplicates</button>
         <button className={byAisle ? "pill on" : "pill"} onClick={toggleAisle}>By aisle</button>
         <button className="pill" onClick={() => { const n = prompt("Rename list", l.name); if (n) edit((x) => ({ ...x, name: n })); }}>Rename</button>
+        {ownerOf(l) === who && <button className={l.shared ? "pill on" : "pill"} onClick={() => { edit((x) => ({ ...x, shared: !x.shared })); flash(l.shared ? "Only you can see this list now" : "Everyone can see and add to this list"); }}>{l.shared ? "Shared" : "Share with everyone"}</button>}
       </div>
       {msg && <p className="toast">{msg}</p>}
       {byAisle
         ? groups.map((g) => <div key={g.a}><h4>{g.a}</h4><ul className="items">{g.items.map(row)}</ul></div>)
         : <ul className="items">{todo.map(row)}</ul>}
       {done.length > 0 && <><h4>Checked off</h4><ul className="items">{done.map(row)}</ul></>}
-      <button className="link danger" onClick={() => { if (confirm("Delete this list?")) { actions.deleteList(l.id); go("lists"); } }}>Delete list</button>
+      {ownerOf(l) === who && <button className="link danger" onClick={() => { if (confirm("Delete this list?")) { actions.deleteList(l.id); go("lists"); } }}>Delete list</button>}
     </>
   );
 }

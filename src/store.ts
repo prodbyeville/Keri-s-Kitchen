@@ -30,13 +30,48 @@ export const getState = () => state;
 export const replaceState = (d: Data) => set(d, true);
 export const setChangeHandler = (fn: () => void) => { onChange = fn; };
 
+// ---- Profiles: one shared recipe book, but each person has their own plan, lists, pantry and favorites.
+export const PEOPLE = ["Ethan", "Keri", "Luke", "Coco"];
+const OWNER_BEFORE_PROFILES = "Keri"; // everything made before profiles existed was Keri's
+const WHO_KEY = "kk.who";
+let who = localStorage.getItem(WHO_KEY) || "";
+export const getWho = () => who;
+export function setWho(name: string) {
+  who = name;
+  localStorage.setItem(WHO_KEY, name);
+  listeners.forEach((l) => l());
+}
+export const ownerOf = (x: { owner?: string }) => x.owner || OWNER_BEFORE_PROFILES;
+const favBy = (r: Recipe) => r.favoriteBy ?? (r.favorite ? [OWNER_BEFORE_PROFILES] : []);
+export const isPantry = (l: ShoppingList) => l.kind === "pantry";
+export const pantryId = () => (who === OWNER_BEFORE_PROFILES ? "pantry" : "pantry-" + who.toLowerCase());
+
+/** What the signed-in person sees: their own lists and plan, lists others shared, and their own favorites. */
+let viewCache: { state: Data; who: string; view: Data; recipes: Recipe[]; srcRecipes: Recipe[] } | null = null;
+function view(): Data {
+  if (viewCache && viewCache.state === state && viewCache.who === who) return viewCache.view;
+  const recipes = viewCache && viewCache.srcRecipes === state.recipes && viewCache.who === who
+    ? viewCache.recipes
+    : state.recipes.map((r) => { const f = favBy(r).includes(who); return f === r.favorite ? r : { ...r, favorite: f }; });
+  const v: Data = {
+    ...state,
+    recipes,
+    lists: state.lists.filter((l) => ownerOf(l) === who || (l.shared && !isPantry(l))),
+    plan: state.plan.filter((p) => ownerOf(p) === who),
+  };
+  viewCache = { state, who, view: v, recipes, srcRecipes: state.recipes };
+  return v;
+}
+
 export function useStore(): Data {
-  return useSyncExternalStore((cb) => { listeners.add(cb); return () => listeners.delete(cb); }, () => state);
+  return useSyncExternalStore((cb) => { listeners.add(cb); return () => listeners.delete(cb); }, view);
+}
+export function useWho(): string {
+  return useSyncExternalStore((cb) => { listeners.add(cb); return () => listeners.delete(cb); }, getWho);
 }
 
 const now = () => Date.now();
-export const PANTRY_ID = "pantry";
-export const pantryKeys = (lists: ShoppingList[]) => new Set((lists.find((l) => l.id === PANTRY_ID)?.items || []).map((i) => pantryKey(i.text)));
+export const pantryKeys = (lists: ShoppingList[]) => new Set((lists.find((l) => isPantry(l) && ownerOf(l) === who)?.items || []).map((i) => pantryKey(i.text)));
 
 export const actions = {
   addRecipe(d: RecipeDraft): string {
@@ -64,7 +99,7 @@ export const actions = {
       ingredients: uniq(rs.flatMap((r) => r.ingredients), (i) => `${i.amount}|${i.item}`.toLowerCase().trim()),
       steps: uniq(rs.flatMap((r) => r.steps), (s) => s.toLowerCase().trim()),
       notes: [...new Set(rs.map((r) => r.notes?.trim()).filter(Boolean))].join("\n\n"),
-      favorite: rs.some((r) => r.favorite),
+      favoriteBy: [...new Set(rs.flatMap(favBy))],
     };
     actions.updateRecipe(base.id, merged);
     // Point plans and lists at the kept recipe before removing the others.
@@ -77,7 +112,14 @@ export const actions = {
     return base.id;
   },
   updateRecipe(id: string, patch: Partial<Recipe>) {
-    set({ ...state, recipes: state.recipes.map((r) => (r.id === id ? { ...r, ...patch, updatedAt: now() } : r)) });
+    set({ ...state, recipes: state.recipes.map((r) => {
+      if (r.id !== id) return r;
+      const { favorite, ...rest } = patch;
+      const next = { ...r, ...rest, updatedAt: now() };
+      // Favorites belong to whoever is signed in, not to the shared recipe.
+      if (favorite !== undefined && favorite !== favBy(r).includes(who)) next.favoriteBy = favorite ? [...favBy(r), who] : favBy(r).filter((n) => n !== who);
+      return next;
+    }) });
   },
   deleteRecipe(id: string) {
     const gone = state.plan.filter((p) => p.recipeId === id);
@@ -89,7 +131,7 @@ export const actions = {
     });
   },
   addToPlan(recipeId: string, date: string, meal: string) {
-    const e: PlanEntry = { id: uid(), recipeId, date, meal, createdAt: now(), updatedAt: now() };
+    const e: PlanEntry = { id: uid(), recipeId, date, meal, owner: who, createdAt: now(), updatedAt: now() };
     set({ ...state, plan: [...state.plan, e] });
   },
   removeFromPlan(id: string) {
@@ -107,13 +149,22 @@ export const actions = {
     actions.updateList(listId, (l) => ({ ...l, items: combineList(l.items, uid) }));
   },
   createList(name: string, meals: string[] = []): string {
-    const l: ShoppingList = { id: uid(), name, meals: [], items: [], createdAt: now(), updatedAt: now() };
+    const l: ShoppingList = { id: uid(), name, owner: who, meals: [], items: [], createdAt: now(), updatedAt: now() };
     set({ ...state, lists: [l, ...state.lists] });
     meals.forEach((m) => actions.addRecipeToList(l.id, m));
     return l.id;
   },
   updateList(id: string, fn: (l: ShoppingList) => ShoppingList) {
-    set({ ...state, lists: state.lists.map((l) => (l.id === id ? { ...fn(l), updatedAt: now() } : l)) });
+    const deleted = { ...state.deleted };
+    const lists = state.lists.map((l) => {
+      if (l.id !== id) return l;
+      const next = fn(l);
+      // Mark removed items so another phone's older copy of this list can't bring them back.
+      const kept = new Set(next.items.map((i) => i.id));
+      l.items.forEach((i) => { if (!kept.has(i.id)) deleted[i.id] = now(); });
+      return { ...next, updatedAt: now() };
+    });
+    set({ ...state, lists, deleted });
   },
   deleteList(id: string) { set({ ...state, lists: state.lists.filter((l) => l.id !== id), deleted: { ...state.deleted, [id]: now() } }); },
   addRecipeToList(listId: string, recipeId: string) {
@@ -131,10 +182,11 @@ export const actions = {
     const fresh = texts.map((t) => t.trim()).filter((t) => t && !have.has(pantryKey(t)));
     if (!fresh.length) return;
     const items = fresh.map((text) => ({ id: uid(), text, done: false }));
-    if (state.lists.some((l) => l.id === PANTRY_ID)) actions.updateList(PANTRY_ID, (l) => ({ ...l, items: [...l.items, ...items] }));
-    else set({ ...state, lists: [...state.lists, { id: PANTRY_ID, kind: "pantry", name: "Pantry", meals: [], items, createdAt: now(), updatedAt: now() }] });
+    const pid = pantryId();
+    if (state.lists.some((l) => l.id === pid)) actions.updateList(pid, (l) => ({ ...l, items: [...l.items, ...items] }));
+    else set({ ...state, lists: [...state.lists, { id: pid, kind: "pantry", name: "Pantry", owner: who, meals: [], items, createdAt: now(), updatedAt: now() }] });
   },
-  removePantry(itemId: string) { actions.updateList(PANTRY_ID, (l) => ({ ...l, items: l.items.filter((i) => i.id !== itemId) })); },
+  removePantry(itemId: string) { actions.updateList(pantryId(), (l) => ({ ...l, items: l.items.filter((i) => i.id !== itemId) })); },
   exportJSON(): string { return JSON.stringify(state, null, 2); },
   importJSON(text: string) {
     const s = JSON.parse(text);

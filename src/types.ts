@@ -16,14 +16,15 @@ export interface Recipe {
   notes?: string;
   source?: string;
   image?: string; // small JPEG data URL
-  favorite: boolean;
+  favorite: boolean; // legacy, before profiles: counts as Keri's favorite
+  favoriteBy?: string[]; // profile names that saved it
   createdAt: number;
   updatedAt?: number;
 }
 
 export type RecipeDraft = Omit<Recipe, "id" | "favorite" | "createdAt">;
 
-export interface PlanEntry { id: string; recipeId: string; date: string; meal: string; createdAt: number; updatedAt?: number }
+export interface PlanEntry { id: string; recipeId: string; date: string; meal: string; owner?: string; createdAt: number; updatedAt?: number }
 
 export interface ListItem { id: string; text: string; done: boolean; from?: string }
-export interface ShoppingList { id: string; kind?: "pantry"; name: string; meals: string[]; items: ListItem[]; createdAt: number; updatedAt?: number }
+export interface ShoppingList { id: string; kind?: "pantry"; name: string; owner?: string; shared?: boolean; meals: string[]; items: ListItem[]; createdAt: number; updatedAt?: number }

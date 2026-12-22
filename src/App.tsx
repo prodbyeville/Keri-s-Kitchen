@@ -11,6 +11,8 @@ import { Cook } from "./pages/Cook";
 import { Pantry } from "./pages/Pantry";
 import { Contents } from "./pages/Contents";
 import { useSyncStatus } from "./sync";
+import { useWho } from "./store";
+import { WhoPicker } from "./Who";
 
 const ICONS: Record<string, ReactNode> = {
   recipes: <><path d="M3 5.5c2.5-1 5.5-1 9 1v13c-3.5-2-6.5-2-9-1z" /><path d="M21 5.5c-2.5-1-5.5-1-9 1v13c3.5-2 6.5-2 9-1z" /></>,
@@ -23,6 +25,8 @@ const ICONS: Record<string, ReactNode> = {
 export function App() {
   const [page, id, extra] = useRoute();
   const { status } = useSyncStatus();
+  const who = useWho();
+  if (!who) return <WhoPicker />;
   let view;
   switch (page) {
     case "recipe": view = <RecipeView key={id} id={id} />; break;
