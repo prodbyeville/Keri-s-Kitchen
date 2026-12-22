@@ -7,6 +7,7 @@ import { iso } from "../dates";
 import { Tile, useNumbers } from "../look";
 import { FOOD_TYPES, foodTypes } from "../foodtypes";
 import { cleanTitle } from "../byline";
+import { ListPicker } from "../ListPicker";
 
 export function Library() {
   const { recipes, plan } = useStore();
@@ -28,6 +29,7 @@ export function Library() {
   const [fav, setFav] = useState(false);
   const [quick, setQuick] = useState(false);
   const [sort, setSort] = useState<"new" | "az">("new");
+  const [picking, setPicking] = useState(false);
   const [showTags, setShowTags] = useState(tags.length > 0);
   const [picked, setPicked] = useState<string[]>([]);
   const [selecting, setSelecting] = useState(false);
@@ -145,7 +147,7 @@ export function Library() {
 
       {selecting && (
         <div className="sticky">
-          <span>{picked.length ? `${picked.length} selected` : "Tap recipes to make a list or merge them"}</span>
+          <span>{picked.length ? `${picked.length} selected` : "Tap recipes to add to a list or merge them"}</span>
           {picked.length >= 2 && <button className="btn small ghost" onClick={() => {
             const rs = picked.map((id) => recipes.find((r) => r.id === id)!).filter(Boolean);
             const name = prompt(`Merge these ${rs.length} into one recipe? Their ingredients and steps will be combined.\n\nName for the recipe:`, rs[0].title);
@@ -153,10 +155,17 @@ export function Library() {
             const id = actions.mergeRecipes(picked, name);
             stopSelecting(); go("recipe/" + id);
           }}>Merge</button>}
-          <button className="btn small" disabled={!picked.length} onClick={() => { const id = actions.createList("Meal plan " + new Date().toLocaleDateString(undefined, { month: "short", day: "numeric" }), picked); go("lists/" + id); }}>Make a list</button>
+          <button className="btn small" disabled={!picked.length} onClick={() => setPicking(true)}>Add to list</button>
           <button className="link" onClick={stopSelecting}>Cancel</button>
         </div>
       )}
+
+      {picking && <ListPicker
+        title={`Add ${picked.length} recipe${picked.length === 1 ? "" : "s"} to…`}
+        newName={"Meal plan " + new Date().toLocaleDateString(undefined, { month: "short", day: "numeric" })}
+        onClose={() => setPicking(false)}
+        onPick={(id) => { picked.forEach((r) => actions.addRecipeToList(id, r)); setPicking(false); stopSelecting(); go("lists/" + id); }}
+      />}
 
       <p className="count">{shown.length} recipe{shown.length === 1 ? "" : "s"}</p>
       <div className="grid">

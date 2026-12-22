@@ -6,17 +6,17 @@ import { iso, MEALS } from "../dates";
 import { scaleAmount, inPantry } from "../ingredients";
 import { Icon, Tile, useNumbers } from "../look";
 import { byline } from "../byline";
+import { ListPicker } from "../ListPicker";
 
 export function RecipeView({ id }: { id?: string }) {
   const { recipes, lists: allLists } = useStore();
-  const lists = allLists.filter((l) => l.id !== PANTRY_ID);
   const pk = pantryKeys(allLists);
   const nums = useNumbers(recipes);
   const r = recipes.find((x) => x.id === id);
   const [checked, setChecked] = useState<Set<string>>(new Set());
   const [mode, setMode] = useState<"" | "list" | "plan">("");
   const [sel, setSel] = useState<Set<number>>(new Set());
-  const [target, setTarget] = useState("");
+  const [pending, setPending] = useState<number[] | null>(null);
   const [date, setDate] = useState(iso(new Date()));
   const [meal, setMeal] = useState("Dinner");
   const [msg, setMsg] = useState("");
@@ -43,19 +43,12 @@ export function RecipeView({ id }: { id?: string }) {
   const openList = () => {
     setMode(mode === "list" ? "" : "list");
     setSel(new Set(r.ingredients.map((x, i) => i).filter((i) => !inPantry(r.ingredients[i].item, pk))));
-    setTarget(lists[0]?.id || "new");
   };
-  const addTo = (idx: number[]) => {
-    if (!idx.length) return;
-    let id = target;
-    if (id === "new" || !lists.some((l) => l.id === id)) {
-      const n = prompt("Name your list", "Groceries");
-      if (!n) return;
-      id = actions.createList(n);
-    }
-    actions.addItemsToList(id, r.id, idx.map((i) => r.ingredients[i]), scale);
-    const name = (lists.find((l) => l.id === id)?.name) || "your new list";
-    setMode(""); flash(`Added ${idx.length} item${idx.length === 1 ? "" : "s"} to ${name}`);
+  const addTo = (id: string, name: string) => {
+    if (!pending?.length) return;
+    actions.addItemsToList(id, r.id, pending.map((i) => r.ingredients[i]), scale);
+    const n = pending.length;
+    setPending(null); setMode(""); flash(`Added ${n} item${n === 1 ? "" : "s"} to ${name}`);
   };
 
   return (
@@ -87,15 +80,10 @@ export function RecipeView({ id }: { id?: string }) {
         <a href={`#/edit/${r.id}`}><Icon name="edit" /><span>Edit</span></a>
       </div>
       {msg && <p className="toast">{msg}</p>}
+      {pending && <ListPicker title={`Add ${pending.length} item${pending.length === 1 ? "" : "s"} to…`} onClose={() => setPending(null)} onPick={addTo} />}
 
       {mode === "list" && (
         <div className="panel">
-          <label>Add to
-            <select value={target} onChange={(e) => setTarget(e.target.value)}>
-              {lists.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
-              <option value="new">＋ New list…</option>
-            </select>
-          </label>
           <p className="muted small">Uncheck anything you already have at home.{pk.size > 0 && " Pantry items are left out. You can still tick them."} <a href="#/pantry">Edit pantry</a></p>
           <ul className="ingpick">
             {r.ingredients.map((i, n) => (
@@ -106,8 +94,8 @@ export function RecipeView({ id }: { id?: string }) {
             ))}
           </ul>
           <div className="actions">
-            <button className="btn small" onClick={() => addTo(r.ingredients.map((_, i) => i).filter((i) => !inPantry(r.ingredients[i].item, pk)))}>Add all ({r.ingredients.filter((i) => !inPantry(i.item, pk)).length})</button>
-            <button className="btn small ghost" disabled={!sel.size} onClick={() => addTo([...sel].sort((x, y) => x - y))}>Add selected ({sel.size})</button>
+            <button className="btn small" onClick={() => setPending(r.ingredients.map((_, i) => i).filter((i) => !inPantry(r.ingredients[i].item, pk)))}>Add all ({r.ingredients.filter((i) => !inPantry(i.item, pk)).length})</button>
+            <button className="btn small ghost" disabled={!sel.size} onClick={() => setPending([...sel].sort((x, y) => x - y))}>Add selected ({sel.size})</button>
             <button className="link" onClick={() => setMode("")}>Cancel</button>
           </div>
         </div>

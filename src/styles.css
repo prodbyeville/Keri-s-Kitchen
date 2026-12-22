@@ -326,3 +326,4 @@ label input,label select,label textarea{margin-top:.3rem}
 .gthumbs img{height:110px;width:auto;border-radius:6px;border:1px solid var(--rule);flex:none;background:var(--card)}
 .gacts{display:flex;gap:1.2rem}
 .gacts .link{font-size:.86rem}
+.newlist{margin:.6rem 0 .2rem}.newlist input{flex:1}

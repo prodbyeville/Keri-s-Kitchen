@@ -6,6 +6,7 @@ import { localSuggest, type Suggestion } from "../foodtypes";
 import { getPasscode } from "../importApi";
 import { cleanTitle } from "../byline";
 import type { Recipe } from "../types";
+import { ListPicker } from "../ListPicker";
 
 export function Plan() {
   const { recipes, plan } = useStore();
@@ -13,6 +14,7 @@ export function Plan() {
   const [open, setOpen] = useState<string | null>(null);
   const [meal, setMeal] = useState("Dinner");
   const [q, setQ] = useState("");
+  const [picking, setPicking] = useState(false);
   const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
   const today = iso(new Date());
   const byId = new Map(recipes.map((r) => [r.id, r]));
@@ -24,9 +26,9 @@ export function Plan() {
     return !n || [r.title, r.course, r.category, ...r.tags, ...r.ingredients.map((i) => i.item)].join(" ").toLowerCase().includes(n);
   };
 
-  const makeList = () => {
-    const ids = [...new Set(weekEntries.map((p) => p.recipeId))];
-    go("lists/" + actions.createList(`Groceries ${label}`, ids));
+  const addWeekTo = (id: string) => {
+    [...new Set(weekEntries.map((p) => p.recipeId))].forEach((r) => actions.addRecipeToList(id, r));
+    setPicking(false); go("lists/" + id);
   };
 
   return (
@@ -84,9 +86,10 @@ export function Plan() {
       )}
 
       <div className="actions">
-        <button className="btn" disabled={!weekEntries.length} onClick={makeList}>Make a grocery list for this week</button>
+        <button className="btn" disabled={!weekEntries.length} onClick={() => setPicking(true)}>Add this week to a grocery list</button>
         {!weekEntries.length && <span className="muted small">Plan a meal first.</span>}
       </div>
+      {picking && <ListPicker title="Add this week's meals to…" newName={`Groceries ${label}`} onClose={() => setPicking(false)} onPick={addWeekTo} />}
     </>
   );
 }
