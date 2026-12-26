@@ -77,7 +77,7 @@ export function RecipeForm({ id }: { id?: string }) {
 
       <label>Notes<textarea rows={3} value={d.notes || ""} onChange={(e) => set("notes", e.target.value)} /></label>
       <label>Cover photo
-        <input type="file" accept="image/*" onChange={async (e) => { const f = e.target.files?.[0]; if (f) set("image", (await resizeImage(f, 900, 0.75)).dataUrl); }} />
+        <input type="file" accept="image/*" onChange={async (e) => { const f = e.target.files?.[0]; if (f) set("image", (await resizeImage(f, 800, 0.72)).dataUrl); }} />
       </label>
       {d.image && <img className="hero small" src={d.image} alt="" />}
 

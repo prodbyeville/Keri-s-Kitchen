@@ -1,33 +1,59 @@
 import { useSyncExternalStore } from "react";
 import type { Ingredient, PlanEntry, Recipe, RecipeDraft, ShoppingList } from "./types";
 import { merge, type Data } from "./merge";
+import { idbGet, idbSet } from "./persist";
 import { mergeIngredients, combineList, scaleAmount, inPantry, pantryKey } from "./ingredients";
 
 const KEY = "kk.v1";
 const listeners = new Set<() => void>();
 let onChange: (() => void) | null = null;
 
-function load(): Data {
+const empty = (): Data => ({ recipes: [], lists: [], plan: [], deleted: {} });
+const clean = (s: Partial<Data>): Data => ({ recipes: s.recipes || [], lists: s.lists || [], plan: s.plan || [], deleted: s.deleted || {} });
+
+let state: Data = empty();
+let useIdb = true;
+let saving: Promise<void> = Promise.resolve();
+let warned = false;
+
+/** Loads the book before the app first draws. Older versions kept it in localStorage: move it over once. */
+export async function initStore() {
+  let old: Data | null = null;
+  try { const raw = localStorage.getItem(KEY); if (raw) old = clean(JSON.parse(raw)); } catch { /* corrupt or unreadable */ }
   try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) { const s = JSON.parse(raw); return { recipes: s.recipes || [], lists: s.lists || [], plan: s.plan || [], deleted: s.deleted || {} }; }
-  } catch { /* ignore corrupt data */ }
-  return { recipes: [], lists: [], plan: [], deleted: {} };
+    const saved = await idbGet<Data>(KEY);
+    state = saved ? clean(saved) : old || empty();
+    if (old) state = merge(state, old);
+    if (!saved || old) await idbSet(KEY, state);
+    if (old) localStorage.removeItem(KEY); // frees the space that filled up
+  } catch {
+    useIdb = false; // very old browser or a locked-down mode: fall back to localStorage
+    state = old || empty();
+  }
 }
 
-let state: Data = load();
+function save() {
+  const snapshot = state;
+  if (useIdb) {
+    saving = saving.then(() => idbSet(KEY, snapshot)).catch(() => {
+      if (!warned) { warned = true; alert("This phone is out of space for recipes. Download a backup under More, then free up some space on the phone."); }
+    });
+    return;
+  }
+  try { localStorage.setItem(KEY, JSON.stringify(snapshot)); }
+  catch { if (!warned) { warned = true; alert("Storage is full. Download a backup and remove some photos."); } }
+}
 
 function set(next: Data, silent = false) {
   state = next;
-  try { localStorage.setItem(KEY, JSON.stringify(state)); }
-  catch { alert("Storage is full. Download a backup and remove some photos."); }
+  save();
   listeners.forEach((l) => l());
   if (!silent) onChange?.();
 }
 
 export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 export const getState = () => state;
-export const replaceState = (d: Data) => set(d, true);
+export const replaceState = (d: Data, silent = true) => set(d, silent);
 export const setChangeHandler = (fn: () => void) => { onChange = fn; };
 
 // ---- Profiles: one shared recipe book, but each person has their own plan, lists, pantry and favorites.
