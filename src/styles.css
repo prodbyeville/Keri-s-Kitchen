@@ -335,3 +335,36 @@ label input,label select,label textarea{margin-top:.3rem}
 .whogrid button:active{transform:scale(.97)}
 .wholine a{color:var(--accent)}
 .whoswitch{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 1rem}
+/* Recipes per row (View 2/3/4/5). Phones get exactly that many; wider screens fit more of the chosen size. */
+.countrow{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:1.1rem 0 .7rem;padding-top:.9rem;border-top:1px solid var(--rule)}
+.countrow .count{margin:0;padding:0;border:0}
+.viewpick{display:flex;align-items:center;gap:.25rem}
+.viewpick span{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:.3rem}
+.viewpick button{width:2rem;height:2rem;border-radius:50%;border:1px solid var(--rule2);background:none;color:var(--ink);font:500 11px var(--mono);cursor:pointer}
+.viewpick button.on{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.grid>.card{min-width:0}
+.grid .card h3{overflow-wrap:anywhere}
+.grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem .7rem}
+.grid.cols-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem .5rem}
+.grid.cols-5{grid-template-columns:repeat(5,minmax(0,1fr));gap:.75rem .4rem}
+.grid.cols-3 .card h3{font-size:.92rem;margin:.5rem 0 .15rem}
+.grid.cols-3 .meta{font-size:8.5px;letter-spacing:.06em}
+.grid.cols-3 .tile .oval,.grid.cols-4 .tile .oval,.grid.cols-5 .tile .oval{width:72%;padding:.15rem;letter-spacing:.04em;overflow-wrap:normal;overflow:hidden;font-size:8px}
+.grid.cols-4 .card h3,.grid.cols-5 .card h3{font-size:.76rem;line-height:1.15;margin:.35rem 0 0}
+.grid.cols-5 .card h3{font-size:.68rem}
+.grid.cols-4 .meta,.grid.cols-5 .meta{display:none}
+.grid.cols-4 .tile,.grid.cols-5 .tile{border-radius:4px}
+.grid.cols-4 .tile .no,.grid.cols-5 .tile .no{font-size:8px;top:.3rem;left:.35rem}
+.grid.cols-5 .tile .no{display:none}
+.grid.cols-4 .tile .oval{font-size:6.5px}.grid.cols-5 .tile .oval{font-size:5.5px;letter-spacing:0}
+.grid.cols-3 .heart,.grid.cols-4 .heart{width:1.5rem;height:1.5rem;font-size:.72rem;top:.3rem;right:.3rem}
+.grid.cols-5 .heart:not(.on){display:none}
+.grid.cols-5 .heart{width:1.2rem;height:1.2rem;font-size:.6rem;top:.25rem;right:.25rem}
+.grid.cols-4 .selmark,.grid.cols-5 .selmark{width:1.2rem;height:1.2rem;font-size:.65rem;top:.3rem;right:.3rem}
+@media (min-width:700px){
+  .grid.cols-2{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .grid.cols-3{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+  .grid.cols-4{grid-template-columns:repeat(auto-fill,minmax(135px,1fr))}
+  .grid.cols-5{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+}

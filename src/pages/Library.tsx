@@ -30,6 +30,8 @@ export function Library() {
   const [quick, setQuick] = useState(false);
   const [sort, setSort] = useState<"new" | "az">("new");
   const [picking, setPicking] = useState(false);
+  const [cols, setColsState] = useState(() => Number(localStorage.getItem("kk.cols")) || 2);
+  const setCols = (n: number) => { localStorage.setItem("kk.cols", String(n)); setColsState(n); };
   const [showTags, setShowTags] = useState(tags.length > 0);
   const [picked, setPicked] = useState<string[]>([]);
   const [selecting, setSelecting] = useState(false);
@@ -167,8 +169,14 @@ export function Library() {
         onPick={(id) => { picked.forEach((r) => actions.addRecipeToList(id, r)); setPicking(false); stopSelecting(); go("lists/" + id); }}
       />}
 
-      <p className="count">{shown.length} recipe{shown.length === 1 ? "" : "s"}</p>
-      <div className="grid">
+      <div className="countrow">
+        <p className="count">{shown.length} recipe{shown.length === 1 ? "" : "s"}</p>
+        <div className="viewpick" role="radiogroup" aria-label="Recipes per row">
+          <span>View</span>
+          {[2, 3, 4, 5].map((n) => <button key={n} role="radio" aria-checked={cols === n} aria-label={`${n} per row`} className={cols === n ? "on" : ""} onClick={() => setCols(n)}>{n}</button>)}
+        </div>
+      </div>
+      <div className={`grid cols-${cols}`}>
         {shown.map((r) => (
           <article key={r.id} className={"card" + (selecting ? " selecting" : "") + (picked.includes(r.id) ? " picked" : "")}>
             <a href={`#/recipe/${r.id}`} onClick={(e) => { if (selecting) { e.preventDefault(); pick(r.id); } }}>
