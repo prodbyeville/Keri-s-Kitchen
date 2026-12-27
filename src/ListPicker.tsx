@@ -1,10 +1,13 @@
 import { useState } from "react";
-import { actions, useStore, isPantry } from "./store";
+import { actions, useStore, isPantry, amountsOn, setAmountsOn } from "./store";
 
 /** Bottom sheet: pick an existing shopping list or name a new one. */
-export function ListPicker({ title = "Add to which list?", newName = "Groceries", onPick, onClose }: {
+export function ListPicker({ title = "Add to which list?", newName = "Groceries", onPick, onClose, amounts = true }: {
   title?: string; newName?: string; onPick: (listId: string, name: string) => void; onClose: () => void;
+  /** Show the "Include amounts" switch (for adding ingredients). */
+  amounts?: boolean;
 }) {
+  const [withAmt, setWithAmt] = useState(amountsOn());
   const { lists: all } = useStore();
   const lists = all.filter((l) => !isPantry(l));
   const [creating, setCreating] = useState(!lists.length);
@@ -18,6 +21,12 @@ export function ListPicker({ title = "Add to which list?", newName = "Groceries"
     <div className="sheet" onClick={onClose}>
       <div className="sheet-in" onClick={(e) => e.stopPropagation()}>
         <h3>{title}</h3>
+        {amounts && (
+          <label className="amtswitch">
+            <input type="checkbox" checked={withAmt} onChange={(e) => { setAmountsOn(e.target.checked); setWithAmt(e.target.checked); }} />
+            <span>Include amounts <small>{withAmt ? "“2 c shredded cheddar”" : "just “shredded cheddar”"}</small></span>
+          </label>
+        )}
         <div className="sheet-list">
           {lists.map((l) => (
             <button key={l.id} className="row" onClick={() => onPick(l.id, l.name)}>

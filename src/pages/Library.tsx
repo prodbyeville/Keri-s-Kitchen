@@ -12,7 +12,7 @@ import { ListPicker } from "../ListPicker";
 export function Library() {
   const { recipes, plan } = useStore();
   const todayIso = iso(new Date());
-  const today = plan.filter((p) => p.date === todayIso).map((p) => ({ p, r: recipes.find((x) => x.id === p.recipeId) })).filter((x) => x.r);
+  const today = plan.filter((p) => p.date === todayIso).map((p) => ({ p, r: recipes.find((x) => x.id === p.recipeId) })).filter((x) => x.r || x.p.text);
   const [q, setQ] = useState("");
   const [course, setCourse] = useState(() => {
     const c = sessionStorage.getItem("kk.course") || "";
@@ -97,7 +97,7 @@ export function Library() {
         <div className="today">
           <h4>Planned for today</h4>
           {today.map(({ p, r }) => (
-            <div key={p.id} className="todayrow"><span className="badge">{p.meal}</span><a href={`#/recipe/${r!.id}`}>{cleanTitle(r!)}</a><a className="btn small" href={`#/cook/${r!.id}`}>Cook</a></div>
+            <div key={p.id} className="todayrow"><span className="badge">{p.meal}</span>{r ? <><a href={`#/recipe/${r.id}`}>{cleanTitle(r)}</a><a className="btn small" href={`#/cook/${r.id}`}>Cook</a></> : <span className="mealtext">{p.text}</span>}</div>
           ))}
         </div>
       )}

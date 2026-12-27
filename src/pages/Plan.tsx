@@ -19,7 +19,16 @@ export function Plan() {
   const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
   const today = iso(new Date());
   const byId = new Map(recipes.map((r) => [r.id, r]));
-  const weekEntries = plan.filter((p) => days.some((d) => iso(d) === p.date) && byId.has(p.recipeId));
+  const weekEntries = plan.filter((p) => days.some((d) => iso(d) === p.date) && byId.has(p.recipeId)); // recipes only, for the grocery list
+  const close = () => { setOpen(null); setQ(""); };
+  const addText = () => {
+    const t = q.trim();
+    if (!t || !open) return;
+    const exact = recipes.find((r) => cleanTitle(r).toLowerCase() === t.toLowerCase() || r.title.toLowerCase() === t.toLowerCase());
+    if (exact) actions.addToPlan(exact.id, open, meal);
+    else actions.addToPlan("", open, meal, t);
+    close();
+  };
   const label = `${fmtShort(days[0])} to ${fmtShort(days[6])}`;
 
   const matches = (r: Recipe) => {
@@ -48,14 +57,16 @@ export function Plan() {
       <div className="week">
         {days.map((d) => {
           const key = iso(d);
-          const entries = plan.filter((p) => p.date === key && byId.has(p.recipeId)).sort((a, b) => MEALS.indexOf(a.meal) - MEALS.indexOf(b.meal) || a.createdAt - b.createdAt);
+          const entries = plan.filter((p) => p.date === key && (byId.has(p.recipeId) || p.text)).sort((a, b) => MEALS.indexOf(a.meal) - MEALS.indexOf(b.meal) || a.createdAt - b.createdAt);
           return (
             <section key={key} className={"day" + (key === today ? " today" : "")}>
               <h3>{fmt(d)}{key === today && <em> Today</em>}</h3>
               {entries.map((e) => (
                 <div className="meal" key={e.id}>
                   <span className="badge">{e.meal}</span>
-                  <a href={`#/recipe/${e.recipeId}`}>{byId.get(e.recipeId)!.title}</a>
+                  {byId.has(e.recipeId)
+                    ? <a href={`#/recipe/${e.recipeId}`}>{cleanTitle(byId.get(e.recipeId)!)}</a>
+                    : <span className="mealtext">{e.text}</span>}
                   <button className="x" aria-label="Remove" onClick={() => actions.removeFromPlan(e.id)}>✕</button>
                 </div>
               ))}
@@ -67,22 +78,32 @@ export function Plan() {
       </div>
 
       {open && (
-        <div className="sheet" onClick={() => { setOpen(null); setQ(""); }}>
+        <div className="sheet" onClick={close}>
           <div className="sheet-in" onClick={(e) => e.stopPropagation()}>
             <h3>Add to {fmt(fromIso(open))}</h3>
-            <div className="addrow">
+            <form className="addrow" onSubmit={(e) => { e.preventDefault(); addText(); }}>
               <select value={meal} onChange={(e) => setMeal(e.target.value)}>{MEALS.map((m) => <option key={m}>{m}</option>)}</select>
-              <input autoFocus placeholder="Search your recipes" value={q} onChange={(e) => setQ(e.target.value)} />
-            </div>
+              <input autoFocus enterKeyHint="done" placeholder="Search recipes or type anything" value={q} onChange={(e) => setQ(e.target.value)} />
+            </form>
             <div className="sheet-list">
+              {q.trim() && (
+                <button className="row strong" onClick={addText}>
+                  <span>＋ Add “{q.trim()}”</span><span className="muted">Just text</span>
+                </button>
+              )}
+              {!q.trim() && (
+                <div className="quickmeals">
+                  {["Leftovers", "Eat out", "Takeout", "No dinner"].map((t) => <button key={t} className="tag" onClick={() => { actions.addToPlan("", open, meal, t); close(); }}>{t}</button>)}
+                </div>
+              )}
               {recipes.filter(matches).slice(0, 30).map((r) => (
-                <button key={r.id} className="row" onClick={() => { actions.addToPlan(r.id, open, meal); setOpen(null); setQ(""); }}>
+                <button key={r.id} className="row" onClick={() => { actions.addToPlan(r.id, open, meal); close(); }}>
                   <span>{cleanTitle(r)}</span><span className="muted">{r.category || r.course}</span>
                 </button>
               ))}
-              {!recipes.filter(matches).length && <p className="muted">No recipes match.</p>}
+              {q.trim() && !recipes.filter(matches).length && <p className="muted small">No recipe called that. Tap the line above or press Done to add it as written.</p>}
             </div>
-            <button className="link" onClick={() => { setOpen(null); setQ(""); }}>Cancel</button>
+            <button className="link" onClick={close}>Cancel</button>
           </div>
         </div>
       )}

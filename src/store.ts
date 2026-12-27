@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 import type { Ingredient, PlanEntry, Recipe, RecipeDraft, ShoppingList } from "./types";
 import { merge, type Data } from "./merge";
 import { idbGet, idbSet } from "./persist";
-import { mergeIngredients, combineList, scaleAmount, inPantry, pantryKey } from "./ingredients";
+import { mergeIngredients, combineList, scaleAmount, inPantry, pantryKey, shopLine, tidyList } from "./ingredients";
 
 const KEY = "kk.v1";
 const listeners = new Set<() => void>();
@@ -57,7 +57,7 @@ export const replaceState = (d: Data, silent = true) => set(d, silent);
 export const setChangeHandler = (fn: () => void) => { onChange = fn; };
 
 // ---- Profiles: one shared recipe book, but each person has their own plan, lists, pantry and favorites.
-export const PEOPLE = ["Ethan", "Keri", "Luke", "Coco"];
+export const PEOPLE = ["Ethan", "Keri", "Luke", "Coco", "Jaz", "Gram"];
 const OWNER_BEFORE_PROFILES = "Keri"; // everything made before profiles existed was Keri's
 const WHO_KEY = "kk.who";
 let who = localStorage.getItem(WHO_KEY) || "";
@@ -69,6 +69,9 @@ export function setWho(name: string) {
 }
 export const ownerOf = (x: { owner?: string }) => x.owner || OWNER_BEFORE_PROFILES;
 const favBy = (r: Recipe) => r.favoriteBy ?? (r.favorite ? [OWNER_BEFORE_PROFILES] : []);
+/** Whether list items get amounts ("2 c cheddar") or just the food ("cheddar"). Remembered per device. */
+export const amountsOn = () => localStorage.getItem("kk.amounts") !== "0";
+export const setAmountsOn = (on: boolean) => localStorage.setItem("kk.amounts", on ? "1" : "0");
 export const isPantry = (l: ShoppingList) => l.kind === "pantry";
 export const pantryId = () => (who === OWNER_BEFORE_PROFILES ? "pantry" : "pantry-" + who.toLowerCase());
 
@@ -156,8 +159,9 @@ export const actions = {
       deleted: { ...state.deleted, [id]: now(), ...Object.fromEntries(gone.map((g) => [g.id, now()])) },
     });
   },
-  addToPlan(recipeId: string, date: string, meal: string) {
-    const e: PlanEntry = { id: uid(), recipeId, date, meal, owner: who, createdAt: now(), updatedAt: now() };
+  /** recipeId "" with text for a typed meal like "Eat out" or "Homemade pizza". */
+  addToPlan(recipeId: string, date: string, meal: string, text?: string) {
+    const e: PlanEntry = { id: uid(), recipeId, date, meal, owner: who, createdAt: now(), updatedAt: now(), ...(text ? { text } : {}) };
     set({ ...state, plan: [...state.plan, e] });
   },
   removeFromPlan(id: string) {
@@ -168,8 +172,11 @@ export const actions = {
     actions.updateList(listId, (l) => ({
       ...l,
       meals: l.meals.includes(recipeId) ? l.meals : [...l.meals, recipeId],
-      items: mergeIngredients(l.items, ings.map((i) => ({ amount: scaleAmount(i.amount, scale), item: i.item, from: r?.title })), uid),
+      items: mergeIngredients(l.items, ings.map((i) => ({ ...shopLine(scaleAmount(i.amount, scale), i.item, amountsOn()), from: r?.title })).filter((i) => i.item), uid),
     }));
+  },
+  tidyList(listId: string) {
+    actions.updateList(listId, (l) => ({ ...l, items: tidyList(l.items, uid) }));
   },
   combineDuplicates(listId: string) {
     actions.updateList(listId, (l) => ({ ...l, items: combineList(l.items, uid) }));
@@ -199,7 +206,7 @@ export const actions = {
     actions.updateList(listId, (l) => {
       if (l.meals.includes(recipeId)) return l;
       const keys = pantryKeys(state.lists);
-      const add = r.ingredients.filter((i) => !inPantry(i.item, keys)).map((i) => ({ ...i, from: r.title }));
+      const add = r.ingredients.filter((i) => !inPantry(i.item, keys)).map((i) => ({ ...shopLine(i.amount, i.item, amountsOn()), from: r.title })).filter((i) => i.item);
       return { ...l, meals: [...l.meals, recipeId], items: mergeIngredients(l.items, add, uid) };
     });
   },

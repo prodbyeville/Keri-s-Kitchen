@@ -368,3 +368,28 @@ label input,label select,label textarea{margin-top:.3rem}
   .grid.cols-4{grid-template-columns:repeat(auto-fill,minmax(135px,1fr))}
   .grid.cols-5{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
 }
+/* Sheets follow the visible area (above the iPhone keyboard), set from main.tsx */
+.sheet{inset:auto 0;top:var(--vvt,0);height:var(--vvh,100%)}
+.sheet-in{max-height:calc(100% - .75rem)}
+.mealtext{flex:1;color:var(--ink);font:italic 300 1.05rem/1.2 var(--serif)}
+.todayrow .mealtext{font-size:1.15rem}
+.quickmeals{display:flex;flex-wrap:wrap;gap:.4rem;padding:.4rem 0 .8rem;border-bottom:1px solid var(--rule2)}
+/* List page */
+.tag.wrap{white-space:normal;line-height:1.35;text-align:left;max-width:100%}
+.tag{max-width:100%}
+.listhead{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem}
+.listhead h1{min-width:0;overflow-wrap:anywhere}
+.notebtn{flex:none;position:relative;width:2.6rem;height:2.6rem;margin-top:.5rem;border-radius:50%;border:1px solid var(--rule2);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.notebtn svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.notebtn.has::after{content:"";position:absolute;top:.35rem;right:.35rem;width:.5rem;height:.5rem;border-radius:50%;background:var(--accent)}
+.notepreview{display:block;width:100%;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--rule2);border-left:3px solid var(--accent);border-radius:var(--r);padding:.7rem .9rem;margin:.6rem 0;color:var(--ink2);font:italic 300 1.02rem/1.4 var(--serif);cursor:pointer;max-height:9.5em;overflow:hidden}
+.notepad textarea{flex:1;min-height:12rem;margin:.6rem 0 .8rem;font:1rem/1.5 var(--sans);resize:none}
+.items li>input[type=checkbox]{flex:none}
+.itemtext{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;background:none;border:0;padding:.15rem 0;text-align:left;color:var(--ink);font:inherit;font-size:1rem;cursor:text}
+.itemtext span{overflow-wrap:anywhere}
+.itemtext small{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.itemedit{flex:1;min-width:0;margin:0}
+.itemedit input{width:100%;padding:.45rem .6rem;font-size:1rem}
+.amtswitch{display:flex;align-items:center;gap:.6rem;margin:.5rem 0 .3rem;padding:.6rem .1rem;border-bottom:1px solid var(--rule2);font-size:.95rem;color:var(--ink)}
+.amtswitch small{display:block;color:var(--muted);font-size:.8rem}
+.amtswitch input{width:1.2rem;height:1.2rem;flex:none}

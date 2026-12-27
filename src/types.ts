@@ -24,7 +24,7 @@ export interface Recipe {
 
 export type RecipeDraft = Omit<Recipe, "id" | "favorite" | "createdAt">;
 
-export interface PlanEntry { id: string; recipeId: string; date: string; meal: string; owner?: string; createdAt: number; updatedAt?: number }
+export interface PlanEntry { id: string; recipeId: string; date: string; meal: string; text?: string; owner?: string; createdAt: number; updatedAt?: number }
 
 export interface ListItem { id: string; text: string; done: boolean; from?: string }
-export interface ShoppingList { id: string; kind?: "pantry"; name: string; owner?: string; shared?: boolean; meals: string[]; items: ListItem[]; createdAt: number; updatedAt?: number }
+export interface ShoppingList { id: string; kind?: "pantry"; name: string; owner?: string; shared?: boolean; notes?: string; meals: string[]; items: ListItem[]; createdAt: number; updatedAt?: number }

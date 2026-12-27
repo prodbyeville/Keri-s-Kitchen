@@ -273,3 +273,50 @@ export function ingredientsInStep(step: string, ings: { amount: string; item: st
   });
   return out;
 }
+
+/* ---------- shopping-list wording ---------- */
+
+// Where the cooking instructions start in an ingredient line ("black beans drained and soaked…").
+const PREP_TAIL = /\s+(?:-|–|—)\s.*$|\s+(?:drained|rinsed|soaked|cut|trimmed|thawed|softened|melted|beaten|divided|peeled|seeded|halved|quartered|cubed|juiced|zested|at room temperature|room temperature|for (?:serving|garnish|topping|the|frying|dusting|greasing)|to taste|plus more|or more|or to taste|if desired|optional|such as|about|approx\.?|approximately|(?:diced|chopped|minced|sliced|shredded|grated|crushed) (?:into|in|finely|thinly|roughly))\b.*$/i;
+const NUM_WORDS: Record<string, string> = { one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", a: "1", an: "1" };
+
+/** "large sweet potato, diced into ½-inch cubes (approx. 1 pound)" -> "large sweet potato". */
+export function shopItem(item: string): string {
+  let s = clean(item).replace(/\((\d[\d./ ]*\s*(?:oz|ounces?|lbs?|pounds?|g|ml)\.?)\)/gi, "$1").replace(/\([^)]*\)?/g, " ").replace(/\[[^\]]*\]/g, " ").replace(/\*+/g, "");
+  const parts = s.split(",").map((p) => p.trim()).filter(Boolean);
+  // "boneless, skinless chicken": a first part that is only describing words joins the next one
+  const onlyPrep = (p: string) => !p.toLowerCase().replace(PREP, " ").replace(/\b(and|or)\b/g, " ").trim();
+  let k = 0;
+  while (k < parts.length - 1 && onlyPrep(parts[k])) k++;
+  s = parts.slice(0, k + 1).join(" ") || s;
+  s = s.replace(PREP_TAIL, "").replace(/\s+(and|or|plus|with)$/i, "").replace(/\s+/g, " ").trim();
+  return s || clean(item);
+}
+
+/** One shopping-list line from an ingredient, without the cooking instructions. */
+export function shopLine(amount: string, item: string, withAmount = true): { amount: string; item: string } {
+  // "for serving, as desired: tortillas, avocado…" is a list of optional toppings, not something to buy as written
+  if (/^\s*(for (serving|garnish|topping)|to serve|optional toppings|toppings?\s*:|serving suggestions?)/i.test(item)) return { amount: "", item: "" };
+  let a = clean(amount || "");
+  let it = shopItem(item);
+  // "one 14-ounce can black beans" -> amount "1", item "14-ounce can black beans"
+  const w = it.match(/^(one|two|three|four|five|six)\s+(.+)$/i);
+  if (!a && w) { a = NUM_WORDS[w[1].toLowerCase()]; it = w[2]; }
+  if (!a) { const sp = splitLine(it); if (sp.amount) { a = sp.amount; it = sp.item; } }
+  // "2 lime" -> "2 limes"
+  const q = parseAmount(a);
+  if (q.qty !== null && q.qty > 1 && !q.unit && /^[a-z]+$/i.test(it) && !/s$/i.test(it)) it += /(o|ch|sh|x)$/i.test(it) ? "es" : "s";
+  if (withAmount) return { amount: a, item: it };
+  return { amount: "", item: it.replace(/^\d[\d./ ]*[-\s]?(?:oz|ounces?|ounce|lbs?|pounds?|g|ml)\.?\s+/i, "").replace(/^(?:cans?|jars?|box(?:es)?|bags?|packages?|pkgs?|bottles?|cartons?)\s+(?:of\s+)?/i, "").replace(/^(large|medium|small)\s+/i, "") };
+}
+
+/** Shorten every open recipe item on a list to just the food (and amount), then combine duplicates. */
+export function tidyList(items: ListItem[], newId: () => string): ListItem[] {
+  const tidied = items.map((i) => {
+    if (i.done || !i.from) return i; // only items that came from a recipe; typed items stay as written
+    const { amount, item } = splitLine(i.text);
+    const s = shopLine(amount, item);
+    return s.item ? { ...i, text: [s.amount, s.item].filter(Boolean).join(" ") } : i;
+  });
+  return combineList(tidied, newId);
+}
