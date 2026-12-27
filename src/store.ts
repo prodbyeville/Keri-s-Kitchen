@@ -2,7 +2,8 @@ import { useSyncExternalStore } from "react";
 import type { Ingredient, PlanEntry, Recipe, RecipeDraft, ShoppingList } from "./types";
 import { merge, type Data } from "./merge";
 import { idbGet, idbSet } from "./persist";
-import { mergeIngredients, combineList, scaleAmount, inPantry, pantryKey, shopLine, tidyList } from "./ingredients";
+import { mergeIngredients, combineList, scaleAmount, inPantry, pantryKey, shopLine, tidyList, splitLine } from "./ingredients";
+import { iso, weekStart } from "./dates";
 
 const KEY = "kk.v1";
 const listeners = new Set<() => void>();
@@ -73,6 +74,11 @@ const favBy = (r: Recipe) => r.favoriteBy ?? (r.favorite ? [OWNER_BEFORE_PROFILE
 export const amountsOn = () => localStorage.getItem("kk.amounts") !== "0";
 export const setAmountsOn = (on: boolean) => localStorage.setItem("kk.amounts", on ? "1" : "0");
 export const isPantry = (l: ShoppingList) => l.kind === "pantry";
+/** The Weekly list: things bought every week. Items stay; checks clear when a new week starts. */
+export const isStaples = (l: ShoppingList) => l.kind === "staples";
+export const isSpecial = (l: ShoppingList) => isPantry(l) || isStaples(l);
+export const staplesId = () => "staples-" + who.toLowerCase();
+const thisWeek = () => iso(weekStart(new Date()));
 export const pantryId = () => (who === OWNER_BEFORE_PROFILES ? "pantry" : "pantry-" + who.toLowerCase());
 
 /** What the signed-in person sees: their own lists and plan, lists others shared, and their own favorites. */
@@ -174,6 +180,28 @@ export const actions = {
       meals: l.meals.includes(recipeId) ? l.meals : [...l.meals, recipeId],
       items: mergeIngredients(l.items, ings.map((i) => ({ ...shopLine(scaleAmount(i.amount, scale), i.item, amountsOn()), from: r?.title })).filter((i) => i.item), uid),
     }));
+  },
+  /** Opens (or makes) the signed-in person's Weekly list. */
+  ensureStaples(): string {
+    const id = staplesId();
+    if (!state.lists.some((l) => l.id === id)) {
+      set({ ...state, lists: [...state.lists, { id, kind: "staples", name: "Weekly", owner: who, weekOf: thisWeek(), meals: [], items: [], createdAt: now(), updatedAt: now() }] });
+    }
+    return id;
+  },
+  /** Unchecks everything on the Weekly list once a new week (Sunday) begins. */
+  freshWeek(id: string) {
+    const l = state.lists.find((x) => x.id === id);
+    if (!l || !isStaples(l) || l.weekOf === thisWeek()) return;
+    actions.updateList(id, (x) => ({ ...x, weekOf: thisWeek(), items: x.items.map((i) => (i.done ? { ...i, done: false } : i)) }));
+  },
+  /** Copies the Weekly items into another list, combining with what's already there. */
+  addStaplesTo(listId: string): number {
+    const st = state.lists.find((x) => x.id === staplesId());
+    const add = (st?.items || []).map((i) => ({ ...splitLine(i.text), from: "Weekly" }));
+    if (!add.length) return 0;
+    actions.updateList(listId, (l) => ({ ...l, items: mergeIngredients(l.items, add, uid) }));
+    return add.length;
   },
   tidyList(listId: string) {
     actions.updateList(listId, (l) => ({ ...l, items: tidyList(l.items, uid) }));

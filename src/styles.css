@@ -393,3 +393,5 @@ label input,label select,label textarea{margin-top:.3rem}
 .amtswitch{display:flex;align-items:center;gap:.6rem;margin:.5rem 0 .3rem;padding:.6rem .1rem;border-bottom:1px solid var(--rule2);font-size:.95rem;color:var(--ink)}
 .amtswitch small{display:block;color:var(--muted);font-size:.8rem}
 .amtswitch input{width:1.2rem;height:1.2rem;flex:none}
+.stack.special .row.card{border-left:3px solid var(--accent)}
+.stack.special .pantrycard{margin:0}

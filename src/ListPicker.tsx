@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { actions, useStore, isPantry, amountsOn, setAmountsOn } from "./store";
+import { actions, useStore, isSpecial, amountsOn, setAmountsOn } from "./store";
 
 /** Bottom sheet: pick an existing shopping list or name a new one. */
 export function ListPicker({ title = "Add to which list?", newName = "Groceries", onPick, onClose, amounts = true }: {
@@ -9,7 +9,7 @@ export function ListPicker({ title = "Add to which list?", newName = "Groceries"
 }) {
   const [withAmt, setWithAmt] = useState(amountsOn());
   const { lists: all } = useStore();
-  const lists = all.filter((l) => !isPantry(l));
+  const lists = all.filter((l) => !isSpecial(l));
   const [creating, setCreating] = useState(!lists.length);
   const [name, setName] = useState(newName);
   const create = () => {
